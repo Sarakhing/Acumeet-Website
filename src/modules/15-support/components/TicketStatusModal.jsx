@@ -3,16 +3,9 @@ import { Link } from 'react-router';
 import { ROUTES } from '@/constants/routes';
 import { Field, IconTile, INPUT, SUBMIT } from './SupportForm';
 
-const STATUSES = [
-  ['Received', 'We have your request.'],
-  ['In review', 'Our team is working on it.'],
-  ['Waiting on you', 'We need more information from you.'],
-  ['Resolved', 'The issue is fixed or answered.'],
-];
-
 /**
  * "Check ticket status" modal (replaces the old 15.14 page): ticket reference + work email, then a
- * result note, with what each status means underneath. A native <dialog> opened with showModal(),
+ * result note. A native <dialog> opened with showModal(),
  * so focus is trapped, Escape closes it and the page behind is inert. Clicking the backdrop closes too.
  * There is no ticket lookup service yet, so a lookup shows how to get an update by email.
  */
@@ -129,18 +122,6 @@ export default function TicketStatusModal({ onClose }) {
             </div>
           </div>
         )}
-
-        <div className="flex flex-col gap-3 border-t border-border-muted pt-5">
-          <p className="text-[13px] font-medium text-ink-900">What each status means</p>
-          <dl className="grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
-            {STATUSES.map(([k, v]) => (
-              <div key={k} className="flex flex-col">
-                <dt className="text-[13px] font-medium text-ink-900">{k}</dt>
-                <dd className="text-[12.5px] leading-[1.45] text-ink-600">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </div>
     </dialog>
   );
