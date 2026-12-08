@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/navigation/Footer';
+import ScrollReveal from '@/components/motion/ScrollReveal';
 import { TICKET_STATUS_HASH } from '@/modules/15-support/components/ticketStatus';
 
 const TicketStatusModal = lazy(() => import('@/modules/15-support/components/TicketStatusModal'));
@@ -62,6 +63,7 @@ export default function SiteLayout() {
       </main>
       <Footer />
       <TicketStatusHost />
+      <ScrollReveal />
     </>
   );
 }

@@ -90,7 +90,7 @@ export default function CapabilitiesSection() {
           id="home-capabilities-title"
           className="max-w-[820px] text-center text-[30px] leading-[1.12] font-medium tracking-[-0.9px] text-balance text-ink-900 sm:text-[38px] sm:tracking-[-1px] lg:text-[48px] lg:leading-[1.1] lg:tracking-[-1.2px]"
         >
-          Turn every meeting into business intelligence you can act on
+          Everything that happens in a meeting, ready to use the moment it ends
         </h2>
 
         <div className="flex w-full max-w-[1200px] flex-col gap-4">
