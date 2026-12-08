@@ -87,9 +87,6 @@ async function sendTicket(form, { variant, file }) {
   return {
     name: body.name,
     email: body.email,
-    subject: body.subject,
-    issueType: body.issueType,
-    attachment: file?.name ?? null,
     reference: ref ? String(ref) : null,
   };
 }
@@ -303,12 +300,6 @@ function TicketFields({ two, file, onFile, onReject }) {
   );
 }
 
-const NEXT_STEPS = [
-  'We confirm your request by email.',
-  'A support specialist reviews the details and replies, asking for anything else they need.',
-  'Reply to that email at any time to add information or files.',
-];
-
 /**
  * Confirmation shown in place of the form once the flow accepts a request: icon tile, heading,
  * who we will reply to, a summary of what was sent, what happens next, and two follow-up actions.
@@ -318,12 +309,6 @@ function Sent({ summary, onReset }) {
   const ref = useRef(null);
   useEffect(() => ref.current?.focus(), []);
   const first = summary.name.split(/\s+/)[0];
-  const rows = [
-    summary.reference && ['Reference', summary.reference],
-    ['Subject', summary.subject],
-    ['Issue type', summary.issueType],
-    ['Attachment', summary.attachment ?? 'None'],
-  ].filter(Boolean);
   return (
     <div ref={ref} tabIndex={-1} role="status" className="flex flex-col gap-7 outline-none">
       <div className="flex flex-col items-start gap-5">
@@ -348,28 +333,14 @@ function Sent({ summary, onReset }) {
         </div>
       </div>
 
-      <dl className="divide-y divide-border-muted rounded-[14px] border border-border-muted bg-surface-white">
-        {rows.map(([k, v]) => (
-          <div key={k} className="flex flex-col gap-0.5 px-4 py-3 sm:flex-row sm:gap-6">
-            <dt className="w-28 shrink-0 text-[13px] text-ink-500">{k}</dt>
-            <dd className="min-w-0 break-words text-[13.5px] font-medium text-ink-900">{v}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="flex flex-col gap-3">
-        <p className="text-[14px] font-medium text-ink-900">What happens next</p>
-        <ol className="flex flex-col gap-2.5">
-          {NEXT_STEPS.map((s, i) => (
-            <li key={s} className="flex gap-3 text-[14px] leading-[1.5] text-ink-700">
-              <span className="w-5 shrink-0 pt-px font-mono text-[12px] font-medium text-brand-blue">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              {s}
-            </li>
-          ))}
-        </ol>
-      </div>
+      {summary.reference && (
+        <div className="flex flex-col gap-0.5 rounded-[14px] border border-border-muted bg-surface-white px-4 py-3 sm:flex-row sm:gap-6">
+          <span className="w-28 shrink-0 text-[13px] text-ink-500">Reference</span>
+          <span className="min-w-0 break-words font-mono text-[13.5px] font-medium text-ink-900">
+            {summary.reference}
+          </span>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
