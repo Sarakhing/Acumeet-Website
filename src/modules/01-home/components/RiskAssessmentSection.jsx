@@ -99,7 +99,13 @@ function ScoreGauge({ score = SCORE }) {
       aria-label={`Meeting risk score: ${score} out of 100`}
       className="relative size-[132px] shrink-0"
     >
-      <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" className="block">
+      <svg
+        width={SIZE}
+        height={SIZE}
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        aria-hidden="true"
+        className="block"
+      >
         <defs>
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={SIZE} height={SIZE}>
             <circle
@@ -113,7 +119,9 @@ function ScoreGauge({ score = SCORE }) {
               strokeDasharray="100 100"
               strokeDashoffset={filled ? 100 - score : 100}
               style={{
-                transition: reducedMotion ? 'none' : 'stroke-dashoffset 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s',
+                transition: reducedMotion
+                  ? 'none'
+                  : 'stroke-dashoffset 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s',
               }}
             />
           </mask>
@@ -125,7 +133,10 @@ function ScoreGauge({ score = SCORE }) {
           ))}
         </g>
       </svg>
-      <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 flex flex-col items-center justify-center"
+      >
         <span className="text-display-2 leading-[1.1] font-medium text-brand-magenta">{score}</span>
         <span className="text-caption text-ink-400">of 100</span>
       </div>
@@ -163,13 +174,13 @@ export default function RiskAssessmentSection() {
               <p className="eyebrow">Meeting risk assessment</p>
               <h2
                 id={headingId}
-                className="mt-[14px] max-w-[579px] text-[32px] leading-[1.1] font-medium tracking-[-0.8px] text-balance text-ink-900 sm:text-[40px] sm:tracking-[-1px] lg:text-[48px] lg:tracking-[-1.2px]"
+                className="max-w-[579px] text-[32px] leading-[1.1] font-medium tracking-[-0.8px] text-balance text-ink-900 sm:text-[40px] sm:tracking-[-1px] lg:text-[48px] lg:tracking-[-1.2px]"
               >
                 How secure are your meetings?
               </h2>
               <p className="mt-[18px] text-body text-ink-600 sm:text-body-lead">
-                Answer a few questions about how your teams meet, record and follow up. See where decisions,
-                actions and sensitive information are most likely to go missing.
+                Answer a few questions about how your teams meet, record and follow up. See where
+                decisions, actions and sensitive information are most likely to go missing.
               </p>
               <Button
                 href={EXTERNAL.riskAssessment}
@@ -181,10 +192,12 @@ export default function RiskAssessmentSection() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </Button>
               <div className="mt-5 flex w-full flex-col gap-1.5 border-l-2 border-border-default py-1 pl-[18px]">
-                <h3 className="text-heading-4 text-ink-900">See where your meetings may be losing accountability</h3>
+                <h3 className="text-heading-4 text-ink-900">
+                  See where your meetings may be losing accountability
+                </h3>
                 <p className="text-body-sm text-ink-600">
-                  Take the Meeting Risk Assessment and identify gaps in how decisions, actions and meeting
-                  knowledge are captured and managed.
+                  Take the Meeting Risk Assessment and identify gaps in how decisions, actions and
+                  meeting knowledge are captured and managed.
                 </p>
               </div>
             </div>

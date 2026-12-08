@@ -30,33 +30,15 @@
 }
 
 /*
- * Eyebrow: the one small label above section and hero titles, site-wide (the home hero's
- * "With Enterprise-grade security built-in"): 13px → 14px from sm, medium, sentence case.
- * `eyebrow-dark` is the same on dark surfaces.
+ * Eyebrow: the small label above section and hero titles. Switched off site-wide (2026-12-08):
+ * every element using `eyebrow` / `eyebrow-dark` is hidden, so flex gaps around it collapse too.
+ * To bring eyebrows back, restore the type styles from git history (commit before this change).
  */
 @utility eyebrow {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-ink-600);
-  @media (width >= 40rem) {
-    font-size: 14px;
-  }
+  display: none;
 }
 @utility eyebrow-dark {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-ink-on-dark-muted);
-  @media (width >= 40rem) {
-    font-size: 14px;
-  }
+  display: none;
 }
 
 /*

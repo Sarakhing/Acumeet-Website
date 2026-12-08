@@ -372,9 +372,8 @@ export const MEGA_MENU = [
             link('FAQs', `${SUP}/faqs`, 'magnifying-glass', 'orange'),
             link('Contact support', `${SUP}/contact`, 'lifebuoy', 'green'),
             link('Raise a ticket', `${SUP}/raise-a-ticket`, 'file-text', 'blue'),
-            link('Ticket status', `${SUP}/ticket-status`, 'clock', 'purple'),
-            link('Service status', `${SUP}/service-status`, 'pulse', 'green'),
-            link('Support plans', `${SUP}/support-plans`, 'handshake', 'blue'),
+            link('Ticket status', '#ticket-status', 'clock', 'purple'), // opens the modal in place
+            link('Support plans', `${ROUTES.pricing}#support-plans`, 'handshake', 'blue'),
           ],
         },
       ],

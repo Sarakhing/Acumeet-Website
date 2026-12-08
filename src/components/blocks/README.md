@@ -534,7 +534,7 @@ Figma section "15 · Support" (`49:167019`). Module: `src/modules/15-support/`. 
     - `status`: ticket reference and work email.
   - There is no backend yet: submitting validates the fields and shows Figma's confirmation, and nothing is sent.
 - `components/SupportSearch.jsx` — the 15.01 hero search (via the wash hero's new `extra` slot). It opens `/support/faqs?q=…`.
-- `components/SupportCards.jsx` — new mock cards: My tickets, Service status, Support by plan (`selected`), Choose a plan, Billing, Invoices, Add-ons and Support ticket (status timeline, `step` 0–3).
+- `components/SupportCards.jsx` — new mock cards: My tickets, Support by plan (`selected`), Choose a plan, Billing, Invoices, Add-ons and Support ticket (status timeline, `step` 0–3).
 - Builders:
   - `content/support.js`: the `SUPPORT` catalogue, `statement`, `explorer` (44px heads), `faq(title, items)`, `exploreSupport`, `RELATED`, `cta`, and the card builders.
   - `content/shared.js`: the support task lists, the "SSO setup ticket" search, summaries and transcript lines.

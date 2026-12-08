@@ -110,9 +110,14 @@ export default function MobileNav({ id, open, onNavigate }) {
           </li>
         ))}
       </ul>
-      <Button to={ROUTES.bookDemo} onClick={onNavigate} className="mt-6 w-full">
-        Book a demo
-      </Button>
+      <div className="mt-6 flex flex-col gap-3">
+        <Button to={ROUTES.signIn} onClick={onNavigate} intent="secondary" className="w-full">
+          Login
+        </Button>
+        <Button to={ROUTES.getStarted} onClick={onNavigate} className="w-full">
+          Get started
+        </Button>
+      </div>
     </div>
   );
 }

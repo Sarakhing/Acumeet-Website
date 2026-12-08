@@ -5,7 +5,6 @@ import {
   BillingCard,
   InvoicesCard,
   PlansCard,
-  ServiceStatusCard,
   SupportPlansCard,
   TicketCard,
   TicketsCard,
@@ -73,12 +72,6 @@ export const SUPPORT = {
     tagline: 'Check ticket status',
     to: S.ticketStatus,
     figma: '49:168230',
-  },
-  serviceStatus: {
-    title: 'Service status',
-    tagline: 'Service status',
-    to: S.serviceStatus,
-    figma: '49:168369',
   },
   supportPlans: {
     title: 'Support plans',
@@ -185,7 +178,6 @@ export const faq = (title, items) => ({
 /* ------------------------------------------------------------------ */
 
 export const tickets = (opts) => h(TicketsCard, opts);
-export const serviceStatus = (opts) => h(ServiceStatusCard, opts);
 export const supportPlans = (opts) => h(SupportPlansCard, opts);
 export const plans = (opts) => h(PlansCard, opts);
 export const billing = (opts) => h(BillingCard, opts);

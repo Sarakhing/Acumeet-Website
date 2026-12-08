@@ -16,9 +16,6 @@ const PAGES = [
   [S.faqs, () => import('./content/faqs')],
   [S.contact, () => import('./content/contact')],
   [S.raiseTicket, () => import('./content/raise-ticket')],
-  [S.ticketStatus, () => import('./content/ticket-status')],
-  [S.serviceStatus, () => import('./content/service-status')],
-  [S.supportPlans, () => import('./content/support-plans')],
 ];
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');

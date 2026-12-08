@@ -216,9 +216,8 @@ export const ROUTES = {
     faqs: '/support/faqs',
     contact: '/support/contact',
     raiseTicket: '/support/raise-a-ticket',
-    ticketStatus: '/support/ticket-status',
-    serviceStatus: '/support/service-status',
-    supportPlans: '/support/support-plans',
+    ticketStatus: '#ticket-status', // modal, not a page (SiteLayout · TicketStatusHost)
+    supportPlans: '/pricing#support-plans', // section on the pricing page
   },
   pricing: '/pricing',
   // Pricing pages (Figma "16 · Pricing"). 16.02 Plans is the overview's plan cards and 16.07

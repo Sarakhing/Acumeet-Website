@@ -1,4 +1,5 @@
 import { createElement, lazy } from 'react';
+import { Navigate } from 'react-router';
 import { ROUTES } from '@/constants/routes';
 
 /**
@@ -17,6 +18,8 @@ const page = (loadContent) =>
     ),
   );
 
+const redirect = (to) => createElement(Navigate, { to, replace: true });
+
 export const supportRoutes = [
   { path: rel(S.overview), element: page(() => import('./content/overview')) }, // 15.01 · 49:167033
   { path: rel(S.gettingStarted), element: page(() => import('./content/getting-started')) }, // 15.04 · 49:167278
@@ -28,7 +31,9 @@ export const supportRoutes = [
   { path: rel(S.faqs), element: page(() => import('./content/faqs')) }, // 15.11 · 49:167903
   { path: rel(S.contact), element: page(() => import('./content/contact')) }, // 15.12 · 49:168043
   { path: rel(S.raiseTicket), element: page(() => import('./content/raise-ticket')) }, // 15.13 · 49:168095
-  { path: rel(S.ticketStatus), element: page(() => import('./content/ticket-status')) }, // 15.14 · 49:168230
-  { path: rel(S.serviceStatus), element: page(() => import('./content/service-status')) }, // 15.15 · 49:168369
-  { path: rel(S.supportPlans), element: page(() => import('./content/support-plans')) }, // 15.16 · 49:168429
+  // Retired pages (2026-12-08): ticket status is a modal, service status is gone, support plans
+  // live on the pricing page. Old links keep working.
+  { path: 'support/ticket-status', element: redirect(`${S.overview}#ticket-status`) },
+  { path: 'support/service-status', element: redirect(S.overview) },
+  { path: 'support/support-plans', element: redirect(S.supportPlans) },
 ];

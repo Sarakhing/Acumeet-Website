@@ -67,11 +67,11 @@ export default {
       },
     },
 
-    /** More ways to get help: three link cards. */
+    /** More ways to get help: three link cards (ticket status opens the modal). */
     {
       type: 'ways',
       title: 'More ways to get help',
-      lead: 'Follow up on a request, check platform availability or find the right level of support for your team.',
+      lead: 'Follow up on a request, find the right level of support for your team or catch up on what is new.',
       items: [
         {
           icon: 'list-checks',
@@ -83,22 +83,22 @@ export default {
           to: S.ticketStatus,
         },
         {
-          icon: 'pulse',
-          tone: 'green',
-          title: 'Service status',
-          body: 'See current availability across Acumeet services, along with active incidents and scheduled maintenance.',
-          when: 'Check here first if Acumeet is slow or unavailable.',
-          link: 'View service status',
-          to: S.serviceStatus,
-        },
-        {
           icon: 'lifebuoy',
           tone: 'purple',
           title: 'Support plans',
-          body: 'Compare response times, support channels and dedicated assistance across our support plans.',
-          when: 'Useful when your organisation needs faster response times or a named contact.',
+          body: 'See the support included with each Acumeet plan, from guides and email support to a dedicated Customer Success Manager.',
+          when: 'Useful when your organisation needs priority support or a named contact.',
           link: 'Compare support plans',
           to: S.supportPlans,
+        },
+        {
+          icon: 'sparkle',
+          tone: 'green',
+          title: 'Product updates',
+          body: 'Read about the latest features, improvements and fixes, so you know what has changed in Acumeet.',
+          when: 'Check here if something looks different from the last time you used it.',
+          link: 'See product updates',
+          to: ROUTES.resourcesPage.productUpdates,
         },
       ],
     },

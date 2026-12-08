@@ -84,6 +84,64 @@ export default {
       2,
     ),
 
+    /** Support plans (#support-plans): what support each plan includes (was Support 15.16). */
+    {
+      type: 'supportPlans',
+      id: 'support-plans',
+      title: 'Support included with',
+      accent: 'every plan',
+      lead: 'Every plan comes with our guides and Help Center. Paid plans add direct help from our support team, and Enterprise adds a dedicated team and agreed service levels.',
+      tiers: [
+        {
+          name: 'Self-service',
+          plans: 'Free',
+          icon: 'books',
+          tone: 'grey',
+          summary: 'Answers and guidance whenever you need them.',
+          items: ['Help Center and guides', 'FAQs and troubleshooting', 'Product documentation'],
+        },
+        {
+          name: 'Email support',
+          plans: 'Individual',
+          icon: 'file-text',
+          tone: 'blue',
+          summary: 'Help from our support team by email.',
+          items: ['Everything in Self-service', 'Email support', 'Account and billing help'],
+        },
+        {
+          name: 'Priority support',
+          plans: 'Team and Business',
+          icon: 'lightning',
+          tone: 'purple',
+          featured: true,
+          summary: 'Faster handling for teams that rely on Acumeet every day.',
+          items: [
+            'Everything in Email support',
+            'Priority handling of requests',
+            'Help for workspace admins',
+          ],
+        },
+        {
+          name: 'Dedicated support',
+          plans: 'Enterprise',
+          icon: 'handshake',
+          tone: 'magenta',
+          summary: 'A named team and service levels agreed with your organisation.',
+          items: [
+            'Everything in Priority support',
+            'Dedicated Customer Success Manager',
+            'Custom SLA',
+            'Onboarding and rollout support',
+          ],
+        },
+      ],
+      note: {
+        text: 'Need specific response times or a custom service level?',
+        label: 'Talk to sales',
+        to: ROUTES.contactSales,
+      },
+    },
+
     /** Checklist · Not sure which plan fits? (49:173862). */
     {
       type: 'checklist',

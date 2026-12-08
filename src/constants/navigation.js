@@ -1,9 +1,6 @@
 import { ROUTES } from './routes';
 
-export const NAV_SECONDARY = [
-  { label: 'Pricing', to: ROUTES.pricing },
-  { label: 'Sign in', to: ROUTES.signIn },
-];
+export const NAV_SECONDARY = [{ label: 'Pricing', to: ROUTES.pricing }];
 
 /** Footer — Figma "Footer" (19:15204). */
 export const FOOTER_CONTACT = [

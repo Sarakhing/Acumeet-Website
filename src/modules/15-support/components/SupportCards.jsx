@@ -92,41 +92,6 @@ export function TicketsCard({ width = 350, shadow }) {
   );
 }
 
-/** "Service status": six operational components. */
-export function ServiceStatusCard({ width = 350, shadow }) {
-  const rows = [
-    'Web app',
-    'Meeting capture',
-    'Transcription',
-    'Search and Atlas',
-    'Connected tools',
-    'REST API and webhooks',
-  ];
-  return (
-    <MockCard
-      title="Service status"
-      width={width}
-      shadow={shadow}
-      gap={10}
-      aside={
-        <Pill tone="green" dot>
-          All systems operational
-        </Pill>
-      }
-    >
-      {rows.map((r) => (
-        <div key={r} className={cn(ROW, 'py-2')}>
-          <span className="flex-1 text-[12px] text-ink-900">{r}</span>
-          <span className="flex items-center gap-1.5 text-[11px] text-[#0e8a5f]">
-            <span className="size-1.5 rounded-full bg-current" /> Operational
-          </span>
-        </div>
-      ))}
-      <p className="mt-1 font-mono text-[10.5px] text-ink-500">Updated 2 min ago</p>
-    </MockCard>
-  );
-}
-
 /** "Support by plan": four plan rows, `selected` row highlighted. */
 export function SupportPlansCard({ width = 350, shadow, selected = 3 }) {
   const rows = [

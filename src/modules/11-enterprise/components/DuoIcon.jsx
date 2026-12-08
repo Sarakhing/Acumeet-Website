@@ -1,7 +1,7 @@
 /**
  * Duotone "Ic / …" icon recoloured at runtime: the tone layer (the `opacity="0.7"` path) takes
  * `tone`, the line layer is ink (or `line`, e.g. white on dark cards). Sources are the mega-menu icons (any tint — only the shapes are
- * used), plus the Deployment / Enterprise / Company extras (cloud, funnel-simple, calendar-check).
+ * used), plus the Deployment / Enterprise / Company extras (cloud, funnel-simple, calendar-check) and Support's upload-simple.
  */
 const RAW = import.meta.glob(
   [
@@ -9,6 +9,7 @@ const RAW = import.meta.glob(
     '/src/assets/images/deployment/ic-*.svg',
     '/src/assets/images/enterprise/ic-*.svg',
     '/src/assets/images/company/ic-*.svg',
+    '/src/assets/images/support/ic-*.svg',
   ],
   { eager: true, query: '?raw', import: 'default' },
 );

@@ -80,7 +80,7 @@ export function DSplit({ eyebrow, title, body, lead, chips, aside, tone = 'muted
           {lead && <p className="pt-0.5 text-[18px] leading-[1.6] text-[#4f5566]">{lead}</p>}
         </div>
         {aside ?? (
-          <div className={cn('flex flex-col gap-6', eyebrow ? 'lg:pt-[30px]' : 'lg:pt-1.5')}>
+          <div className={cn('flex flex-col gap-6', 'lg:pt-1.5')}>
             {[body].flat().map((p) => (
               <p
                 key={p}

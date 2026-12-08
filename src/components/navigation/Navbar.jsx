@@ -184,8 +184,11 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-            <Button to={ROUTES.bookDemo} size="md">
-              Book a demo
+            <Button to={ROUTES.signIn} size="md" intent="secondary">
+              Login
+            </Button>
+            <Button to={ROUTES.getStarted} size="md">
+              Get started
             </Button>
           </div>
 

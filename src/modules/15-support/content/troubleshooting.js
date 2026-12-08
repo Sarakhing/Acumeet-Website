@@ -38,7 +38,7 @@ export default {
     title: 'Troubleshooting',
     lead: 'Quick answers and fixes for common issues.',
     primary: RAISE,
-    secondary: link('Check service status', SUPPORT.serviceStatus.to),
+    secondary: link('Check ticket status', SUPPORT.ticketStatus.to),
     window: capture('Mon, Jun 8', MEETINGS, { width: 500 }),
     overlay: supTasks(4, ['Jun 3', 'May 8', 'Today'], { width: 360, shadow: 'float' }),
     overlayY: 327,
