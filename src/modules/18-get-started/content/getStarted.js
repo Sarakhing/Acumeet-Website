@@ -13,7 +13,7 @@ export const gsBreadcrumb = (label) => [
 /** The Trust Center / Privacy Policy links under every hero-and-form. */
 export const TRUST_LINKS = [
   { label: 'Trust Center', to: ROUTES.trustCenter },
-  { label: 'Privacy Policy', to: ROUTES.legal.privacy },
+  { label: 'Privacy policy', to: ROUTES.legal.privacy },
 ];
 
 export const NAMES = [

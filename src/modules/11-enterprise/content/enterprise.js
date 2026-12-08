@@ -112,7 +112,7 @@ export const ENTERPRISE = {
     figma: '49:69408',
   },
   poc: {
-    title: 'Proof of Concept',
+    title: 'Proof of concept',
     tab: 'Proof of concept',
     icon: 'target',
     tagline: 'Test Acumeet on your real workflows',
@@ -167,11 +167,11 @@ export const TALK = CONTACT('Talk to enterprise');
 export const TRUST = { label: 'Visit the Trust Center', to: ROUTES.trustCenter };
 export const link = (label, to) => ({ label, to });
 
-/** Home / Enterprise Overview / {page}; PoC sub-pages add "Proof of Concept". */
+/** Home / Enterprise Overview / {page}; PoC sub-pages add "Proof of concept". */
 export const entBreadcrumb = (label, { poc = false } = {}) => [
   { label: 'Home', to: ROUTES.home },
   { label: 'Enterprise overview', to: E.overview },
-  ...(poc ? [{ label: 'Proof of Concept', to: E.poc }] : []),
+  ...(poc ? [{ label: 'Proof of concept', to: E.poc }] : []),
   { label },
 ];
 

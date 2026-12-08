@@ -41,7 +41,7 @@ export const COMPARE = {
     figma: '49:116107',
   },
   enterprisePlatforms: {
-    title: 'Acumeet vs Enterprise Meeting Intelligence platforms',
+    title: 'Acumeet vs enterprise meeting intelligence platforms',
     tile: 'Acumeet vs enterprise platforms',
     tagline: 'Enterprise meeting intelligence should go beyond recording the meeting',
     vs: 'Enterprise\nplatforms',
@@ -93,10 +93,11 @@ export const COMPARE = {
 export const DEMO = { label: 'Book a demo', to: ROUTES.bookDemo };
 export const ENTERPRISE_DEMO = { label: 'Request an enterprise demo', to: ROUTES.bookDemo };
 
-/** Home / Why Acumeet / {page}. */
-export const cmpBreadcrumb = (label) => [
+/** Home / Why Acumeet / Competitive comparison / {page} (the comparison overview stops a level up). */
+export const cmpBreadcrumb = (label, { overview = false } = {}) => [
   { label: 'Home', to: ROUTES.home },
   { label: 'Why Acumeet', to: C.why },
+  ...(overview ? [] : [{ label: 'Competitive comparison', to: ROUTES.compare }]),
   { label },
 ];
 

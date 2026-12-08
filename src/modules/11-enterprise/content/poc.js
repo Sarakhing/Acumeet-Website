@@ -16,7 +16,7 @@ const POC_PAGES = ['requestPoc', 'pocProcess', 'pocScope', 'pocSuccess'];
 
 /** 11.14 · Proof of Concept (Figma 49:69557). */
 export default {
-  breadcrumb: entBreadcrumb('Proof of Concept'),
+  breadcrumb: entBreadcrumb('Proof of concept'),
 
   /** 01 · Hero (835): upcoming meetings behind action items. */
   ...entPage('poc', {
@@ -71,7 +71,7 @@ export default {
     {
       type: 'directory',
       eyebrow: 'Proof of concept',
-      title: 'Explore Proof of Concept',
+      title: 'Explore proof of concept',
       items: POC_PAGES.map((k) => ({
         title: ENTERPRISE[k].title,
         description: ENTERPRISE[k].tagline,

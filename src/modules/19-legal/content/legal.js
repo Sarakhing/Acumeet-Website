@@ -5,7 +5,7 @@ const L = ROUTES.legal;
 /** Legal catalogue (Figma "19 · Legal"): hero copy and Figma hero height per document. */
 export const LEGAL = {
   privacy: {
-    title: 'Privacy Policy',
+    title: 'Privacy policy',
     lead: 'How Acumeet collects, uses and protects personal information.',
     to: L.privacy,
     height: 439,
@@ -17,25 +17,25 @@ export const LEGAL = {
     height: 432,
   },
   cookies: {
-    title: 'Cookie Policy',
+    title: 'Cookie policy',
     lead: 'How Acumeet uses cookies and similar technologies.',
     to: L.cookies,
     height: 455,
   },
   dpa: {
-    title: 'Data Processing Agreement',
+    title: 'Data processing agreement',
     lead: 'The terms under which Acumeet processes personal data on your behalf.',
     to: L.dpa,
     height: 416,
   },
   acceptableUse: {
-    title: 'Acceptable Use Policy',
+    title: 'Acceptable use policy',
     lead: 'The rules for using Acumeet responsibly.',
     to: L.acceptableUse,
     height: 456,
   },
   security: {
-    title: 'Security Policy',
+    title: 'Security policy',
     lead: 'A summary of how Acumeet protects customer data.',
     to: L.security,
     height: 496,

@@ -62,7 +62,7 @@ export default function Footer() {
             </Link>
             <span aria-hidden="true">·</span>
             <Link to={ROUTES.legal.terms} className="hover:text-white">
-              Terms and conditions
+              Terms & conditions
             </Link>
           </p>
         </div>

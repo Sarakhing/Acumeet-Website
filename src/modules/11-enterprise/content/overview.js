@@ -27,6 +27,8 @@ export default {
     ],
     compact: heroActions,
   }),
+  /** No tab strip here: the "Explore enterprise" journey below already lists every page. */
+  tab: null,
 
   sections: [
     /** E · Overview (49:67933). */

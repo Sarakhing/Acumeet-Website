@@ -8,7 +8,7 @@ import { SNIPPETS, SUMMARY_JSON } from '../content/snippets';
 const LANGS = ['cURL', 'JavaScript', 'Python'];
 
 /**
- * Figma "D · Hero" (14.01): night band with a grid and magenta / blue glows. Left: "Early access ·
+ * Figma "D · Hero" (14.01): night band with a grid and a soft top light (glows toned down). Left: "Early access ·
  * BUILD WITH ACUMEET", 64px title with a gradient accent, lead, two buttons and a BASE URL chip.
  * Right: a code window with cURL / JavaScript / Python tabs and the JSON response, plus a white
  * "summary.ready" toast overlapping its lower left.
@@ -27,7 +27,7 @@ export default function DevHero({ title, accent, lead, primary, secondary }) {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(520px 380px at 12% 0%, rgb(158 0 89 / 0.5), transparent 70%), radial-gradient(520px 420px at 95% 95%, rgb(0 77 229 / 0.45), transparent 70%)',
+            'radial-gradient(760px 480px at 20% -60px, rgb(255 255 255 / 0.07), transparent 70%), radial-gradient(560px 420px at 92% 90%, rgb(0 77 229 / 0.08), transparent 70%)',
         }}
       />
       <Container
@@ -37,16 +37,10 @@ export default function DevHero({ title, accent, lead, primary, secondary }) {
         <div className="flex flex-col items-start gap-6">
           <p className="flex items-center gap-3">
             <EarlyAccess dark />
-            <span className="eyebrow-dark">
-              Build with Acumeet
-            </span>
+            <span className="eyebrow-dark">Build with Acumeet</span>
           </p>
           <h1 className="text-[40px] font-medium leading-[1.06] tracking-[-1.6px] text-white sm:text-[52px] lg:text-[64px]">
-            {title}{' '}
-            <span>
-              {accent}
-            </span>
-            .
+            {title} <span>{accent}</span>.
           </h1>
           <p className="text-[16px] leading-[1.6] text-[#b9b9c8]">{lead}</p>
           <div className="flex flex-wrap gap-3">
