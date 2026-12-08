@@ -363,7 +363,7 @@ export const MEGA_MENU = [
         {
           title: 'Support',
           links: [
-            link('Help Center', `${SUP}/help-center`, 'books', 'green'),
+            link('Help Center', ROUTES.helpCenter, 'books', 'green'),
             link('Getting started', `${SUP}/getting-started`, 'target', 'purple'),
             link('Feature guides', `${SUP}/feature-guides`, 'books', 'blue'),
             link('Administration', `${SUP}/administration`, 'user-check', 'green'),

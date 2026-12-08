@@ -202,12 +202,13 @@ export const ROUTES = {
     apiReference: '/developers/api-reference',
     resources: '/developers/resources',
   },
+  // Help Center (Figma "15 · Help Center"): stands alone, not under /support.
+  helpCenter: '/help-center',
   support: '/support',
   // Support pages (Figma "15 · Support"); slugs match the header mega menu. 15.03 Documentation is
   // 13.12 and 15.06 Integration Guides is 14.07.
   supportPage: {
     overview: '/support',
-    helpCenter: '/support/help-center',
     gettingStarted: '/support/getting-started',
     featureGuides: '/support/feature-guides',
     administration: '/support/administration',

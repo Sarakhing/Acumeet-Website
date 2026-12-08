@@ -20,9 +20,16 @@ const page = (loadContent) =>
 
 const redirect = (to) => createElement(Navigate, { to, replace: true });
 
+const HelpCollectionPage = lazy(() => import('./pages/HelpCollectionPage'));
+const HelpArticlePage = lazy(() => import('./pages/HelpArticlePage'));
+const HC = rel(ROUTES.helpCenter);
+
 export const supportRoutes = [
   { path: rel(S.overview), element: page(() => import('./content/overview')) }, // 15.01 · 49:167033
-  { path: rel(S.helpCenter), element: page(() => import('./content/help-center')) }, // 15.02 · 392:73803
+  // Help Center stands alone at /help-center: overview, collections, articles (Figma 441:78752).
+  { path: HC, element: page(() => import('./content/help-center')) }, // 392:73803
+  { path: `${HC}/:collection`, element: createElement(HelpCollectionPage) }, // 406:65575
+  { path: `${HC}/:collection/:article`, element: createElement(HelpArticlePage) }, // 448:70982
   { path: rel(S.gettingStarted), element: page(() => import('./content/getting-started')) }, // 15.04 · 49:167278
   { path: rel(S.featureGuides), element: page(() => import('./content/feature-guides')) }, // 15.05 · 49:167407
   { path: rel(S.administration), element: page(() => import('./content/administration')) }, // 15.07 · 49:167457
@@ -35,6 +42,7 @@ export const supportRoutes = [
   // Retired pages (2026-12-08): ticket status is a modal, service status is gone, support plans
   // live on the pricing page. Old links keep working.
   { path: 'support/ticket-status', element: redirect(`${S.overview}#ticket-status`) },
+  { path: 'support/help-center', element: redirect(ROUTES.helpCenter) },
   { path: 'support/service-status', element: redirect(S.overview) },
   { path: 'support/support-plans', element: redirect(S.supportPlans) },
 ];

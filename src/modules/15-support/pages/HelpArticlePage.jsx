@@ -1,0 +1,460 @@
+import { useEffect, useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router';
+import Breadcrumb from '@/components/navigation/Breadcrumb';
+import Container from '@/components/ui/Container';
+import DotGrid from '@/components/patterns/DotGrid';
+import DuoIcon from '@/modules/11-enterprise/components/DuoIcon';
+import { ROUTES } from '@/constants/routes';
+import { cn } from '@/utils/cn';
+import { TINTS } from '../components/HelpCenter';
+import { NeedMoreHelp } from '../components/HelpAside';
+import {
+  articleByTitle,
+  articlePath,
+  collectionPath,
+  findArticle,
+  findCollection,
+  headingId,
+  slugify,
+} from '../help-center/data';
+
+/** Walkthrough GIFs, named {collection}--{article}.gif. */
+const GIFS = import.meta.glob('/src/assets/images/help-center/*.gif', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const gifFor = (a) =>
+  GIFS[`/src/assets/images/help-center/${a.collection}--${slugify(a.title)}.gif`];
+
+const isHeading = (b) => typeof b === 'string' && b.startsWith('## ');
+
+/**
+ * Help Center article page (Figma "15.A · Article", 448:70982; one per article): collection nav
+ * on the left, the article in the middle, "On this page" and "Need more help?" on the right.
+ * Below 1280px the contents list is dropped; below 1024px the collection nav moves under the
+ * article.
+ */
+export default function HelpArticlePage() {
+  const { collection, article } = useParams();
+  const c = findCollection(collection);
+  const a = c && findArticle(collection, article);
+  const headings = a ? a.body.filter(isHeading).map((b) => b.slice(3)) : [];
+  const active = useScrollSpy(headings.map(headingId));
+  if (!a) return <Navigate to={c ? collectionPath(c.slug) : ROUTES.helpCenter} replace />;
+
+  const t = TINTS[c.tint] ?? TINTS.blue;
+
+  return (
+    <>
+      <Breadcrumb
+        items={[
+          { label: 'Home', to: ROUTES.home },
+          { label: 'Help Center', to: ROUTES.helpCenter },
+          { label: c.title, to: collectionPath(c.slug) },
+          { label: a.title },
+        ]}
+      />
+
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-12 py-12 lg:grid-cols-[minmax(200px,232px)_minmax(0,680px)] lg:justify-between lg:gap-10 lg:py-16 xl:grid-cols-[minmax(180px,232px)_minmax(0,680px)_minmax(180px,232px)]">
+        {/* Collection nav: left column on desktop, after the article on smaller screens. */}
+        <nav aria-label={c.title} className="order-2 lg:order-none">
+          <div className="lg:sticky lg:top-[92px]">
+            <Link
+              to={collectionPath(c.slug)}
+              className="mb-3 flex items-center gap-2.5 text-[15px] font-medium leading-[1.4] text-ink-900 hover:text-brand-magenta"
+            >
+              <DuoIcon
+                name={c.icon}
+                tone={t.tone}
+                line={c.tint === 'dark' ? '#ffffff' : undefined}
+                size={17}
+                className="shrink-0"
+              />
+              {c.title}
+            </Link>
+            <ul className="flex flex-col gap-0.5">
+              {c.rows.map(([title]) => {
+                const target = articleByTitle(title, c.slug);
+                const current = target === a;
+                const cls = 'block rounded-lg px-3 py-2 text-[13px] leading-[1.45]';
+                return (
+                  <li key={title}>
+                    {current ? (
+                      <span
+                        aria-current="page"
+                        className={cn(cls, 'bg-[#f9f0f5] font-medium text-brand-magenta')}
+                      >
+                        {title}
+                      </span>
+                    ) : target ? (
+                      <Link
+                        to={articlePath(target)}
+                        className={cn(cls, 'text-ink-600 hover:bg-[#fafafa] hover:text-ink-900')}
+                      >
+                        {title}
+                      </Link>
+                    ) : (
+                      <span className={cn(cls, 'text-ink-500')}>{title}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <Link
+              to={collectionPath(c.slug)}
+              className="mt-4 inline-flex px-3 text-[13px] font-medium leading-[1.5] text-ink-600 hover:text-ink-900"
+            >
+              ← All {c.title.toLowerCase()}
+            </Link>
+          </div>
+        </nav>
+
+        <article className="min-w-0">
+          <h1 className="text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-ink-900 lg:text-[40px]">
+            {a.title}
+          </h1>
+          <p className="mt-4 text-[17px] leading-[1.55] text-ink-600 lg:text-[19px]">{a.lead}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-[#e4e4e7] pb-6 leading-[1.5]">
+            <span
+              aria-hidden="true"
+              className="flex size-7 items-center justify-center rounded-full bg-ink-800 text-[12px] font-semibold text-white"
+            >
+              A
+            </span>
+            <span className="text-[13px] font-medium text-ink-900">Acumeet Support</span>
+            <Dot />
+            <span className="font-mono text-[12px] text-ink-600">Updated {a.updated}</span>
+            <Dot />
+            <span className="font-mono text-[12px] text-ink-600">{a.minutes} min read</span>
+          </div>
+
+          <div className="mt-2">
+            {a.body.map((b, i) => (
+              <Block key={i} block={b} article={a} tint={c.tint} />
+            ))}
+          </div>
+
+          <Feedback key={articlePath(a)} />
+
+          {a.related?.length > 0 && (
+            <section className="mt-12">
+              <h2 className="mb-3 text-[20px] font-medium leading-[1.35] text-ink-900">
+                Related articles
+              </h2>
+              <ul className="border-b border-[#e4e4e7]">
+                {a.related.map((title) => {
+                  const r = articleByTitle(title, c.slug);
+                  return (
+                    <li key={title} className="border-t border-[#e4e4e7]">
+                      {r ? (
+                        <Link
+                          to={articlePath(r)}
+                          className="group flex items-center justify-between gap-4 py-4 text-[16px] font-medium leading-[1.45] text-ink-900"
+                        >
+                          <span className="group-hover:text-brand-magenta">{title}</span>
+                          <span
+                            aria-hidden="true"
+                            className="text-brand-magenta transition-transform group-hover:translate-x-1"
+                          >
+                            →
+                          </span>
+                        </Link>
+                      ) : (
+                        <span className="block py-4 text-[16px] font-medium leading-[1.45] text-ink-600">
+                          {title}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
+          {/* Contents list is hidden below 1280px, so the help box sits under the article. */}
+          <div className="mt-12 xl:hidden">
+            <NeedMoreHelp />
+          </div>
+        </article>
+
+        <aside className="hidden xl:block">
+          <div className="sticky top-[92px] flex flex-col gap-8">
+            {headings.length > 0 && (
+              <nav aria-label="On this page">
+                <h2 className="mb-3 text-[13px] font-medium leading-[1.5] text-ink-900">
+                  On this page
+                </h2>
+                <ul>
+                  {headings.map((h) => {
+                    const id = headingId(h);
+                    const on = active === id;
+                    return (
+                      <li key={id}>
+                        <a
+                          href={`#${id}`}
+                          className={cn(
+                            'block border-l-2 py-1.5 pl-3 text-[13px] leading-[1.45] transition-colors',
+                            on
+                              ? 'border-brand-magenta font-medium text-brand-magenta'
+                              : 'border-[#e4e4e7] text-ink-600 hover:text-ink-900',
+                          )}
+                        >
+                          {h}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            )}
+            <NeedMoreHelp />
+          </div>
+        </aside>
+      </Container>
+    </>
+  );
+}
+
+const Dot = () => (
+  <span aria-hidden="true" className="text-[12px] text-ink-500">
+    ·
+  </span>
+);
+
+/** The heading whose section is in view (the last one scrolled past the nav). */
+function useScrollSpy(ids) {
+  const key = ids.join('|');
+  const [active, setActive] = useState(ids[0]);
+  useEffect(() => {
+    const list = key ? key.split('|') : [];
+    if (!list.length) return undefined;
+    const onScroll = () => {
+      let current = list[0];
+      for (const id of list) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) current = id;
+      }
+      // At the very bottom the last section may be too short to reach the line.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
+        current = list.at(-1);
+      setActive(current);
+    };
+    const frame = requestAnimationFrame(onScroll); // first read once the new article has laid out
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [key]);
+  return active;
+}
+
+/** One body block (see help-center/articles.js for the forms). */
+function Block({ block: b, article, tint }) {
+  if (isHeading(b)) {
+    const text = b.slice(3);
+    return (
+      <h2
+        id={headingId(text)}
+        className="mb-3 mt-9 scroll-mt-28 text-[22px] font-medium leading-[1.3] tracking-[-0.01em] text-ink-900 lg:text-[24px]"
+      >
+        {text}
+      </h2>
+    );
+  }
+  if (typeof b === 'string')
+    return <p className="my-4 text-[16px] leading-[1.7] text-[#26262e]">{b}</p>;
+  if (b.steps)
+    return (
+      <ol className="my-5 flex flex-col gap-3">
+        {b.steps.map((s, i) => (
+          <li key={i} className="flex gap-3">
+            <span className="mt-px flex size-[26px] shrink-0 items-center justify-center rounded-full bg-[#f7ebf2] font-mono text-[12px] font-medium text-brand-magenta">
+              {i + 1}
+            </span>
+            <span className="text-[16px] leading-[1.65] text-[#26262e]">{s}</span>
+          </li>
+        ))}
+      </ol>
+    );
+  if (b.note)
+    return (
+      <div className="my-6 flex gap-3 rounded-xl border border-[#ccdfff] bg-[#eef4ff] px-[18px] py-4">
+        <span aria-hidden="true" className="text-[16px] leading-[1.5] text-brand-blue">
+          ⓘ
+        </span>
+        <p className="text-[15px] leading-[1.6] text-[#26262e]">
+          <span className="sr-only">Note: </span>
+          {b.note}
+        </p>
+      </div>
+    );
+  if (b.media) return <Media src={gifFor(article)} url={b.media} caption={b.caption} tint={tint} />;
+  if (b.code) return <Code lines={b.code} label={b.label} caption={b.caption} />;
+  return null;
+}
+
+/** Window chrome: three dots and a label. */
+function Chrome({ label, dark }) {
+  return (
+    <div
+      className={cn(
+        'flex items-center gap-3 border-b px-3.5 py-2.5',
+        dark ? 'border-[#2a2a36]' : 'border-[#e4e4e7]',
+      )}
+    >
+      <span aria-hidden="true" className="flex gap-1.5">
+        <span className="size-2 rounded-full bg-[#ff5f57]" />
+        <span className="size-2 rounded-full bg-[#febc2e]" />
+        <span className="size-2 rounded-full bg-[#28c840]" />
+      </span>
+      {label && (
+        <span
+          className={cn(
+            'truncate font-mono text-[11px] leading-[1.4]',
+            dark ? 'text-[#8b8b99]' : 'text-ink-500',
+          )}
+        >
+          {label}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** Walkthrough GIF in a browser window on the collection's tint. */
+function Media({ src, url, caption, tint }) {
+  const dark = tint === 'dark';
+  const t = TINTS[tint] ?? TINTS.blue;
+  if (!src) return null;
+  return (
+    <figure className="my-7">
+      <div
+        className="relative overflow-hidden rounded-2xl border border-[#e4e4e7] p-4 sm:p-7"
+        style={{ backgroundColor: t.bg }}
+      >
+        <DotGrid tone={dark ? 'dark' : 'light'} />
+        <div className="relative overflow-hidden rounded-xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-10px_rgba(10,10,18,0.12)]">
+          <Chrome label={url} />
+          <img
+            src={src}
+            alt={caption?.replace(/^Walkthrough · /, '')}
+            className="block h-auto w-full"
+          />
+        </div>
+      </div>
+      {caption && (
+        <figcaption className="mt-3 font-mono text-[12px] leading-[1.5] text-ink-500">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** Colours one code line like the design: comments, commands/headers, string values. */
+function CodeLine({ line }) {
+  if (!line) return <span>&nbsp;</span>;
+  if (line.trimStart().startsWith('#')) return <span className="text-[#8b8b99]">{line}</span>;
+  const json = line.match(/^(\s*)("[^"]+")(:\s*)(.*)$/);
+  if (json) {
+    const [, indent, key, colon, rest] = json;
+    const value = rest.match(/^("[^"]*")(.*)$/);
+    const keyColor = key === '"next_cursor"' ? 'text-[#c7a6ff]' : 'text-[#e6e6ef]';
+    return (
+      <span>
+        {indent}
+        <span className={keyColor}>{key}</span>
+        <span className="text-[#e6e6ef]">{colon}</span>
+        {value ? (
+          <>
+            <span className="text-[#ffd27a]">{value[1]}</span>
+            <span className="text-[#e6e6ef]">{value[2]}</span>
+          </>
+        ) : (
+          <span className="text-[#e6e6ef]">{rest}</span>
+        )}
+      </span>
+    );
+  }
+  // Commands, request lines and headers (anything that isn't JSON punctuation).
+  if (/^\s*[{}[\]]/.test(line)) return <span className="text-[#e6e6ef]">{line}</span>;
+  return <span className="text-[#7ee2a8]">{line}</span>;
+}
+
+/** Code sample in a terminal window on a dark dotted frame. */
+function Code({ lines, label, caption }) {
+  return (
+    <figure className="my-7">
+      <div className="relative overflow-hidden rounded-2xl bg-[#16161f] p-4 sm:p-7">
+        <DotGrid tone="dark" />
+        <div className="relative mx-auto max-w-[540px] overflow-hidden rounded-[14px] border border-[#2a2a36] bg-ink-800">
+          <Chrome label={label} dark />
+          <pre className="overflow-x-auto px-5 py-4 font-mono text-[12px] leading-[1.6]">
+            <code className="flex flex-col">
+              {lines.map((l, i) => (
+                <CodeLine key={i} line={l} />
+              ))}
+            </code>
+          </pre>
+        </div>
+      </div>
+      {caption && (
+        <figcaption className="mt-3 font-mono text-[12px] leading-[1.5] text-ink-500">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+const Thumb = ({ down }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    className={cn('size-4', down && 'rotate-180')}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-7a2.5 2.5 0 0 1 2.5 2.5V9h5.6a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.8 21H7" />
+  </svg>
+);
+
+/** "Was this article helpful?" — thanks the reader (no answers are sent anywhere yet). */
+function Feedback() {
+  const [answer, setAnswer] = useState(null);
+  return (
+    <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#e4e4e7] bg-[#fafafa] px-[22px] py-5 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-[16px] font-medium leading-[1.5] text-ink-900" aria-live="polite">
+        {answer ? 'Thanks for letting us know.' : 'Was this article helpful?'}
+      </p>
+      {!answer && (
+        <div className="flex gap-2.5">
+          {['Yes', 'No'].map((label) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setAnswer(label)}
+              className="inline-flex items-center gap-2 rounded-pill border border-[#e4e4e7] bg-white px-4 py-2 text-[14px] font-medium leading-none text-ink-900 transition-colors hover:border-ink-300"
+            >
+              <Thumb down={label === 'No'} />
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {answer === 'No' && (
+        <Link
+          to={`${ROUTES.supportPage.overview}#ticket`}
+          className="text-[14px] font-medium text-ink-900 underline underline-offset-2"
+        >
+          Tell our support team what was missing
+        </Link>
+      )}
+    </div>
+  );
+}

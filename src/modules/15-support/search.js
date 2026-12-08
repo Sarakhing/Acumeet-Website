@@ -7,7 +7,7 @@ import { ROUTES } from '@/constants/routes';
  */
 const S = ROUTES.supportPage;
 const PAGES = [
-  [S.helpCenter, () => import('./content/help-center')],
+  [ROUTES.helpCenter, () => import('./content/help-center')],
   [S.gettingStarted, () => import('./content/getting-started')],
   [S.featureGuides, () => import('./content/feature-guides')],
   [S.administration, () => import('./content/administration')],
@@ -60,15 +60,33 @@ function entriesFor(to, c) {
   return out;
 }
 
+/** Every Help Center article, with its headings and text as hidden match keys. */
+const helpArticles = () =>
+  import('./help-center/data').then(({ ARTICLES, articlePath, findCollection }) =>
+    ARTICLES.map((a) => ({
+      kind: 'Article',
+      title: a.title,
+      text: a.lead,
+      keys: a.body
+        .map((b) =>
+          typeof b === 'string' ? b.replace(/^## /, '') : (b.steps ?? [b.note]).join(' '),
+        )
+        .join(' '),
+      to: articlePath(a),
+      page: findCollection(a.collection)?.title ?? 'Help Center',
+    })),
+  );
+
 let index;
 export function loadSupportIndex() {
-  index ??= Promise.all(
-    PAGES.map(([to, load]) =>
+  index ??= Promise.all([
+    helpArticles().catch(() => []),
+    ...PAGES.map(([to, load]) =>
       load()
         .then((m) => entriesFor(to, m.default ?? {}))
         .catch(() => []),
     ),
-  ).then((lists) => {
+  ]).then((lists) => {
     const seen = new Set();
     return lists.flat().filter((e) => {
       const key = `${e.kind}|${e.title}|${e.to}`;

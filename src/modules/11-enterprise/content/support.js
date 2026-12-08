@@ -22,7 +22,7 @@ export default {
     title: 'Support for enterprise teams',
     lead: 'A clear path to product guidance and issue resolution for technical and business stakeholders.',
     primary: CONTACT('Contact enterprise support'),
-    secondary: link('Visit the Help Center', ROUTES.supportPage.helpCenter),
+    secondary: link('Visit the Help Center', ROUTES.helpCenter),
     slides: [
       [
         'Decisions',
