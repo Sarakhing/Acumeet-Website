@@ -51,7 +51,7 @@ const to = (label, path) => ({ label, to: path });
 export const CONTACT_SALES = to('Contact sales', ROUTES.contactSales);
 export const DEMO = to('Book a demo', ROUTES.bookDemo);
 export const VIEW_PRICING = to('View pricing', P.overview);
-export const TRY_FREE = to('Try free', ROUTES.getStarted);
+export const TRY_FREE = to('Try free', ROUTES.appGetStarted);
 export const REQUEST_POC = to('Request a PoC', ROUTES.enterprisePage.requestPoc);
 
 /** Home / Pricing Overview / {page}. */

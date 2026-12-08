@@ -23,7 +23,7 @@ export default {
     title: 'Get started with',
     accent: 'Acumeet',
     lead: 'Set up Acumeet and connect your first meeting platform.',
-    primary: link('Sign up', ROUTES.getStarted),
+    primary: link('Sign up', ROUTES.appGetStarted),
     secondary: CONTACT_SUPPORT,
     height: 820,
     copyHeight: 224,

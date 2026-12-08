@@ -13,7 +13,7 @@ export const PLANS = [
     monthly: '$0',
     unit: 'free forever',
     audience: 'For trying Acumeet on your own meetings.',
-    cta: { label: 'Try free', to: ROUTES.getStarted },
+    cta: { label: 'Try free', to: ROUTES.appGetStarted },
     ai: ['Essential AI', 'Transcription, summaries and search'],
     includes: 'Free includes:',
     features: [
@@ -32,7 +32,7 @@ export const PLANS = [
     monthly: '$9.99',
     unit: 'seat / month',
     audience: 'For professionals, consultants and freelancers.',
-    cta: { label: 'Get started', to: ROUTES.getStarted },
+    cta: { label: 'Get started', to: ROUTES.appGetStarted },
     ai: ['More AI capacity', 'Redaction AI included'],
     includes: 'Includes Free, plus:',
     features: [
@@ -51,7 +51,7 @@ export const PLANS = [
     monthly: '$18.99',
     unit: 'seat / month',
     audience: 'For small and growing teams.',
-    cta: { label: 'Get started', to: ROUTES.getStarted },
+    cta: { label: 'Get started', to: ROUTES.appGetStarted },
     featured: true, // the most popular plan (blue outline + "Popular" here and on the home teaser)
     ai: ['Team AI', 'Shared meeting library'],
     includes: 'Includes Individual, plus:',
@@ -69,7 +69,7 @@ export const PLANS = [
     monthly: '$30.99',
     unit: 'seat / month',
     audience: 'For larger organisations.',
-    cta: { label: 'Choose business', to: ROUTES.getStarted },
+    cta: { label: 'Choose business', to: ROUTES.appGetStarted },
     ai: ['Governed AI', 'Access and audit controls'],
     includes: 'Includes Team, plus:',
     features: [

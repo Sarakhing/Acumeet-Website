@@ -79,7 +79,11 @@ export const actionItemManagement = {
             due: 'Jun 14',
             avatar: AVATARS['Ruth Godwin'],
           },
-          { title: 'Begin ERP sync audit diagnostics', due: 'Jun 7', avatar: AVATARS['George Nwokoro'] },
+          {
+            title: 'Begin ERP sync audit diagnostics',
+            due: 'Jun 7',
+            avatar: AVATARS['George Nwokoro'],
+          },
           {
             title: 'Identify top recurring items for PO automation pilot',
             due: 'This week',
@@ -95,7 +99,11 @@ export const actionItemManagement = {
         visual: actions(400, 5, [
           { title: 'Confirm supplier onboarding checklist owners', due: 'Jun 9', avatar: sarah },
           { title: 'Draft the Q3 vendor scorecard', due: 'Today', avatar: daniel },
-          { title: 'Share feedback on the vendor approval cycle draft', due: 'Jun 12', avatar: rachel },
+          {
+            title: 'Share feedback on the vendor approval cycle draft',
+            due: 'Jun 12',
+            avatar: rachel,
+          },
         ]),
       },
       {
@@ -222,7 +230,11 @@ export const actionItemManagement = {
             due: 'Jun 12',
             avatar: AVATARS['Ruth Godwin'],
           },
-          { title: 'Begin ERP sync audit diagnostics', due: 'Fri', avatar: AVATARS['George Nwokoro'] },
+          {
+            title: 'Begin ERP sync audit diagnostics',
+            due: 'Fri',
+            avatar: AVATARS['George Nwokoro'],
+          },
           {
             title: 'Identify top recurring items for PO automation pilot',
             due: 'Next week',
@@ -238,7 +250,11 @@ export const actionItemManagement = {
         visual: actions(400, 5, [
           { title: 'Confirm supplier onboarding checklist owners', due: 'Jun 14', avatar: daniel },
           { title: 'Draft the Q3 vendor scorecard', due: 'Jun 7', avatar: sarah },
-          { title: 'Share feedback on the vendor approval cycle draft', due: 'This week', avatar: rachel },
+          {
+            title: 'Share feedback on the vendor approval cycle draft',
+            due: 'This week',
+            avatar: rachel,
+          },
         ]),
       },
       {
@@ -289,6 +305,6 @@ export const actionItemManagement = {
     title: 'Keep the work moving after the meeting',
     lead: 'Connect meeting discussions with the actions that follow. Help your team spend less time reconstructing decisions and more time moving work forward with Acumeet.',
     primary: { label: 'Book a demo', to: ROUTES.bookDemo },
-    secondary: { label: 'Get started', to: ROUTES.getStarted },
+    secondary: { label: 'Get started', to: ROUTES.appGetStarted },
   },
 };

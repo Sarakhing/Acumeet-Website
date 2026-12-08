@@ -137,7 +137,11 @@ export const speakerRecognition = {
         body: 'Make it easier to distinguish different speakers in a meeting transcript so readers can follow the conversation and understand individual contributions.',
         tint: 'lilac',
         pattern: { type: 'dots', size: 'explorer' },
-        visual: h(TalkTimeCard, { width: 480, duration: '60 min', speakers: speakers(25, 25, 20, 15, 15) }),
+        visual: h(TalkTimeCard, {
+          width: 480,
+          duration: '60 min',
+          speakers: speakers(25, 25, 20, 15, 15),
+        }),
       },
       {
         title: 'Clear speaker attribution',
@@ -247,7 +251,11 @@ export const speakerRecognition = {
         body: 'Apply speaker identification or diarization where available to separate contributions in the transcript.',
         tint: 'amber',
         pattern: { type: 'rings', size: 'stepper' },
-        visual: h(TalkTimeCard, { width: 440, duration: '52 min', speakers: speakers(25, 25, 20, 15, 15) }),
+        visual: h(TalkTimeCard, {
+          width: 440,
+          duration: '52 min',
+          speakers: speakers(25, 25, 20, 15, 15),
+        }),
       },
       {
         label: 'Review the conversation',
@@ -284,13 +292,18 @@ export const speakerRecognition = {
   ],
 
   /** Explore more 46:40035 — overline hidden. */
-  related: exploreMore(['aiTranscription', 'analytics', 'meetingIntelligence', 'aiMeetingSummaries']),
+  related: exploreMore([
+    'aiTranscription',
+    'analytics',
+    'meetingIntelligence',
+    'aiMeetingSummaries',
+  ]),
 
   /** CTA band 46:40045. */
   cta: {
     title: 'Give every voice more context',
     lead: 'Make meeting conversations easier to understand and revisit. Explore how Acumeet’s meeting intelligence capabilities can help your team get more value from the conversations that move work forward.',
     primary: { label: 'Book a demo', to: ROUTES.bookDemo },
-    secondary: { label: 'Get started', to: ROUTES.getStarted },
+    secondary: { label: 'Get started', to: ROUTES.appGetStarted },
   },
 };
