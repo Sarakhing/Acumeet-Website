@@ -27,6 +27,8 @@ export default {
           ),
           textarea('notes', 'Anything else we should know?', 'Add any context', true),
         ],
+        booking: true, // after submit: email requester + team, then Microsoft Bookings
+        formId: 'book-demo',
         submit: 'Book a demo',
         thanks:
           'Thanks. Your demo request is in. We will review the details and follow up with the right next step.',

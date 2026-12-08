@@ -109,7 +109,8 @@
  *   text  — headings: a soft top-to-bottom wipe (line by line) while rising into place
  *   copy  — paragraphs: rise, un-blur, fade
  *   block — cards, images, forms: rise with a slight scale-up
- * --reveal-delay staggers siblings that enter together.
+ * --reveal-delay staggers siblings that enter together. data-reveal-from="above" (scrolling up)
+ * flips the movement and the wipe so things come down into place.
  */
 @property --reveal-wipe {
   syntax: '<percentage>';
@@ -120,21 +121,21 @@
   from {
     --reveal-wipe: -30%;
     opacity: 0;
-    transform: translate3d(0, 0.45em, 0);
+    transform: translate3d(0, calc(var(--reveal-dir, 1) * 0.45em), 0);
     filter: blur(6px);
   }
 }
 @keyframes reveal-copy {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, calc(var(--reveal-dir, 1) * 18px), 0);
     filter: blur(4px);
   }
 }
 @keyframes reveal-block {
   from {
     opacity: 0;
-    transform: translate3d(0, 36px, 0) scale(0.97);
+    transform: translate3d(0, calc(var(--reveal-dir, 1) * 36px), 0) scale(0.97);
   }
 }
 [data-reveal='hidden'] {
@@ -159,4 +160,20 @@
 [data-reveal='block'] {
   transform-origin: 50% 100%;
   animation: reveal-block 1s cubic-bezier(0.2, 0.75, 0.2, 1) var(--reveal-delay, 0ms) both;
+}
+[data-reveal-from='above'] {
+  --reveal-dir: -1;
+  transform-origin: 50% 0%;
+}
+[data-reveal='text'][data-reveal-from='above'] {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    #000 calc(var(--reveal-wipe) - 30%),
+    transparent var(--reveal-wipe)
+  );
+  mask-image: linear-gradient(
+    to top,
+    #000 calc(var(--reveal-wipe) - 30%),
+    transparent var(--reveal-wipe)
+  );
 }

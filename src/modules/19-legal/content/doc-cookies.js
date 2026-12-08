@@ -26,5 +26,5 @@ Acumeet will not activate non-essential cookies or similar technologies where pr
 You may use the cookie preference tool displayed on our website to accept, reject or customise non-essential technologies. You may also manage cookies through browser settings. Blocking strictly necessary cookies may affect functionality. Withdrawing consent does not affect processing that occurred before withdrawal.
 
 ## 4.5 Third parties and contact
-Third-party tools may set their own cookies or similar technologies and may process information under their own privacy notices. Contact [privacy email] or info@acumeet.ai with questions.`,
+Third-party tools may set their own cookies or similar technologies and may process information under their own privacy notices. Contact [privacy email] or infotech@acumeet.ai with questions.`,
 };

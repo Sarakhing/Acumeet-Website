@@ -5,12 +5,12 @@ export const NAV_SECONDARY = [{ label: 'Pricing', to: ROUTES.pricing }];
 /** Footer — Figma "Footer" (19:15204). */
 export const FOOTER_CONTACT = [
   { label: '+1 716 317 9506', href: 'tel:+17163179506' },
-  { label: 'info@acumeet.com', href: 'mailto:info@acumeet.com' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-  { label: 'X (Twitter)', href: 'https://x.com' },
-  { label: 'YouTube', href: 'https://www.youtube.com' },
-  { label: 'Facebook', href: 'https://www.facebook.com' },
-  { label: 'Instagram', href: 'https://www.instagram.com' },
+  { label: 'infotech@acumeet.ai', href: 'mailto:infotech@acumeet.ai' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/acumeet-ai/' },
+  { label: 'X (Twitter)', href: 'https://x.com/AcumeetAi' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@AcumeetAi' },
+  { label: 'Facebook', href: 'https://www.facebook.com/acumeetai/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/acumeetai/' },
 ];
 
 export const FOOTER_COLUMNS = [

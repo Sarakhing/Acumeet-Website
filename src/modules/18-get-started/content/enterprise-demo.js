@@ -58,6 +58,8 @@ export default {
             'Your environment, stakeholders and priorities',
           ),
         ],
+        booking: true, // after submit: email requester + team, then Microsoft Bookings
+        formId: 'enterprise-demo',
         submit: 'Request enterprise demo',
         thanks:
           'Thanks. Your enterprise demo request is in. We will review your priorities and follow up with the right next step.',

@@ -12,6 +12,8 @@ import { useLocation } from 'react-router';
  * favour of their children. Only the outermost match animates (a card's own text
  * comes in with the card). Skipped: navigation, dialogs, toasts, anything aria-hidden, anything
  * that already has its own entrance animation (animate-* / hero-rise), and `data-no-reveal`.
+ * It plays both ways: elements hide again once they're off screen and come back in from below
+ * when scrolling down, or from above (moving down into place) when scrolling up.
  * New content is picked up for a few seconds after navigation (pages load lazily); content that
  * appears later from clicks (tabs, search results, panels) is left alone.
  * Does nothing when the visitor prefers reduced motion.
@@ -33,6 +35,7 @@ const SKIP = [
 const MARK = 'data-rv'; // kept on every element we've handled, so it's never picked twice
 const WATCH_MS = 5000; // how long after navigation newly mounted content is still revealed
 const STAGGER_MS = 90;
+const ENTER_RATIO = 0.08; // share of an element that must be visible before it plays
 const MAX_DELAY_MS = 540;
 
 const kindOf = (el) => {
@@ -45,20 +48,32 @@ const kindOf = (el) => {
 
 function finish(el) {
   el.removeAttribute('data-reveal');
+  el.removeAttribute('data-reveal-from');
   el.style.removeProperty('--reveal-delay');
 }
 
-function play(el, delay) {
+/** Hide again once it's off screen, so it plays the next time it comes into view. */
+function hide(el) {
+  el.rvToken = (el.rvToken ?? 0) + 1; // cancels a pending finish from the last play
+  finish(el);
+  el.setAttribute('data-reveal', 'hidden');
+}
+
+function play(el, delay, fromAbove) {
+  const token = (el.rvToken = (el.rvToken ?? 0) + 1);
   if (delay) el.style.setProperty('--reveal-delay', `${delay}ms`);
+  if (fromAbove) el.setAttribute('data-reveal-from', 'above');
   el.setAttribute('data-reveal', el.dataset.rvKind);
   const done = (e) => {
     if (e && e.target !== el) return;
     el.removeEventListener('animationend', done);
-    finish(el);
+    if (el.rvToken === token) finish(el);
   };
   el.addEventListener('animationend', done);
   window.setTimeout(done, 1600 + delay); // in case the animation never runs
 }
+
+const offScreen = (r) => r.bottom <= 0 || r.top >= window.innerHeight;
 
 export default function ScrollReveal() {
   const { pathname } = useLocation();
@@ -71,34 +86,40 @@ export default function ScrollReveal() {
     if (!main || !('IntersectionObserver' in window)) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
+    // Elements stay observed: they play on the way down *and* on the way back up.
     io.current = new IntersectionObserver(
       (entries) => {
         const entering = [];
         const add = (el) => {
           if (el.getAttribute('data-reveal') !== 'hidden' || entering.includes(el)) return;
-          io.current.unobserve(el);
           entering.push(el);
         };
         for (const entry of entries) {
           const el = entry.target;
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.intersectionRatio >= ENTER_RATIO) {
             add(el);
             // Rows come in together, including cards clipped off the side of a scroller.
             for (const sib of el.parentElement?.children ?? []) add(sib);
-          } else if (entry.boundingClientRect.bottom <= 0) {
-            // Already scrolled past (e.g. arriving on a #hash): just show it.
-            io.current.unobserve(el);
-            finish(el);
+          } else if (!entry.isIntersecting && offScreen(entry.boundingClientRect)) {
+            if (el.getAttribute('data-reveal') !== 'hidden') hide(el);
+            for (const sib of el.parentElement?.children ?? []) {
+              if (sib.hasAttribute(MARK) && sib.getAttribute('data-reveal') !== 'hidden') {
+                if (offScreen(sib.getBoundingClientRect())) hide(sib);
+              }
+            }
           }
         }
+        if (!entering.length) return;
         const rects = new Map(entering.map((el) => [el, el.getBoundingClientRect()]));
-        entering
-          .sort(
-            (a, b) => rects.get(a).top - rects.get(b).top || rects.get(a).left - rects.get(b).left,
-          )
-          .forEach((el, i) => play(el, Math.min(i * STAGGER_MS, MAX_DELAY_MS)));
+        // Coming in from the top (scrolling up): start with the one nearest the edge.
+        const fromAbove = rects.get(entering[0]).top < window.innerHeight / 2;
+        const ordered = entering.sort(
+          (a, b) => rects.get(a).top - rects.get(b).top || rects.get(a).left - rects.get(b).left,
+        );
+        if (fromAbove) ordered.reverse();
+        ordered.forEach((el, i) => play(el, Math.min(i * STAGGER_MS, MAX_DELAY_MS), fromAbove));
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      { threshold: [0, ENTER_RATIO] },
     );
 
     scan.current = () => {

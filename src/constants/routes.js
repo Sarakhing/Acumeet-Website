@@ -202,6 +202,9 @@ export const ROUTES = {
     apiReference: '/developers/api-reference',
     resources: '/developers/resources',
   },
+  // Microsoft Bookings page visitors go to after submitting a booking form, to pick a time.
+  bookings:
+    'https://bookings.cloud.microsoft/book/AcumeetAI1@snapnetsolutions.com/?ismsaljsauthenabled',
   // Help Center (Figma "15 · Help Center"): stands alone, not under /support.
   helpCenter: '/help-center',
   support: '/support',

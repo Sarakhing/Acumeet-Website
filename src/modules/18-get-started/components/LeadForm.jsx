@@ -164,15 +164,61 @@ export const INDUSTRY = {
 };
 
 /**
+ * Posts a booking form's answers to /api/demo-request (waits up to 8s so the request isn't cut
+ * off by the redirect). Failures are logged, not shown: the visitor still goes on to Bookings.
+ */
+async function sendDemoRequest(form, fields, formId) {
+  const data = new FormData(form);
+  const value = (f) => data.getAll(f.name).map(String).join(', ').trim();
+  const answers = fields.map((f) => ({ label: f.label, value: value(f) })).filter((a) => a.value);
+  const get = (name) => String(data.get(name) ?? '').trim();
+  try {
+    const res = await fetch('/api/demo-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        form: formId,
+        page: window.location.href,
+        bookingUrl: ROUTES.bookings,
+        name: get('name'),
+        firstName: get('firstName'),
+        lastName: get('lastName'),
+        email: get('email'),
+        organisation: get('organisation'),
+        role: get('role'),
+        answers,
+      }),
+      keepalive: true,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.warn('Demo request was not sent', res.status);
+  } catch (err) {
+    console.warn('Demo request was not sent', err);
+  }
+}
+
+/**
  * Figma "GS · Form · …" (18.03–18.07): an optional 22px title, a two-column field grid (`half`
  * fields pair up), chips (multi-select), textareas, a full-width blue submit and the privacy
- * note; State=Submitted shows a tick, the `thanks` line and "← Back to form". There is no
- * backend yet: submitting validates and shows the confirmation.
+ * note; State=Submitted shows a tick, the `thanks` line and "← Back to form".
+ * `booking` forms (demo requests) post every answer to /api/demo-request, which emails the
+ * requester and the team, then send the visitor to Microsoft Bookings to pick a time. They go to
+ * Bookings even if the request fails, so a visitor is never stuck. Other forms have no backend
+ * yet: submitting validates and shows the confirmation.
  * fields: [{ name, label, type?: text|email|textarea|select|chips, placeholder, half?, optional?, options? }]
  */
-export default function LeadForm({ title, fields, submit, thanks, noun = 'request' }) {
+export default function LeadForm({
+  title,
+  fields,
+  submit,
+  thanks,
+  noun = 'request',
+  booking = false,
+  formId,
+}) {
   const uid = useId();
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const card =
     'rounded-[24px] border border-[#e7e7ee] bg-surface-white p-6 shadow-[0_24px_60px_-30px_rgba(11,11,18,0.18)] sm:p-8';
 
@@ -202,9 +248,14 @@ export default function LeadForm({ title, fields, submit, thanks, noun = 'reques
   return (
     <form
       className={cn(card, 'flex flex-col gap-[18px]')}
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (e.currentTarget.checkValidity()) setSent(true);
+        const form = e.currentTarget;
+        if (!form.checkValidity()) return;
+        if (!booking) return setSent(true);
+        setSending(true);
+        await sendDemoRequest(form, fields, formId);
+        window.location.assign(ROUTES.bookings);
       }}
     >
       {title && (
@@ -219,10 +270,16 @@ export default function LeadForm({ title, fields, submit, thanks, noun = 'reques
       </div>
       <button
         type="submit"
-        className="rounded-[12px] bg-brand-blue px-5 py-[15px] text-[15px] leading-5 font-medium text-white transition-colors hover:bg-[#0052db]"
+        disabled={sending}
+        className="rounded-[12px] bg-brand-blue px-5 py-[15px] text-[15px] leading-5 font-medium text-white transition-colors hover:bg-[#0052db] disabled:cursor-wait disabled:opacity-70"
       >
-        {submit}
+        {sending ? 'Sending…' : submit}
       </button>
+      {booking && (
+        <p className="-mt-2 text-center text-[13px] leading-[1.5] text-[#8b90a3]">
+          Next, you’ll pick a time that suits you.
+        </p>
+      )}
       <p className="text-[12px] leading-[1.5] text-[#8b90a3]">
         We will use your details to respond to your {noun}. See our{' '}
         <Link to={ROUTES.legal.privacy} className="underline hover:text-[#0b0b12]">

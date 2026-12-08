@@ -32,5 +32,5 @@ Do not rely on AI-generated content as the sole basis for decisions that materia
 Acumeet may investigate suspected violations and may remove content, restrict features, suspend accounts or terminate access where reasonably necessary to protect users, the Services, third parties or comply with law. Where practicable, Acumeet will provide notice and an opportunity to remedy. Acumeet may preserve relevant records and disclose information where legally required or reasonably necessary to investigate security or unlawful activity.
 
 ## 5.7 Reporting
-Report suspected misuse or security concerns to [security email] or [privacy email]. General contact: info@acumeet.ai.`,
+Report suspected misuse or security concerns to [security email] or [privacy email]. General contact: infotech@acumeet.ai.`,
 };

@@ -54,5 +54,5 @@ Depending on applicable law, individuals may have rights to request access, corr
 The Services are designed for business use and are not intended for use by children. Customers must not submit children’s data or special-category/sensitive personal data unless the processing is lawful, necessary, expressly permitted by the applicable Order Form and supported by appropriate safeguards. Acumeet must confirm minimum-age rules and product controls before publication.
 
 ## 2.12 Changes and contact
-We may update this Privacy Policy to reflect changes in law, technology or our processing practices. We will update the effective date and provide notice where required. Privacy contact: [insert monitored privacy email and DPO contact if appointed]. General contact: info@acumeet.ai.`,
+We may update this Privacy Policy to reflect changes in law, technology or our processing practices. We will update the effective date and provide notice where required. Privacy contact: [insert monitored privacy email and DPO contact if appointed]. General contact: infotech@acumeet.ai.`,
 };

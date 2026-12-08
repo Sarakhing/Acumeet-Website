@@ -5,6 +5,8 @@
  *
  *   SUPPORT_TICKET_URL  "Raise a ticket" flow (support forms)
  *   TICKET_STATUS_URL   "Ticket status" flow (Check ticket status modal)
+ *   DEMO_REQUEST_URL    "Demo request" flow (Book a demo / enterprise demo forms): emails the
+ *                       requester a confirmation with the booking link and notifies the team
  *
  * Handlers use only the web-standard Request/Response, so they run on Vercel functions (api/),
  * the Vite dev/preview server (vite.config.js), or any other host that speaks fetch.
@@ -104,8 +106,44 @@ export async function handleTicketStatus(request, env) {
   return forward(env.TICKET_STATUS_URL, { ticketId, email });
 }
 
+/**
+ * POST /api/demo-request: a booking form was submitted (the visitor is then sent to Microsoft
+ * Bookings to pick a time). Forwards every answer so the flow can email the requester and the team.
+ * `answers` is [{ label, value }] in form order.
+ */
+export async function handleDemoRequest(request, env) {
+  if (!env.DEMO_REQUEST_URL) return json(500, { message: 'Demo requests are not configured' });
+  const { body, error } = await readJson(request);
+  if (error) return error;
+
+  const firstName = str(body.firstName, 100);
+  const lastName = str(body.lastName, 100);
+  const payload = {
+    source: 'acumeet-website',
+    form: str(body.form, 60),
+    page: str(body.page, 300),
+    submittedAt: new Date().toISOString(),
+    bookingUrl: str(body.bookingUrl, 500),
+    name: str(body.name, 200) || `${firstName} ${lastName}`.trim(),
+    firstName,
+    lastName,
+    email: str(body.email, 320),
+    organisation: str(body.organisation, 200),
+    role: str(body.role, 200),
+    answers: (Array.isArray(body.answers) ? body.answers : []).slice(0, 30).map((a) => ({
+      label: str(a?.label, 200),
+      value: str(a?.value, 5000),
+    })),
+  };
+  if (!payload.name || !EMAIL.test(payload.email)) {
+    return json(400, { message: 'Please fill in your name and work email' });
+  }
+  return forward(env.DEMO_REQUEST_URL, payload);
+}
+
 /** Path → handler, shared by the Vercel functions and the Vite middleware. */
 export const ROUTES = {
   '/api/support/ticket': handleTicket,
   '/api/support/ticket-status': handleTicketStatus,
+  '/api/demo-request': handleDemoRequest,
 };

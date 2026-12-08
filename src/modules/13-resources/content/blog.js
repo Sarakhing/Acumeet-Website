@@ -1,67 +1,27 @@
-import { audit, decisions } from '@/components/visuals/mocks';
-import { centeredHero } from '@/components/blocks/heroPresets';
 import { ROUTES } from '@/constants/routes';
-import { link, listing, pricingSearch, resBreadcrumb, resCta } from './resources';
+import { link, listing, resBreadcrumb, resCta } from './resources';
 
 const TITLE = 'Ideas for better meetings and better decisions';
-const heroAudit = audit(
-  [
-    ['10:05', 'Signed in via SSO', 'Ruth Godwin'],
-    ['09:43', 'Applied legal hold', 'Admin'],
-    ['09:31', 'Edited action item', 'George Nwokoro'],
-    ['09:12', 'Approved redactions', 'Faith Oluwale'],
-  ],
-  { width: 400, shadow: 'float' },
-);
 
 /** 13.02 · Blog (Figma 49:138510). No related row in Figma. */
 export default {
   breadcrumb: resBreadcrumb('Blog'),
 
-  /** 01 · Hero (922): knowledge search (+6°) and decisions (−6°) tilted behind the audit log. */
-  ...centeredHero({
+  /** 01 · Hero: centred copy, no visual cards. */
+  hero: {
+    variant: 'centered',
+    pattern: 'hairlines',
+    titleSize: 62,
+    leadSize: 19,
+    copyWidth: 980,
+    secondaryStyle: 'link',
     eyebrow: 'Blog',
     title: 'Ideas for better meetings and',
     accent: 'better decisions',
     lead: 'Perspectives on enterprise AI, meeting intelligence, security and compliance.',
     primary: link('Read latest articles', '#articles'),
     secondary: link('Browse categories', ROUTES.resourcesPage.blogCategories),
-    height: 922,
-    copyHeight: 288,
-    top: 454,
-    gap: 70,
-    items: [
-      [
-        230,
-        494,
-        pricingSearch(
-          [
-            ['Programme Retrospective', 'Jun 27'],
-            ['Knowledge Sharing Session', 'Apr 10'],
-            ['Leadership Offsite', 'May 19'],
-          ],
-          400,
-          'float',
-        ),
-        6,
-      ],
-      [
-        807,
-        494,
-        decisions(
-          'Jun 4',
-          ['Review archived meetings yearly', 'Tag all committee meetings by topic'],
-          'Duplicate notes across teams',
-          ['Lessons learned', 'Policies', 'Onboarding', 'Handover'],
-          400,
-          { shadow: 'float' },
-        ),
-        -6,
-      ],
-      [520, 454, heroAudit],
-    ],
-    compact: heroAudit,
-  }),
+  },
 
   sections: [
     /** 02 · Listing (49:138604). */
