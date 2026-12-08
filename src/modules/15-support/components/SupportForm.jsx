@@ -30,6 +30,58 @@ function Field({ label, children, className }) {
   );
 }
 
+/**
+ * Power Automate flow that receives support requests (HTTP "When a request is received" trigger).
+ * The URL carries the flow's signature, so it lives in VITE_SUPPORT_TICKET_URL (.env.local locally,
+ * the hosting provider's environment variables in production) rather than in git.
+ */
+const TICKET_URL = import.meta.env.VITE_SUPPORT_TICKET_URL;
+const MAX_ATTACHMENT = 5 * 1024 * 1024; // 5 MB, sent base64-encoded inside the JSON body
+
+const toBase64 = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+/**
+ * Sends a ticket to the flow as JSON:
+ * { source, form, page, submittedAt, name, email, company, subject, issueType, description,
+ *   attachment: { name, contentType, size, contentBase64 } | null }
+ */
+async function sendTicket(form, { variant, issue, file }) {
+  if (!TICKET_URL) throw new Error('VITE_SUPPORT_TICKET_URL is not set');
+  const data = new FormData(form);
+  const body = {
+    source: 'acumeet-website',
+    form: variant === 'panel' ? 'contact-support' : 'raise-a-ticket',
+    page: window.location.pathname,
+    submittedAt: new Date().toISOString(),
+    name: data.get('name')?.trim() ?? '',
+    email: data.get('email')?.trim() ?? '',
+    company: data.get('company')?.trim() ?? '',
+    subject: data.get('subject')?.trim() ?? '',
+    issueType: variant === 'panel' ? issue : (data.get('issue') ?? ''),
+    description: data.get('description')?.trim() ?? '',
+    attachment: file
+      ? {
+          name: file.name,
+          contentType: file.type || 'application/octet-stream',
+          size: file.size,
+          contentBase64: await toBase64(file),
+        }
+      : null,
+  };
+  const res = await fetch(TICKET_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Support request failed (${res.status})`);
+}
+
 function Thanks({ panel, children }) {
   return (
     <p
@@ -53,7 +105,7 @@ function Thanks({ panel, children }) {
 }
 
 /* Ticket fields shared by the "panel" (15.01) and "full" (15.13) forms. */
-function TicketFields({ chips, issue, setIssue, onFile }) {
+function TicketFields({ chips, issue, setIssue, onFile, file }) {
   return (
     <>
       <div className={cn('grid gap-4', chips && 'sm:grid-cols-2')}>
@@ -163,8 +215,8 @@ function TicketFields({ chips, issue, setIssue, onFile }) {
                 <span aria-hidden="true" className="text-brand-blue">
                   ⤒
                 </span>
-                Attachment (optional)
-                <input type="file" className="sr-only" onChange={onFile} />
+                {file ? file.name : 'Attachment (optional, up to 5 MB)'}
+                <input type="file" name="attachment" className="sr-only" onChange={onFile} />
               </label>
             </div>
           )}
@@ -186,8 +238,14 @@ function TicketFields({ chips, issue, setIssue, onFile }) {
           <Field label="Attachment (optional)">
             {(id) => (
               <label htmlFor={id} className={cn(INPUT, 'cursor-pointer text-ink-500')}>
-                Add a screenshot or file
-                <input id={id} type="file" className="sr-only" onChange={onFile} />
+                {file ? file.name : 'Add a screenshot or file (up to 5 MB)'}
+                <input
+                  id={id}
+                  type="file"
+                  name="attachment"
+                  className="sr-only"
+                  onChange={onFile}
+                />
               </label>
             )}
           </Field>
@@ -202,18 +260,58 @@ function TicketFields({ chips, issue, setIssue, onFile }) {
  *  variant 'panel'  — "Need a person?" copy + button beside a grey card form with issue-type chips.
  *  variant 'full'   — 44px head + a white card with stacked fields and an issue-type select.
  *  variant 'status' — "Find your ticket": reference + work email.
- * There is no support backend yet: submitting validates the fields and shows Figma's confirmation
- * ("Thanks. Your request is in…"); nothing is sent. Status lookups show a "not found yet" note.
+ * The ticket forms ('panel', 'full') post to the support Power Automate flow (sendTicket) and show
+ * Figma's confirmation ("Thanks. Your request is in…") once it accepts the request, or an error.
+ * Status lookups have no backend yet and show a "not found yet" note.
  */
 export default function SupportForm({ variant = 'full', id, title, lead, aside }) {
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState('idle'); // idle | sending | sent | error
+  const [error, setError] = useState('');
   const [issue, setIssue] = useState('Meeting capture');
-  const [, setFile] = useState(null);
-  const onSubmit = (e) => {
-    e.preventDefault();
-    setSent(true);
+  const [file, setFile] = useState(null);
+  const sent = state === 'sent';
+  const sending = state === 'sending';
+
+  const onFile = (e) => {
+    const f = e.target.files?.[0] ?? null;
+    if (f && f.size > MAX_ATTACHMENT) {
+      e.target.value = '';
+      setFile(null);
+      setError('That file is larger than 5 MB. Please attach a smaller file.');
+      setState('error');
+      return;
+    }
+    setFile(f);
+    if (state === 'error') setState('idle');
   };
-  const onFile = (e) => setFile(e.target.files?.[0] ?? null);
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (variant === 'status') {
+      setState('sent');
+      return;
+    }
+    const form = e.currentTarget;
+    setState('sending');
+    try {
+      await sendTicket(form, { variant, issue, file });
+      form.reset();
+      setFile(null);
+      setState('sent');
+    } catch (err) {
+      if (import.meta.env.DEV) console.error(err);
+      setError('We could not send your request. Please check your connection and try again.');
+      setState('error');
+    }
+  };
+
+  const submitClass =
+    'w-fit rounded-pill bg-brand-blue px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0050d6] disabled:cursor-wait disabled:opacity-70';
+  const errorNote = state === 'error' && (
+    <p role="alert" className="rounded-[10px] bg-[#fdecec] px-4 py-3 text-[13px] text-[#a1181d]">
+      {error}
+    </p>
+  );
 
   if (variant === 'panel') {
     return (
@@ -239,13 +337,11 @@ export default function SupportForm({ variant = 'full', id, title, lead, aside }
               <h3 className="text-[26px] font-medium tracking-[-0.6px] text-ink-900">{title}</h3>
               <p className="text-[14px] text-ink-700">{lead}</p>
             </div>
-            <TicketFields chips issue={issue} setIssue={setIssue} onFile={onFile} />
-            <button
-              type="submit"
-              className="w-fit rounded-pill bg-brand-blue px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0050d6]"
-            >
-              Send support request
+            <TicketFields chips issue={issue} setIssue={setIssue} onFile={onFile} file={file} />
+            <button type="submit" disabled={sending} className={submitClass}>
+              {sending ? 'Sending…' : 'Send support request'}
             </button>
+            {errorNote}
             {sent && (
               <Thanks panel>Thanks. Your request is in and our support team will review it.</Thanks>
             )}
@@ -299,14 +395,12 @@ export default function SupportForm({ variant = 'full', id, title, lead, aside }
               </Field>
             </>
           ) : (
-            <TicketFields onFile={onFile} />
+            <TicketFields onFile={onFile} file={file} />
           )}
-          <button
-            type="submit"
-            className="w-fit rounded-pill bg-brand-blue px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0050d6]"
-          >
-            {status ? 'Check status' : 'Send support request'}
+          <button type="submit" disabled={sending} className={submitClass}>
+            {status ? 'Check status' : sending ? 'Sending…' : 'Send support request'}
           </button>
+          {errorNote}
           {status
             ? sent && (
                 <Thanks>
