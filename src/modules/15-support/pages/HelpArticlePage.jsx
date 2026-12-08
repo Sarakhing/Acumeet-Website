@@ -424,37 +424,80 @@ const Thumb = ({ down }) => (
   </svg>
 );
 
-/** "Was this article helpful?" — thanks the reader (no answers are sent anywhere yet). */
+/** Answer styles once picked: Yes in magenta, No in grey. */
+const PICKED = {
+  Yes: 'border-brand-magenta bg-brand-magenta text-white',
+  No: 'border-ink-600 bg-ink-600 text-white',
+};
+
+/**
+ * "Was this article helpful?" — the section stays as it is and shows the picked answer; a
+ * "Thanks for your feedback" toast appears for a few seconds. Answers aren't stored yet.
+ */
 function Feedback() {
   const [answer, setAnswer] = useState(null);
+  const [toast, setToast] = useState(0); // bumps on each answer so the timer restarts
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(0), 3000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const pick = (label) => {
+    setAnswer(label);
+    setToast((n) => n + 1);
+  };
+
   return (
-    <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#e4e4e7] bg-[#fafafa] px-[22px] py-5 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-[16px] font-medium leading-[1.5] text-ink-900" aria-live="polite">
-        {answer ? 'Thanks for letting us know.' : 'Was this article helpful?'}
-      </p>
-      {!answer && (
+    <>
+      <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#e4e4e7] bg-[#fafafa] px-[22px] py-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[16px] font-medium leading-[1.5] text-ink-900">
+          Was this article helpful?
+        </p>
         <div className="flex gap-2.5">
-          {['Yes', 'No'].map((label) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => setAnswer(label)}
-              className="inline-flex items-center gap-2 rounded-pill border border-[#e4e4e7] bg-white px-4 py-2 text-[14px] font-medium leading-none text-ink-900 transition-colors hover:border-ink-300"
-            >
-              <Thumb down={label === 'No'} />
-              {label}
-            </button>
-          ))}
+          {['Yes', 'No'].map((label) => {
+            const on = answer === label;
+            return (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={on}
+                onClick={() => pick(label)}
+                className={cn(
+                  'inline-flex items-center gap-2 rounded-pill border px-4 py-2 text-[14px] font-medium leading-none transition-colors',
+                  on
+                    ? PICKED[label]
+                    : 'border-[#e4e4e7] bg-white text-ink-900 hover:border-ink-300',
+                )}
+              >
+                <Thumb down={label === 'No'} />
+                {label}
+              </button>
+            );
+          })}
         </div>
-      )}
-      {answer === 'No' && (
-        <Link
-          to={`${ROUTES.supportPage.overview}#ticket`}
-          className="text-[14px] font-medium text-ink-900 underline underline-offset-2"
-        >
-          Tell our support team what was missing
-        </Link>
-      )}
-    </div>
+      </div>
+
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-5"
+      >
+        {toast > 0 && (
+          <p
+            key={toast}
+            className="flex animate-fade-up items-center gap-2.5 rounded-pill border border-[#e4e4e7] bg-white px-5 py-3 text-[14px] font-medium leading-none text-ink-900 shadow-[0_18px_40px_-10px_rgba(10,10,18,0.3)] motion-reduce:animate-none"
+          >
+            <span
+              aria-hidden="true"
+              className="flex size-5 items-center justify-center rounded-full bg-brand-magenta text-[11px] text-white"
+            >
+              ✓
+            </span>
+            Thanks for your feedback
+          </p>
+        )}
+      </div>
+    </>
   );
 }
