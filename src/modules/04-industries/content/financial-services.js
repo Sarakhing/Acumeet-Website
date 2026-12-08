@@ -7,7 +7,7 @@ import KnowledgeSearchCard from '@/components/visuals/KnowledgeSearchCard';
 import RedactionReview from '@/components/visuals/RedactionReview';
 import { AVATARS } from '@/components/visuals/people';
 import WorkspaceAccessCard from '@/modules/02-solutions/components/visuals/WorkspaceAccessCard';
-import { INDUSTRIES, exploreIndustries, industryCta, linkCard } from './industries';
+import { INDUSTRIES, exploreIndustries, industryCta } from './industries';
 
 const FS_KEYS = [
   'banking',
@@ -272,12 +272,6 @@ export const financialServices = {
     },
   },
 
-  /** Directory · FINANCIAL SERVICES (48:288083). */
-  directory: {
-    eyebrow: 'Financial services',
-    title: 'Explore financial services',
-    items: FS_KEYS.map(linkCard),
-  },
 
   /** Explore more (48:288099) — "Keep exploring" overline shown. */
   related: exploreIndustries(['banking', 'insurance', 'executiveMeetings', 'creditCommittees'], {

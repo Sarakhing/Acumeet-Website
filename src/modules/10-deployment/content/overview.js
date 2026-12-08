@@ -1,10 +1,7 @@
-import { access, decisions, keys, retention } from '@/components/visuals/mocks';
-import { centeredHero } from '@/components/blocks/heroPresets';
+import { access, keys, retention } from '@/components/visuals/mocks';
 import { ROUTES } from '@/constants/routes';
-import { keySummary, members, POLICY_ROWS, rollout, tasks } from './shared';
+import { keySummary, members, POLICY_ROWS, tasks } from './shared';
 import { CONTACT, DEPLOYMENT, DEPLOYMENT_KEYS, depCta, faq, options } from './deployment';
-
-const heroActions = rollout(4, ['Fri', 'May 26', 'Today'], { width: 400, shadow: 'float' });
 
 /* Explorer panels in Figma order: lilac dots, pink rings, blue hairlines, mint waveform, amber dots. */
 const PANELS = [
@@ -44,37 +41,21 @@ const stepPanel = (tint) => ({ tint, pattern: { type: 'rings', size: 'stepper' }
 export default {
   breadcrumb: [{ label: 'Home', to: ROUTES.home }, { label: 'Deployment overview' }],
 
-  /** 01 · Hero (1011): keys & storage (+6°) and decisions (−6°) tilted behind action items. */
-  ...centeredHero({
+  /** 01 · Hero: copy only (the visual cards were removed). */
+  hero: {
+    variant: 'centered',
+    pattern: 'hairlines',
+    titleSize: 62,
+    leadSize: 19,
+    copyWidth: 980,
+    secondaryStyle: 'link',
     eyebrow: 'Deployment overview',
     title: 'Meeting intelligence that fits',
     accent: 'your environment.',
     lead: 'Acumeet helps organisations turn meetings into searchable knowledge, clear decisions, and accountable actions. Explore deployment approaches with our team to determine the right fit for your organisation’s architecture, governance, storage, and operational requirements.',
     primary: CONTACT('Discuss your deployment'),
     secondary: CONTACT('Talk to an enterprise specialist'),
-    height: 1011,
-    copyHeight: 366,
-    top: 508,
-    gap: 46,
-    items: [
-      [230, 572, keys(['Connected', 'Configure'], { width: 400, shadow: 'float' }), 6],
-      [
-        807,
-        572,
-        decisions(
-          'Jun 6',
-          ['Go live after the pilot group', 'Deploy in the customer Azure tenant'],
-          'Cutover clashes with month-end',
-          ['Storage', 'Keys', 'Failover', 'Cutover'],
-          400,
-          { shadow: 'float' },
-        ),
-        -6,
-      ],
-      [520, 508, heroActions],
-    ],
-    compact: heroActions,
-  }),
+  },
 
   sections: [
     /** Tabs explorer + "Explorer · Choose a deployment approach" (48:351784). */

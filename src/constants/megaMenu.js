@@ -191,7 +191,7 @@ export const MEGA_MENU = [
             link('Financial services', FS, 'briefcase', 'purple'),
             link('Telecommunications', `${I}/telecommunications`, 'globe-hemisphere-west', 'blue'),
             link('Public sector', `${I}/public-sector`, 'buildings', 'green'),
-            link('Enterprise', `${I}/enterprise`, 'stack', 'teal'),
+            link('Enterprise operations', `${I}/enterprise`, 'stack', 'teal'),
             link(
               'Other Regulated Industries',
               `${I}/other-regulated-industries`,

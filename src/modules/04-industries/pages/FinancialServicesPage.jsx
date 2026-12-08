@@ -21,7 +21,6 @@ export default function FinancialServicesPage() {
       <Explorer {...c.explorer} />
       <CardGrid {...c.workflows} />
       <FeatureSplit {...c.followThrough} />
-      <LinkCardGrid {...c.directory} />
       <RelatedRow {...c.related} />
       <CtaBand {...c.cta} />
     </>

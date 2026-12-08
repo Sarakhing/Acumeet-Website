@@ -72,7 +72,7 @@ export const industriesOverview = {
         }),
       },
       {
-        title: 'Enterprise',
+        title: 'Enterprise operations',
         body: 'Connect leadership priorities, cross-functional projects and organisational knowledge through consistent meeting documentation and follow-up.',
         link: { to: INDUSTRIES.enterprise.to },
         tint: 'blue',

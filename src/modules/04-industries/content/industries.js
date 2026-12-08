@@ -95,7 +95,7 @@ export const INDUSTRIES = {
     figma: '48:293890',
   },
   enterprise: {
-    title: 'Enterprise',
+    title: 'Enterprise operations',
     description: 'Connect Enterprise Conversations to Decisions and Delivery',
     to: I.enterprise,
     figma: '48:294092',

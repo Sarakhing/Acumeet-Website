@@ -5,11 +5,11 @@ import { actions, decisions, heroCanvas, industryBreadcrumb } from './detail';
 
 /** 04.15 · Enterprise (Figma 48:294092). */
 export default {
-  breadcrumb: industryBreadcrumb('Enterprise'),
+  breadcrumb: industryBreadcrumb('Enterprise operations'),
 
   /** 01 · Hero (48:294095) — 654 wash with hairlines, overview composition, no buttons. */
   hero: {
-    eyebrow: 'Enterprise',
+    eyebrow: 'Enterprise operations',
     eyebrowStyle: 'chip',
     pattern: 'hairlines',
     title: 'Connect enterprise conversations to decisions and delivery',
