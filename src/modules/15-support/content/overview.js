@@ -64,20 +64,6 @@ export default {
       aside: {
         title: 'Talk to our support team',
         lead: 'If the guides have not resolved your issue, send us the details. Our support specialists review every request and respond by email.',
-        points: [
-          [
-            'Describe the issue clearly',
-            'Tell us what you were trying to do, what happened instead and when it started.',
-          ],
-          [
-            'Use your work email',
-            'This lets us find your workspace and reply to the right account.',
-          ],
-          [
-            'Attach supporting files',
-            'Screenshots, error messages or logs help us resolve your request faster.',
-          ],
-        ],
       },
     },
 
@@ -88,7 +74,8 @@ export default {
       lead: 'Follow up on a request, check platform availability or find the right level of support for your team.',
       items: [
         {
-          icon: 'ticket',
+          icon: 'list-checks',
+          tone: 'blue',
           title: 'Ticket status',
           body: 'Track the progress of a request you have already submitted and see the latest update from our team.',
           when: 'Have your ticket reference ready. You will find it in your confirmation email.',
@@ -96,7 +83,8 @@ export default {
           to: S.ticketStatus,
         },
         {
-          icon: 'status',
+          icon: 'pulse',
+          tone: 'green',
           title: 'Service status',
           body: 'See current availability across Acumeet services, along with active incidents and scheduled maintenance.',
           when: 'Check here first if Acumeet is slow or unavailable.',
@@ -104,7 +92,8 @@ export default {
           to: S.serviceStatus,
         },
         {
-          icon: 'plans',
+          icon: 'lifebuoy',
+          tone: 'purple',
           title: 'Support plans',
           body: 'Compare response times, support channels and dedicated assistance across our support plans.',
           when: 'Useful when your organisation needs faster response times or a named contact.',
