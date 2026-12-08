@@ -4,7 +4,7 @@
  * it, the rest are listed as in the design without a link.
  *
  *   tint / visual: header colour and pattern on the directory card (see HelpCenter.jsx)
- *   count:         article count shown on the cards and the collection header (from the design)
+ *   count:         added below from rows, so the cards and headers always match the list
  *   rows:          [title, summary, minutes] in list order
  */
 export const ROW_DATES = [
@@ -16,7 +16,7 @@ export const ROW_DATES = [
   '30 Oct 2026',
 ];
 
-export const COLLECTIONS = [
+const LIST = [
   {
     slug: 'getting-started',
     title: 'Getting started',
@@ -25,7 +25,6 @@ export const COLLECTIONS = [
     icon: 'lightning',
     tint: 'amber',
     visual: 'dots',
-    count: 14,
     rows: [
       [
         'Create your Acumeet account',
@@ -59,7 +58,6 @@ export const COLLECTIONS = [
     icon: 'video-camera',
     tint: 'blue',
     visual: 'bars',
-    count: 22,
     rows: [
       [
         'Find your upcoming and past meetings',
@@ -97,7 +95,6 @@ export const COLLECTIONS = [
     icon: 'file-text',
     tint: 'pink',
     visual: 'rings',
-    count: 18,
     rows: [
       [
         'Read your meeting summary',
@@ -131,7 +128,6 @@ export const COLLECTIONS = [
     icon: 'sparkle',
     tint: 'pink',
     visual: 'dots',
-    count: 11,
     rows: [
       [
         'Ask Atlas about your meetings',
@@ -165,7 +161,6 @@ export const COLLECTIONS = [
     icon: 'list-checks',
     tint: 'green',
     visual: 'drift',
-    count: 16,
     rows: [
       [
         'Review and assign action items',
@@ -195,7 +190,6 @@ export const COLLECTIONS = [
     icon: 'plugs-connected',
     tint: 'peach',
     visual: 'bars',
-    count: 24,
     rows: [
       ['Connect Asana', 'Send meeting action items straight to an Asana project.', 3],
       ['Connect Jira', 'Turn meeting outcomes into Jira issues.', 3],
@@ -217,7 +211,6 @@ export const COLLECTIONS = [
     icon: 'users-three',
     tint: 'blue',
     visual: 'rings',
-    count: 19,
     rows: [
       ['Invite teammates to your workspace', 'Add people by email and choose their role.', 3],
       [
@@ -243,7 +236,6 @@ export const COLLECTIONS = [
     icon: 'shield-check',
     tint: 'pink',
     visual: 'rings',
-    count: 21,
     rows: [
       [
         'Turn on redaction and choose compliance packs',
@@ -273,7 +265,6 @@ export const COLLECTIONS = [
     icon: 'storefront',
     tint: 'green',
     visual: 'dots',
-    count: 12,
     rows: [
       [
         'See your plan, usage and seats',
@@ -299,7 +290,6 @@ export const COLLECTIONS = [
     icon: 'wrench',
     tint: 'peach',
     visual: 'drift',
-    count: 27,
     rows: [
       [
         'Why a meeting shows as missed or incomplete',
@@ -333,7 +323,6 @@ export const COLLECTIONS = [
     icon: 'lifebuoy',
     tint: 'peach',
     visual: 'rings',
-    count: 30,
     rows: [
       [
         'Does Acumeet train AI on my meetings?',
@@ -371,7 +360,6 @@ export const COLLECTIONS = [
     icon: 'cpu',
     tint: 'dark',
     visual: 'dots',
-    count: 9,
     rows: [
       ['Authenticate with the Acumeet API', 'Create an API key and make your first request.', 5],
       ['Receive webhooks when a report is ready', 'Subscribe to events and verify signatures.', 6],
@@ -382,3 +370,5 @@ export const COLLECTIONS = [
     ],
   },
 ];
+
+export const COLLECTIONS = LIST.map((c) => ({ ...c, count: c.rows.length }));
