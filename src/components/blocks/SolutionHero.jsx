@@ -112,9 +112,7 @@ function WashHero({
         }}
       >
         <div className="flex max-w-(--hero-copy-w) flex-col gap-[22px] lg:mt-(--hero-copy-top) lg:w-(--hero-copy-w) lg:shrink-0">
-          {eyebrow && (
-            <p className="eyebrow">{eyebrow}</p>
-          )}
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <AccentTitle
             as="h1"
             accent={accent}
@@ -210,11 +208,7 @@ function RingsHero({
           !children && 'pb-16 sm:pb-20 lg:pb-0',
         )}
       >
-        {eyebrow && (
-          <p className="eyebrow-dark">
-            {eyebrow}
-          </p>
-        )}
+        {eyebrow && <p className="eyebrow-dark">{eyebrow}</p>}
         <h1 className="max-w-[1000px] text-[38px] font-medium leading-[1.04] tracking-[-1.2px] text-ink-on-dark sm:text-[52px] lg:text-[64px] lg:tracking-[-1.92px]">
           {title}
           {accent && (
@@ -230,12 +224,7 @@ function RingsHero({
           </p>
         )}
         {(primary || secondary) && (
-          <div
-            className={cn(
-              'flex flex-wrap justify-center gap-3',
-              'items-center',
-            )}
-          >
+          <div className={cn('flex flex-wrap justify-center gap-3', 'items-center')}>
             {primary && (
               <Button to={primary.to} onClick={primary.onClick}>
                 {primary.label}
@@ -293,10 +282,15 @@ function CenteredWashHero({
   copyWidth = 960,
   secondaryStyle = 'button',
   visualGap = 64,
+  extra,
 }) {
   return (
     <section
-      className="relative overflow-hidden bg-surface-white lg:min-h-(--hero-min-h)"
+      className={cn(
+        'relative bg-surface-white lg:min-h-(--hero-min-h)',
+        // A search dropdown must spill over the next section; the wash layers are inset-0, so nothing else escapes.
+        extra ? 'z-20 overflow-x-clip' : 'overflow-hidden',
+      )}
       style={minHeight ? { '--hero-min-h': `${minHeight}px` } : undefined}
     >
       {/* Pattern · glow ×2 (centres at 1440-frame x 288 / 1224, y 180) */}
@@ -324,18 +318,17 @@ function CenteredWashHero({
 
       <Container
         width="wide"
-        className="relative flex flex-col items-center gap-12 pb-8 pt-12 sm:pt-16 lg:gap-(--hero-visual-gap) lg:pb-5 lg:pt-24"
+        className={cn(
+          'relative flex flex-col items-center gap-12 pb-8 pt-12 sm:pt-16 lg:gap-(--hero-visual-gap) lg:pb-5 lg:pt-24',
+          !visual && '!pb-16 lg:!pb-24',
+        )}
         style={{ '--hero-visual-gap': `${visualGap}px` }}
       >
         <div
           className="flex flex-col items-center gap-[22px] text-center"
           style={{ maxWidth: copyWidth }}
         >
-          {eyebrow && (
-            <p className="eyebrow">
-              {eyebrow}
-            </p>
-          )}
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <AccentTitle
             as="h1"
             accent={accent}
@@ -361,12 +354,7 @@ function CenteredWashHero({
             </p>
           )}
           {(primary || secondary) && (
-            <div
-              className={cn(
-                'flex flex-wrap justify-center gap-3',
-                'items-center',
-              )}
-            >
+            <div className={cn('flex flex-wrap justify-center gap-3', 'items-center')}>
               {primary && (
                 <Button to={primary.to} onClick={primary.onClick}>
                   {primary.label}
@@ -382,6 +370,7 @@ function CenteredWashHero({
                 ))}
             </div>
           )}
+          {extra && <div className="mt-2 w-full">{extra}</div>}
         </div>
         {visual && (
           <div className={cn('w-full min-w-0', visualCompact && 'hidden md:block')}>

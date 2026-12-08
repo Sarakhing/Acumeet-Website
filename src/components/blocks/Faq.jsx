@@ -49,7 +49,13 @@ function FaqItem({ q, a, open, onToggle }) {
  * eyebrow: overline above the title (default 'FAQ'; null hides it, as on Control).
  * waveform: show the magenta waveform under the title (default true; false on Knowledge Repository 02.10).
  */
-export default function Faq({ title = 'Frequently asked questions', eyebrow = 'FAQ', items = [], defaultOpen = 0, waveform = true }) {
+export default function Faq({
+  title = 'Frequently asked questions',
+  eyebrow = 'FAQ',
+  items = [],
+  defaultOpen = 0,
+  waveform = true,
+}) {
   const multi = defaultOpen === 'all';
   const [open, setOpen] = useState(() =>
     multi ? new Set(items.map((_, i) => i)) : new Set(defaultOpen >= 0 ? [defaultOpen] : []),
@@ -63,7 +69,7 @@ export default function Faq({ title = 'Frequently asked questions', eyebrow = 'F
     });
   if (!items.length) return null;
   return (
-    <section className="bg-surface-white py-16 lg:py-[120px]">
+    <section id="faq" className="scroll-mt-nav bg-surface-white py-16 lg:py-[120px]">
       <Container width="wide" className="flex flex-col gap-10 lg:flex-row lg:gap-20">
         <div className="flex flex-col gap-4 lg:w-[400px] lg:shrink-0">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
@@ -74,7 +80,12 @@ export default function Faq({ title = 'Frequently asked questions', eyebrow = 'F
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           {items.map((item, i) => (
-            <FaqItem key={`${i}-${item.q}`} {...item} open={open.has(i)} onToggle={() => toggle(i)} />
+            <FaqItem
+              key={`${i}-${item.q}`}
+              {...item}
+              open={open.has(i)}
+              onToggle={() => toggle(i)}
+            />
           ))}
         </div>
       </Container>
