@@ -437,6 +437,7 @@ const PICKED = {
 function Feedback() {
   const [answer, setAnswer] = useState(null);
   const [toast, setToast] = useState(0); // bumps on each answer so the timer restarts
+  const [helpOpen, setHelpOpen] = useState(false); // "No" opens the support prompt in the card
   useEffect(() => {
     if (!toast) return undefined;
     const timer = window.setTimeout(() => setToast(0), 3000);
@@ -446,36 +447,81 @@ function Feedback() {
   const pick = (label) => {
     setAnswer(label);
     setToast((n) => n + 1);
+    setHelpOpen(label === 'No');
   };
 
   return (
     <>
-      <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#e4e4e7] bg-[#fafafa] px-[22px] py-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[16px] font-medium leading-[1.5] text-ink-900">
-          Was this article helpful?
-        </p>
-        <div className="flex gap-2.5">
-          {['Yes', 'No'].map((label) => {
-            const on = answer === label;
-            return (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={on}
-                onClick={() => pick(label)}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-pill border px-4 py-2 text-[14px] font-medium leading-none transition-colors',
-                  on
-                    ? PICKED[label]
-                    : 'border-[#e4e4e7] bg-white text-ink-900 hover:border-ink-300',
-                )}
-              >
-                <Thumb down={label === 'No'} />
-                {label}
-              </button>
-            );
-          })}
+      <div className="mt-12 rounded-2xl border border-[#e4e4e7] bg-[#fafafa] px-[22px] py-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[16px] font-medium leading-[1.5] text-ink-900">
+            Was this article helpful?
+          </p>
+          <div className="flex gap-2.5">
+            {['Yes', 'No'].map((label) => {
+              const on = answer === label;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => pick(label)}
+                  className={cn(
+                    'inline-flex items-center gap-2 rounded-pill border px-4 py-2 text-[14px] font-medium leading-none transition-colors',
+                    on
+                      ? PICKED[label]
+                      : 'border-[#e4e4e7] bg-white text-ink-900 hover:border-ink-300',
+                  )}
+                >
+                  <Thumb down={label === 'No'} />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {helpOpen && (
+          <div
+            role="dialog"
+            aria-labelledby="feedback-help-title"
+            className="relative mt-5 animate-fade-up rounded-xl border border-[#e4e4e7] bg-white p-5 pr-12 shadow-[0_12px_32px_-12px_rgba(10,10,18,0.18)] motion-reduce:animate-none"
+          >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setHelpOpen(false)}
+              className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full text-[18px] leading-none text-ink-500 transition-colors hover:bg-[#f4f4f5] hover:text-ink-900"
+            >
+              ×
+            </button>
+            <h3
+              id="feedback-help-title"
+              className="text-[16px] font-medium leading-[1.4] text-ink-900"
+            >
+              Sorry this didn’t help
+            </h3>
+            <p className="mt-1.5 text-[14px] leading-[1.6] text-ink-600">
+              Tell our support team what you were trying to do and they’ll get back to you, usually
+              within one business day.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <Link
+                to={`${ROUTES.supportPage.overview}#ticket`}
+                className="inline-flex rounded-pill bg-brand-blue px-4 py-2.5 text-[14px] font-medium leading-none text-white transition-colors hover:bg-brand-blue-deep"
+              >
+                Contact support
+              </Link>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                className="inline-flex rounded-pill border border-[#e4e4e7] bg-white px-4 py-2.5 text-[14px] font-medium leading-none text-ink-900 transition-colors hover:border-ink-300"
+              >
+                No thanks
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <div
