@@ -22,6 +22,7 @@ const redirect = (to) => createElement(Navigate, { to, replace: true });
 
 export const supportRoutes = [
   { path: rel(S.overview), element: page(() => import('./content/overview')) }, // 15.01 · 49:167033
+  { path: rel(S.helpCenter), element: page(() => import('./content/help-center')) }, // 15.02 · 392:73803
   { path: rel(S.gettingStarted), element: page(() => import('./content/getting-started')) }, // 15.04 · 49:167278
   { path: rel(S.featureGuides), element: page(() => import('./content/feature-guides')) }, // 15.05 · 49:167407
   { path: rel(S.administration), element: page(() => import('./content/administration')) }, // 15.07 · 49:167457

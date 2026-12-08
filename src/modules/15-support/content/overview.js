@@ -5,7 +5,7 @@ import { DEMO } from './support';
 
 const S = ROUTES.supportPage;
 
-/** 15.01 · Support Overview (Figma 49:167033). Also 15.02 Help Center. */
+/** 15.01 · Support Overview (Figma 49:167033). 15.02 Help Center (help-center.js) reuses its hero. */
 export default {
   breadcrumb: [{ label: 'Home', to: ROUTES.home }, { label: 'Support overview' }],
 

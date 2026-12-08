@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants/routes';
  */
 const S = ROUTES.supportPage;
 const PAGES = [
+  [S.helpCenter, () => import('./content/help-center')],
   [S.gettingStarted, () => import('./content/getting-started')],
   [S.featureGuides, () => import('./content/feature-guides')],
   [S.administration, () => import('./content/administration')],

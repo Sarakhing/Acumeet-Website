@@ -54,7 +54,7 @@ export const FOOTER_COLUMNS = [
       { label: 'About us', to: ROUTES.company },
       { label: 'Blog', to: `${ROUTES.resources}/blog` },
       { label: 'Pricing', to: ROUTES.pricing },
-      { label: 'Help Center', to: ROUTES.support },
+      { label: 'Help Center', to: ROUTES.supportPage.helpCenter },
       { label: 'Support', to: ROUTES.support },
       { label: 'Book a demo', to: ROUTES.bookDemo },
     ],
