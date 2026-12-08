@@ -257,6 +257,9 @@ export const ROUTES = {
   bookDemo: '/get-started/book-a-demo',
   contactSales: '/get-started/contact-sales',
   signIn: '/sign-in',
+  // Web app entry points (external). Nav CTAs link straight to the app.
+  appLogin: 'https://app.acumeet.ai/signup-email',
+  appGetStarted: 'https://app.acumeet.ai/',
   // Legal pages (Figma "19 · Legal").
   legal: {
     privacy: '/legal/privacy-policy',
