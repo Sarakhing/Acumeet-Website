@@ -27,12 +27,12 @@ export const SUBMIT =
   'w-fit rounded-pill bg-brand-blue px-6 py-3 text-[14.5px] font-medium text-white transition-colors hover:bg-[#0050d6] disabled:cursor-wait disabled:opacity-70';
 
 /**
- * Power Automate flow that receives support requests (HTTP "When a request is received" trigger).
- * The URL carries the flow's signature, so it lives in VITE_SUPPORT_TICKET_URL (.env.local locally,
- * the hosting provider's environment variables in production) rather than in git.
+ * Support requests post to the site's own endpoint (server/support.js), which forwards them to the
+ * Power Automate flow. The flow URL carries a signature, so only the server knows it.
  */
-const TICKET_URL = import.meta.env.VITE_SUPPORT_TICKET_URL;
-const MAX_ATTACHMENT = 5 * 1024 * 1024; // 5 MB, sent base64-encoded inside the JSON body
+const TICKET_URL = '/api/support/ticket';
+// 3 MB: base64 adds a third, and the whole JSON body must stay under the host's 4.5 MB limit.
+const MAX_ATTACHMENT = 3 * 1024 * 1024;
 const ACCEPT = '.png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.log,.csv,.doc,.docx';
 
 const toBase64 = (file) =>
@@ -49,21 +49,18 @@ const formatSize = (bytes) =>
     : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 /**
- * Sends a ticket to the flow as JSON:
- * { source, form, page, submittedAt, name, email, company, subject, issueType, description,
+ * Sends a ticket to /api/support/ticket as JSON (the server adds source and submittedAt):
+ * { form, page, name, email, company, subject, issueType, description,
  *   attachment: { name, contentType, size, contentBase64 } | null }
  * Resolves with the fields shown on the confirmation, plus a ticket reference if the flow returns
  * one as JSON ({ reference | ticketId | id }).
  */
 async function sendTicket(form, { variant, file }) {
-  if (!TICKET_URL) throw new Error('VITE_SUPPORT_TICKET_URL is not set');
   const data = new FormData(form);
   const text = (name) => String(data.get(name) ?? '').trim();
   const body = {
-    source: 'acumeet-website',
     form: variant === 'panel' ? 'contact-support' : 'raise-a-ticket',
     page: window.location.pathname,
-    submittedAt: new Date().toISOString(),
     name: text('name'),
     email: text('email'),
     company: text('company'),
@@ -140,7 +137,7 @@ export function IconTile({
 
 /**
  * Attachment drop zone: click to browse or drag a file in. Shows the chosen file (name, size)
- * with a remove button; files over 5 MB are refused with a message.
+ * with a remove button; files over 3 MB are refused with a message.
  */
 function Attachment({ file, onFile, onReject }) {
   const id = useId();
@@ -149,7 +146,7 @@ function Attachment({ file, onFile, onReject }) {
   const pick = (f) => {
     if (!f) return;
     if (f.size > MAX_ATTACHMENT)
-      onReject(`“${f.name}” is larger than 5 MB. Please attach a smaller file.`);
+      onReject(`“${f.name}” is larger than 3 MB. Please attach a smaller file.`);
     else onFile(f);
   };
   return (
@@ -200,7 +197,7 @@ function Attachment({ file, onFile, onReject }) {
             <span className="font-medium text-brand-blue">Choose a file</span> or drag it here
           </span>
           <span className="text-[12px] text-ink-500">
-            Screenshots, PDFs, documents or logs, up to 5 MB
+            Screenshots, PDFs, documents or logs, up to 3 MB
           </span>
           <input
             ref={input}
@@ -405,7 +402,7 @@ function Sent({ summary, onReset }) {
  *  variant 'full'  — 40px head + a white card with the same fields.
  * Both post to the support Power Automate flow (sendTicket). Once it accepts the request the card
  * shows the confirmation (Sent) instead of the form; failures show an error above the button.
- * Issue type is a select so the list can grow; attachments use a drop zone (click or drag, 5 MB).
+ * Issue type is a select so the list can grow; attachments use a drop zone (click or drag, 3 MB).
  * Ticket lookups live in the "Check ticket status" modal (TicketStatusModal).
  */
 export default function SupportForm({ variant = 'full', id, title, lead, aside }) {

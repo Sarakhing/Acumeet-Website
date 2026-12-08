@@ -8,17 +8,16 @@ import { Field, IconTile, INPUT, SUBMIT } from './SupportForm';
  * result note. A native <dialog> opened with showModal(),
  * so focus is trapped, Escape closes it and the page behind is inert. Clicking the backdrop closes too.
  *
- * Lookup posts { ticketId, email } to a Power Automate flow. 200 → { found, ticketId, title, status,
- * createdOn, lastUpdated }; 404 → { found: false, message }, and the message is shown as is.
- * The URL carries the flow's signature, so it lives in VITE_TICKET_STATUS_URL (.env.local locally,
- * the hosting provider's environment variables in production) rather than in git.
+ * Lookup posts { ticketId, email } to the site's /api/support/ticket-status endpoint
+ * (server/support.js), which forwards to the Power Automate flow so its signed URL stays server-side.
+ * 200 → { found, ticketId, title, status, createdOn, lastUpdated }; 404 → { found: false, message },
+ * and the message is shown as is.
  */
-const STATUS_URL = import.meta.env.VITE_TICKET_STATUS_URL;
+const STATUS_URL = '/api/support/ticket-status';
 const NOT_FOUND =
   'We could not find a ticket with that reference and email. Check both against your confirmation email.';
 
 async function lookupTicket(ticketId, email) {
-  if (!STATUS_URL) throw new Error('VITE_TICKET_STATUS_URL is not set');
   const res = await fetch(STATUS_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
