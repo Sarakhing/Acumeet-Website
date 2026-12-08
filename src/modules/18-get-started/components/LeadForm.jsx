@@ -164,22 +164,24 @@ export const INDUSTRY = {
 };
 
 /**
- * Posts a booking form's answers to /api/demo-request (waits up to 8s so the request isn't cut
- * off by the redirect). Failures are logged, not shown: the visitor still goes on to Bookings.
+ * Posts a form's answers to /api/form-request, which emails the requester and the team. Waits up
+ * to 8s (keepalive, so a redirect right after doesn't cut it off). Returns true when it was sent.
  */
-async function sendDemoRequest(form, fields, formId) {
+async function sendFormRequest(form, { fields, formId, formTitle, booking }) {
   const data = new FormData(form);
   const value = (f) => data.getAll(f.name).map(String).join(', ').trim();
   const answers = fields.map((f) => ({ label: f.label, value: value(f) })).filter((a) => a.value);
   const get = (name) => String(data.get(name) ?? '').trim();
   try {
-    const res = await fetch('/api/demo-request', {
+    const res = await fetch('/api/form-request', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         form: formId,
+        formTitle,
         page: window.location.href,
-        bookingUrl: ROUTES.bookings,
+        booking,
+        bookingUrl: booking ? ROUTES.bookings : undefined,
         name: get('name'),
         firstName: get('firstName'),
         lastName: get('lastName'),
@@ -191,9 +193,11 @@ async function sendDemoRequest(form, fields, formId) {
       keepalive: true,
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) console.warn('Demo request was not sent', res.status);
+    if (!res.ok) console.warn('Form request was not sent', res.status);
+    return res.ok;
   } catch (err) {
-    console.warn('Demo request was not sent', err);
+    console.warn('Form request was not sent', err);
+    return false;
   }
 }
 
@@ -201,10 +205,10 @@ async function sendDemoRequest(form, fields, formId) {
  * Figma "GS · Form · …" (18.03–18.07): an optional 22px title, a two-column field grid (`half`
  * fields pair up), chips (multi-select), textareas, a full-width blue submit and the privacy
  * note; State=Submitted shows a tick, the `thanks` line and "← Back to form".
- * `booking` forms (demo requests) post every answer to /api/demo-request, which emails the
- * requester and the team, then send the visitor to Microsoft Bookings to pick a time. They go to
- * Bookings even if the request fails, so a visitor is never stuck. Other forms have no backend
- * yet: submitting validates and shows the confirmation.
+ * Every form posts its answers to /api/form-request, which emails the requester and the team.
+ * `booking` forms (demo requests) then send the visitor to Microsoft Bookings to pick a time, even
+ * if the request failed, so a visitor is never stuck. Other forms show the confirmation, or an
+ * error with the contact email if the request couldn't be sent.
  * fields: [{ name, label, type?: text|email|textarea|select|chips, placeholder, half?, optional?, options? }]
  */
 export default function LeadForm({
@@ -219,6 +223,7 @@ export default function LeadForm({
   const uid = useId();
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const card =
     'rounded-[24px] border border-[#e7e7ee] bg-surface-white p-6 shadow-[0_24px_60px_-30px_rgba(11,11,18,0.18)] sm:p-8';
 
@@ -252,10 +257,13 @@ export default function LeadForm({
         e.preventDefault();
         const form = e.currentTarget;
         if (!form.checkValidity()) return;
-        if (!booking) return setSent(true);
         setSending(true);
-        await sendDemoRequest(form, fields, formId);
-        window.location.assign(ROUTES.bookings);
+        setFailed(false);
+        const ok = await sendFormRequest(form, { fields, formId, formTitle: submit, booking });
+        if (booking) return window.location.assign(ROUTES.bookings);
+        setSending(false);
+        if (ok) setSent(true);
+        else setFailed(true);
       }}
     >
       {title && (
@@ -275,6 +283,15 @@ export default function LeadForm({
       >
         {sending ? 'Sending…' : submit}
       </button>
+      {failed && (
+        <p role="alert" className="-mt-1 text-[13px] leading-[1.5] text-[#c0262d]">
+          We couldn’t send your {noun}. Please try again, or email us at{' '}
+          <a href="mailto:infotech@acumeet.ai" className="font-medium underline">
+            infotech@acumeet.ai
+          </a>
+          .
+        </p>
+      )}
       {booking && (
         <p className="-mt-2 text-center text-[13px] leading-[1.5] text-[#8b90a3]">
           Next, you’ll pick a time that suits you.

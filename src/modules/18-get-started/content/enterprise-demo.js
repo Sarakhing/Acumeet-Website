@@ -58,7 +58,7 @@ export default {
             'Your environment, stakeholders and priorities',
           ),
         ],
-        booking: true, // after submit: email requester + team, then Microsoft Bookings
+        booking: true, // after sending: Microsoft Bookings to pick a time
         formId: 'enterprise-demo',
         submit: 'Request enterprise demo',
         thanks:

@@ -31,6 +31,7 @@ export default {
           ]),
           textarea('message', 'Message', 'Tell us a little about your team and what you need'),
         ],
+        formId: 'contact-sales',
         submit: 'Contact sales',
         noun: 'enquiry',
         thanks:

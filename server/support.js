@@ -5,8 +5,8 @@
  *
  *   SUPPORT_TICKET_URL  "Raise a ticket" flow (support forms)
  *   TICKET_STATUS_URL   "Ticket status" flow (Check ticket status modal)
- *   DEMO_REQUEST_URL    "Demo request" flow (Book a demo / enterprise demo forms): emails the
- *                       requester a confirmation with the booking link and notifies the team
+ *   FORM_REQUEST_URL    "Website form request" flow (every Get Started form: demos, PoC, contact
+ *                       sales, contact enterprise): emails the requester and notifies the team
  *
  * Handlers use only the web-standard Request/Response, so they run on Vercel functions (api/),
  * the Vite dev/preview server (vite.config.js), or any other host that speaks fetch.
@@ -107,12 +107,13 @@ export async function handleTicketStatus(request, env) {
 }
 
 /**
- * POST /api/demo-request: a booking form was submitted (the visitor is then sent to Microsoft
- * Bookings to pick a time). Forwards every answer so the flow can email the requester and the team.
- * `answers` is [{ label, value }] in form order.
+ * POST /api/form-request: a Get Started form was submitted (Book a demo, Enterprise demo, PoC,
+ * Contact sales, Contact enterprise). Forwards every answer so the flow can email the requester
+ * and the team. `booking` forms then send the visitor to Microsoft Bookings (`bookingUrl`) to pick
+ * a time. `answers` is [{ label, value }] in form order.
  */
-export async function handleDemoRequest(request, env) {
-  if (!env.DEMO_REQUEST_URL) return json(500, { message: 'Demo requests are not configured' });
+export async function handleFormRequest(request, env) {
+  if (!env.FORM_REQUEST_URL) return json(500, { message: 'Forms are not configured' });
   const { body, error } = await readJson(request);
   if (error) return error;
 
@@ -121,9 +122,11 @@ export async function handleDemoRequest(request, env) {
   const payload = {
     source: 'acumeet-website',
     form: str(body.form, 60),
+    formTitle: str(body.formTitle, 120),
     page: str(body.page, 300),
     submittedAt: new Date().toISOString(),
-    bookingUrl: str(body.bookingUrl, 500),
+    booking: body.booking === true,
+    bookingUrl: body.booking === true ? str(body.bookingUrl, 500) : '',
     name: str(body.name, 200) || `${firstName} ${lastName}`.trim(),
     firstName,
     lastName,
@@ -138,12 +141,12 @@ export async function handleDemoRequest(request, env) {
   if (!payload.name || !EMAIL.test(payload.email)) {
     return json(400, { message: 'Please fill in your name and work email' });
   }
-  return forward(env.DEMO_REQUEST_URL, payload);
+  return forward(env.FORM_REQUEST_URL, payload);
 }
 
 /** Path → handler, shared by the Vercel functions and the Vite middleware. */
 export const ROUTES = {
   '/api/support/ticket': handleTicket,
   '/api/support/ticket-status': handleTicketStatus,
-  '/api/demo-request': handleDemoRequest,
+  '/api/form-request': handleFormRequest,
 };
