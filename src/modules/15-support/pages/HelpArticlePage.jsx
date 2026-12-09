@@ -407,7 +407,11 @@ function Table({ head, rows }) {
         <thead className="bg-[#fafafa]">
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="px-4 py-3 text-[13px] font-medium text-ink-900">
+              <th
+                key={h}
+                scope="col"
+                className="whitespace-nowrap px-4 py-3 text-[13px] font-medium text-ink-900"
+              >
                 {h}
               </th>
             ))}

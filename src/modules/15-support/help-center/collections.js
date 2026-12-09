@@ -357,12 +357,23 @@ const LIST = [
     tint: 'green',
     visual: 'dots',
     rows: [
+      ['Compare Acumeet plans', 'Free, Individual, Team, Business and Enterprise side by side.', 3],
+      ['What’s included in the Free plan', 'Essential AI for your own meetings, free forever.', 2],
+      [
+        'What’s included in the Individual plan',
+        'More AI capacity, Redaction AI, uploads and exports.',
+        2,
+      ],
+      ['What’s included in the Team plan', 'A shared workspace, templates and task assignment.', 2],
+      ['What’s included in the Business plan', 'Access controls, audit logs, DLP and SSO.', 2],
+      ['What’s included in the Enterprise plan', 'Deployment, compliance and data control.', 2],
       [
         'See your plan, usage and seats',
         'Your plan, renewal date, minutes used and seats in one place.',
         3,
       ],
       ['Buy more storage minutes', 'Add a one-off top-up that never expires.', 2],
+      ['Understand storage limits', 'What counts toward storage and how to manage it.', 3],
       [
         'Pay by invoice in Naira or US dollars',
         'Pay yearly and Business plans by bank transfer.',
@@ -371,6 +382,9 @@ const LIST = [
       ['Upgrade your plan', 'Move to a plan with more storage and features.', 3],
       ['Add or remove seats', 'Change how many people your plan covers.', 2],
       ['Download invoices and receipts', 'Get a copy of any invoice or receipt.', 1],
+      ['How the free trial works', 'Starting, cancelling and when billing begins.', 2],
+      ['Start a free trial', 'Try a paid plan from sign-up or your settings.', 2],
+      ['Check your charges after a free trial', 'See what you’re billed once a trial ends.', 2],
     ],
   },
   {
