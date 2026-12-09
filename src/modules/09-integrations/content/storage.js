@@ -1,7 +1,5 @@
 import { keys, retention } from '@/components/visuals/mocks';
-import { centeredHero } from '@/components/blocks/heroPresets';
 import { POLICY_ROWS } from '@/modules/07-trust-center/content/shared';
-import { floatActions, floatDecisions, po } from './shared';
 import {
   CONTACT,
   exploreIntegrations,
@@ -11,40 +9,23 @@ import {
   splits,
 } from './integrations';
 
-const heroActions = floatActions(3, po(['Jun 15', 'Next week', 'Jun 25']));
-
 /** 09.05 · Storage (Figma 48:385025). */
 export default {
   breadcrumb: intBreadcrumb('Storage'),
 
-  /** 01 · Hero (985): keys & storage (+6°) and decisions (−6°) tilted behind action items. */
-  ...centeredHero({
+  /** 01 · Hero: copy only (the visual cards were removed). */
+  hero: {
+    variant: 'centered',
+    pattern: 'hairlines',
+    titleSize: 62,
+    leadSize: 19,
+    copyWidth: 980,
     eyebrow: 'Integrations  ·  Storage',
     title: 'Choose a storage approach that fits',
     accent: 'your requirements.',
     lead: 'Storage requirements differ across organisations. Explore the storage options listed here and work with Acumeet to confirm data paths, access controls, encryption, retention, and deployment-specific responsibilities.',
     primary: CONTACT('Discuss your storage requirements'),
-    height: 985,
-    copyHeight: 340,
-    top: 482,
-    gap: 46,
-    items: [
-      [230, 546, keys(['Manage', 'Connected'], { width: 400, shadow: 'float' }), 6],
-      [
-        807,
-        546,
-        floatDecisions(
-          'Jun 9',
-          ['Consolidate ERP sync alerts', 'Revisit the vendor approval cycle'],
-          'Low supplier engagement on savings',
-          ['KPIs', 'PO automation', 'Savings', 'Vendor onboarding'],
-        ),
-        -6,
-      ],
-      [520, 482, heroActions],
-    ],
-    compact: heroActions,
-  }),
+  },
 
   sections: splits([
     {
