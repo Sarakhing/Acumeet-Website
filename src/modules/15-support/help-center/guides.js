@@ -8,6 +8,19 @@
  *   { table: { head, rows } }        simple table
  * Where an article here shares a collection and title with one in articles.js, this one is used.
  */
+import { PLANS } from '@/modules/16-pricing/content/plans';
+
+/** Prices come from the pricing page's plan data, so the two always match. */
+const PLAN = Object.fromEntries(PLANS.map((p) => [p.id, p]));
+const priceLine = (id) =>
+  `${PLAN[id].yearly} per seat, per month billed yearly, or ${PLAN[id].monthly} billed monthly.`;
+const planRow = (id) => [
+  PLAN[id].name,
+  PLAN[id].yearly,
+  PLAN[id].monthly,
+  PLAN[id].audience.replace(/^For (.)/, (_, c) => c.toUpperCase()).replace(/\.$/, ''),
+];
+
 const M = (media, caption) => ({ media, caption: `Walkthrough · ${caption}` });
 const S = (image, alt) => ({ image, alt });
 const U = '9 Dec 2026';
@@ -1713,18 +1726,7 @@ export const GUIDES = [
       {
         table: {
           head: ['Plan', 'Billed yearly', 'Billed monthly', 'Best for'],
-          rows: [
-            ['Free', '$0', '$0', 'Trying Acumeet on your own meetings'],
-            ['Individual', '$7.99', '$9.99', 'Professionals, consultants and freelancers'],
-            ['Team', '$14.99', '$18.99', 'Small and growing teams'],
-            ['Business', '$24.99', '$30.99', 'Larger organisations'],
-            [
-              'Enterprise',
-              'Custom',
-              'Custom',
-              'Advanced security, compliance and deployment needs',
-            ],
-          ],
+          rows: ['free', 'individual', 'team', 'business', 'enterprise'].map(planRow),
         },
       },
       'Each plan includes everything in the plan before it.',
@@ -1784,7 +1786,7 @@ export const GUIDES = [
     minutes: 2,
     body: [
       '## Price',
-      '$7.99 per seat, per month billed yearly, or $9.99 billed monthly.',
+      priceLine('individual'),
       '## What you get',
       'Everything in Free, plus:',
       {
@@ -1810,7 +1812,7 @@ export const GUIDES = [
     minutes: 2,
     body: [
       '## Price',
-      '$14.99 per seat, per month billed yearly, or $18.99 billed monthly.',
+      priceLine('team'),
       '## What you get',
       'Everything in Individual, plus:',
       {
@@ -1838,7 +1840,7 @@ export const GUIDES = [
     minutes: 2,
     body: [
       '## Price',
-      '$24.99 per seat, per month billed yearly, or $30.99 billed monthly.',
+      priceLine('business'),
       '## What you get',
       'Everything in Team, plus:',
       {
