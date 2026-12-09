@@ -661,7 +661,7 @@ export const GUIDES = [
 
   /* ---------------------------------------------------------------- Atlas */
   {
-    collection: 'atlas',
+    collection: 'advanced-features',
     title: 'Ask Atlas about your meetings',
     lead: 'Atlas searches across all your past meetings and finds information instantly. Think of it as a chat assistant for all your conversations.',
     updated: U,
@@ -1063,7 +1063,7 @@ export const GUIDES = [
 
   /* ---------------------------------------------------------------- Administration */
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Invite teammates to your workspace',
     lead: 'Bring teammates into Acumeet by email, so meetings, summaries, action items and AI insights are all in one place.',
     updated: U,
@@ -1109,7 +1109,7 @@ export const GUIDES = [
     related: ['Set roles and report access', 'Update your workspace identity', 'Remove a teammate'],
   },
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Set roles and report access',
     lead: 'Use roles and permissions to decide who can open meeting reports, how reports are shared and who can invite teammates.',
     updated: U,
@@ -1151,7 +1151,7 @@ export const GUIDES = [
     ],
   },
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Learn about admin controls',
     lead: 'The controls admins have over meeting transcripts, summaries, reports and recordings across an organisation.',
     updated: U,
@@ -1193,7 +1193,7 @@ export const GUIDES = [
     ],
   },
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Update your workspace identity',
     lead: 'Change your workspace’s name, logo and assistant name, so your team can recognise it easily.',
     updated: U,
@@ -1221,7 +1221,7 @@ export const GUIDES = [
     ],
   },
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Set up privacy and sharing',
     lead: 'Decide who can open meeting reports and what they can do, for people inside and outside your organisation.',
     updated: U,
@@ -1258,7 +1258,7 @@ export const GUIDES = [
     ],
   },
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Set up transcription settings',
     lead: 'Choose which meetings are transcribed, when, and whether AI summaries are created.',
     updated: U,
@@ -1281,7 +1281,7 @@ export const GUIDES = [
     ],
   },
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Set up workspace notifications',
     lead: 'Make sure summaries, insights and reminders reach the right people at the right time.',
     updated: U,
@@ -1324,7 +1324,7 @@ export const GUIDES = [
     ],
   },
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Transfer ownership or delete a workspace',
     lead: 'Hand your workspace to someone else, or delete it and all its data.',
     updated: U,

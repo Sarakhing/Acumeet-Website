@@ -147,7 +147,7 @@ export const ARTICLES = [
 
   /* ---------------------------------------------------------------- Atlas */
   {
-    collection: 'atlas',
+    collection: 'advanced-features',
     title: 'Get more from Atlas answers',
     lead: 'Atlas answers with clear breakdowns and suggests what to ask next.',
     updated: '8 Dec 2026',
@@ -168,7 +168,7 @@ export const ARTICLES = [
     ],
   },
   {
-    collection: 'atlas',
+    collection: 'advanced-features',
     title: 'Ask Atlas about a single meeting',
     lead: 'Every report has its own Atlas panel that only looks at that meeting.',
     updated: '8 Dec 2026',
@@ -254,7 +254,7 @@ export const ARTICLES = [
 
   /* ---------------------------------------------------------------- Administration */
   {
-    collection: 'administration',
+    collection: 'teams-and-workspaces',
     title: 'Automate meetings with the Rules Engine',
     lead: 'Rules route meetings to projects, share recaps and apply tags, without anyone lifting a finger.',
     updated: '8 Dec 2026',
