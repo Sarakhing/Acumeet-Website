@@ -27,16 +27,27 @@ const LIST = [
     visual: 'dots',
     rows: [
       [
+        'What is Acumeet and how it works',
+        'What Acumeet does and how it turns meetings into summaries and actions.',
+        3,
+      ],
+      [
         'Create your Acumeet account',
         'Sign up with Google, Microsoft, Slack or your company’s single sign-on.',
         3,
       ],
       ['Sign in to Acumeet', 'Sign in with the account you signed up with, or with SSO.', 2],
       [
+        'Grant admin consent for Microsoft Teams',
+        'How a Microsoft 365 admin approves Acumeet for the whole organisation.',
+        4,
+      ],
+      [
         'Connect your calendar and set your preferences',
         'Connect Google Calendar or Outlook and choose which meetings Acumeet joins.',
         4,
       ],
+      ['Set up your meeting preferences', 'Auto-join, email recaps, meeting language and tags.', 6],
       [
         'Why Acumeet needs calendar access',
         'So it knows which meetings to join. You choose which ones.',
@@ -48,6 +59,11 @@ const LIST = [
         3,
       ],
       ['Download the mobile app', 'Capture meetings and check summaries on the go.', 2],
+      [
+        'Stay updated with in-app notifications',
+        'Get alerts when meetings are processed or shared with you.',
+        4,
+      ],
     ],
   },
   {
@@ -70,11 +86,26 @@ const LIST = [
         3,
       ],
       [
+        'Invite Acumeet to your meetings',
+        'Let Acumeet join automatically, or add it to a call yourself.',
+        4,
+      ],
+      [
         'Add Acumeet to a meeting that has already started',
         'Send Acumeet into a live call with the meeting link.',
         2,
       ],
       ['Upload a recording', 'Get a transcript and summary from an audio or video file.', 3],
+      [
+        'Check if your meeting has been processed',
+        'Confirm your transcript, summary and recording are ready.',
+        3,
+      ],
+      [
+        'Check if an uploaded file is ready',
+        'See when an uploaded recording has finished processing.',
+        3,
+      ],
       [
         'Follow a meeting live',
         'Watch the live transcript and ask Atlas questions while the meeting runs.',
@@ -102,6 +133,11 @@ const LIST = [
         4,
       ],
       [
+        'Open meeting videos and summaries',
+        'Find the recording, transcript and summary for any meeting.',
+        4,
+      ],
+      [
         'Search, copy and download a transcript',
         'Find who said what, jump to the moment and export the text.',
         3,
@@ -116,6 +152,11 @@ const LIST = [
       [
         'Understand Quality, Sentiment and Engagement',
         'What each meeting score measures and how to read it.',
+        3,
+      ],
+      [
+        'Use the Sales Generator summary',
+        'Turn a sales call into pain points, objections and next steps.',
         3,
       ],
     ],
@@ -191,6 +232,13 @@ const LIST = [
     tint: 'peach',
     visual: 'bars',
     rows: [
+      [
+        'Connect Outlook Calendar and Microsoft Teams',
+        'Let Acumeet join your Teams meetings from Outlook.',
+        4,
+      ],
+      ['Connect Zoom', 'Connect Zoom and adjust its settings so Acumeet can join.', 5],
+      ['Connect Google Meet', 'Connect Google Calendar so Acumeet joins your Meet calls.', 4],
       ['Connect Asana', 'Send meeting action items straight to an Asana project.', 3],
       ['Connect Jira', 'Turn meeting outcomes into Jira issues.', 3],
       [
@@ -212,10 +260,27 @@ const LIST = [
     tint: 'blue',
     visual: 'rings',
     rows: [
+      [
+        'Learn about admin controls',
+        'Data ownership, the Super Admin role and security controls.',
+        5,
+      ],
       ['Invite teammates to your workspace', 'Add people by email and choose their role.', 3],
       [
         'Set roles and report access',
         'Decide who owns reports and who can see transcripts and recordings.',
+        4,
+      ],
+      ['Update your workspace identity', 'Change the workspace name, logo and assistant name.', 2],
+      [
+        'Set up privacy and sharing',
+        'Choose who can open reports inside and outside your organisation.',
+        4,
+      ],
+      ['Set up transcription settings', 'Choose which meetings are transcribed and summarised.', 3],
+      [
+        'Set up workspace notifications',
+        'Recaps, digests and action item reminders for your team.',
         4,
       ],
       [
@@ -226,6 +291,11 @@ const LIST = [
       ['Create a workspace', 'Set up a separate workspace for a team or department.', 2],
       ['Remove a teammate', 'Remove access and free up a seat.', 2],
       ['Manage user groups', 'Group people to share reports and analytics.', 2],
+      [
+        'Transfer ownership or delete a workspace',
+        'Hand the workspace to someone else, or delete it for good.',
+        2,
+      ],
     ],
   },
   {
@@ -238,11 +308,32 @@ const LIST = [
     visual: 'rings',
     rows: [
       [
+        'What you need to know about Acumeet security',
+        'Responsible notetaking, compliance and the controls you have.',
+        7,
+      ],
+      [
+        'How Acumeet protects your data and privacy',
+        'Ownership, AI training, standards and privacy controls.',
+        6,
+      ],
+      ['How Acumeet encrypts your data', 'AES-256 at rest and TLS in transit.', 4],
+      [
+        'How Acumeet stores and transfers data',
+        'Where your data lives, how it moves and how it’s backed up.',
+        7,
+      ],
+      [
         'Turn on redaction and choose compliance packs',
         'Mask personal and financial details automatically.',
         4,
       ],
       ['Review redactions after a meeting', 'Check each detected item and redact or ignore it.', 4],
+      [
+        'Share redacted meeting summaries',
+        'Share a version of the summary with sensitive data removed.',
+        4,
+      ],
       [
         'Store recordings in your own cloud (BYOS)',
         'Keep recordings in Amazon S3, Google Cloud Storage or Azure.',
@@ -277,7 +368,7 @@ const LIST = [
         'Pay yearly and Business plans by bank transfer.',
         4,
       ],
-      ['Change or cancel your plan', 'Upgrade, downgrade or switch billing period.', 3],
+      ['Upgrade your plan', 'Move to a plan with more storage and features.', 3],
       ['Add or remove seats', 'Change how many people your plan covers.', 2],
       ['Download invoices and receipts', 'Get a copy of any invoice or receipt.', 1],
     ],
@@ -313,6 +404,11 @@ const LIST = [
         2,
       ],
       ['My report failed to generate', 'Re-generate a report after a processing error.', 2],
+      ['Fix login and account access issues', 'Common sign-in problems and how to solve them.', 4],
+      ['Didn’t get a meeting recap email', 'Why a recap might not arrive, and what to do.', 4],
+      ['Fix transcription issues', 'When a transcript is missing, late or stuck.', 5],
+      ['What affects speech recognition accuracy', 'Audio, speaking style and connection.', 3],
+      ['Improve speech recognition quality', 'Practical steps for more accurate transcripts.', 2],
     ],
   },
   {
@@ -350,6 +446,26 @@ const LIST = [
         'Transcription and summaries in your meeting language.',
         1,
       ],
+      [
+        'How do I add Acumeet to my meetings automatically?',
+        'Sign in with Google or Microsoft and choose your auto-join setting.',
+        2,
+      ],
+      ['Upcoming meetings FAQs', 'How Upcoming Meetings decides which calls Acumeet joins.', 2],
+      [
+        'How Acumeet joins and records meetings',
+        'Joining, recording, the bot, privacy and calendars.',
+        6,
+      ],
+      ['How do I customise the bot name?', 'Have Acumeet join with a name that fits your team.', 2],
+      ['How do I stop recap emails?', 'Turn off recaps from the email or your settings.', 2],
+      [
+        'Which calendars does Acumeet support?',
+        'Google Calendar and Outlook, and how they connect.',
+        2,
+      ],
+      ['How do I make sure only I get recaps?', 'Keep recap emails to yourself.', 2],
+      ['How do I delete my account?', 'Permanently delete your account and its data.', 3],
     ],
   },
   {

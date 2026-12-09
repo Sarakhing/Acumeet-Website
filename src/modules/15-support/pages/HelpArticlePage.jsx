@@ -27,6 +27,14 @@ const GIFS = import.meta.glob('/src/assets/images/help-center/*.gif', {
 const gifFor = (a) =>
   GIFS[`/src/assets/images/help-center/${a.collection}--${slugify(a.title)}.gif`];
 
+/** Product screenshots used by guides.js, by file name. */
+const SCREENS = import.meta.glob('/src/assets/images/help-center/guides/*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const screenFor = (name) => SCREENS[`/src/assets/images/help-center/guides/${name}.jpg`];
+
 const isHeading = (b) => typeof b === 'string' && b.startsWith('## ');
 
 /**
@@ -263,6 +271,10 @@ function Block({ block: b, article, tint }) {
       </h2>
     );
   }
+  if (typeof b === 'string' && b.startsWith('### '))
+    return (
+      <h3 className="mb-2 mt-7 text-[18px] font-medium leading-[1.4] text-ink-900">{b.slice(4)}</h3>
+    );
   if (typeof b === 'string')
     return <p className="my-4 text-[16px] leading-[1.7] text-[#26262e]">{b}</p>;
   if (b.steps)
@@ -290,6 +302,22 @@ function Block({ block: b, article, tint }) {
         </p>
       </div>
     );
+  if (b.list)
+    return (
+      <ul className="my-4 flex flex-col gap-2">
+        {b.list.map((s, i) => (
+          <li key={i} className="flex gap-3 text-[16px] leading-[1.65] text-[#26262e]">
+            <span
+              aria-hidden="true"
+              className="mt-[11px] size-1.5 shrink-0 rounded-full bg-brand-magenta"
+            />
+            <span>{s}</span>
+          </li>
+        ))}
+      </ul>
+    );
+  if (b.table) return <Table head={b.table.head} rows={b.table.rows} />;
+  if (b.image) return <Screen src={screenFor(b.image)} alt={b.alt} />;
   if (b.media) return <Media src={gifFor(article)} url={b.media} caption={b.caption} tint={tint} />;
   if (b.code) return <Code lines={b.code} label={b.label} caption={b.caption} />;
   return null;
@@ -350,6 +378,60 @@ function Media({ src, url, caption, tint }) {
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/** Product screenshot in a light browser window, captioned with its alt text. */
+function Screen({ src, alt }) {
+  if (!src) return null;
+  return (
+    <figure className="my-6">
+      <div className="overflow-hidden rounded-xl border border-[#e4e4e7] bg-white shadow-[0_12px_32px_-14px_rgba(10,10,18,0.14)]">
+        <Chrome label="app.acumeet.ai" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+      </div>
+      {alt && (
+        <figcaption className="mt-2.5 font-mono text-[12px] leading-[1.5] text-ink-500">
+          {alt}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** Two-column reference table; scrolls sideways on narrow screens. */
+function Table({ head, rows }) {
+  return (
+    <div className="my-6 overflow-x-auto rounded-xl border border-[#e4e4e7]">
+      <table className="w-full min-w-[480px] border-collapse text-left text-[15px] leading-[1.55]">
+        <thead className="bg-[#fafafa]">
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col" className="px-4 py-3 text-[13px] font-medium text-ink-900">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r[0]} className="border-t border-[#e4e4e7]">
+              {r.map((cell, i) => (
+                <td
+                  key={i}
+                  className={cn(
+                    'px-4 py-3 align-top',
+                    i === 0 ? 'font-medium text-ink-900' : 'text-[#26262e]',
+                  )}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

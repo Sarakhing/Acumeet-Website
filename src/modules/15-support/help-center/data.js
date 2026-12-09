@@ -1,6 +1,12 @@
 import { ROUTES } from '@/constants/routes';
 import { COLLECTIONS, ROW_DATES } from './collections';
-import { ARTICLES } from './articles';
+import { ARTICLES as BASE } from './articles';
+import { GUIDES } from './guides';
+
+/** guides.js replaces any articles.js entry with the same collection and title. */
+const key = (a) => `${a.collection}|${a.title}`;
+const GUIDE_KEYS = new Set(GUIDES.map(key));
+const ARTICLES = [...BASE.filter((a) => !GUIDE_KEYS.has(key(a))), ...GUIDES];
 
 export { COLLECTIONS, ROW_DATES, ARTICLES };
 

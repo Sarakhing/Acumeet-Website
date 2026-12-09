@@ -15,70 +15,6 @@ export const ARTICLES = [
   /* ---------------------------------------------------------------- Getting started */
   {
     collection: 'getting-started',
-    title: 'Create your Acumeet account',
-    lead: 'Sign up with your Google, Microsoft or Slack account, or with your company’s single sign-on. It takes about a minute.',
-    updated: '8 Dec 2026',
-    minutes: 3,
-    body: [
-      '## Start from the welcome screen',
-      'Go to app.acumeet.ai and select Get started. If you already have an account, select Sign in instead.',
-      M('app.acumeet.ai/signup', 'Signing up from the welcome screen'),
-      '## Choose how to sign up',
-      {
-        steps: [
-          'On Start with Acumeet, select Continue with Google, Continue with Microsoft or Continue with Slack.',
-          'Sign in to that account and allow Acumeet access.',
-          'You’re taken straight to setup, where you connect your calendar and choose which meetings Acumeet joins.',
-        ],
-      },
-      {
-        note: 'Google and Microsoft are the fastest options, because your calendar connects at the same time.',
-      },
-      '## Sign up with your company’s SSO',
-      'If your company uses single sign-on, select Use single sign-on (SSO), enter your work email and select Continue with SSO. You’ll go to your company’s sign-in page to finish.',
-    ],
-    related: [
-      'Sign in to Acumeet',
-      'Connect your calendar and set your preferences',
-      'Why Acumeet needs calendar access',
-    ],
-  },
-  {
-    collection: 'getting-started',
-    title: 'Sign in to Acumeet',
-    lead: 'Sign in with the same account you signed up with, or with your company’s single sign-on.',
-    updated: '8 Dec 2026',
-    minutes: 2,
-    body: [
-      '## Sign in with Google, Microsoft or Slack',
-      {
-        steps: [
-          'Go to app.acumeet.ai and select Sign in.',
-          'On Sign in to Acumeet, choose the account you signed up with.',
-          'You’ll land on your Home page.',
-        ],
-      },
-      M('app.acumeet.ai/signin', 'Signing in, including single sign-on'),
-      '## Sign in with SSO',
-      {
-        steps: [
-          'Select Use SSO under the sign-in options.',
-          'Enter your work email.',
-          'Select Continue with SSO and sign in on your company’s page.',
-        ],
-      },
-      '## Can’t sign in?',
-      'Make sure you’re using the same method you signed up with. An account created with Google can’t be opened with Microsoft, and the other way round. If you still can’t get in, contact support.',
-      { note: 'New to Acumeet? Select Create an account at the top right of the Sign in page.' },
-    ],
-    related: [
-      'Create your Acumeet account',
-      'Connect your calendar and set your preferences',
-      'Why Acumeet needs calendar access',
-    ],
-  },
-  {
-    collection: 'getting-started',
     title: 'Connect your calendar and set your preferences',
     lead: 'Connect Google Calendar or Outlook so Acumeet can join your meetings, then choose which meetings it joins and who gets the notes.',
     updated: '8 Dec 2026',
@@ -161,60 +97,8 @@ export const ARTICLES = [
       'Upload a recording',
     ],
   },
-  {
-    collection: 'meetings-and-capture',
-    title: 'Add Acumeet to a meeting that has already started',
-    lead: 'Already in a call without Acumeet? Send it in with Add to live meeting.',
-    updated: '8 Dec 2026',
-    minutes: 2,
-    body: [
-      '## Send Acumeet to a live call',
-      {
-        steps: [
-          'On Home or Meetings, select Add to live meeting.',
-          'Paste the meeting link from Teams, Zoom or Google Meet.',
-          'Select Add. Acumeet joins within a few seconds.',
-        ],
-      },
-      M('app.acumeet.ai/meetings', 'Add to live meeting on the Meetings page'),
-      '## Let Acumeet in',
-      'If the meeting has a lobby or waiting room, the host needs to admit Acumeet Notetaker. If no one lets it in, Acumeet leaves after a while and the meeting shows as Couldn’t join in Reports.',
-      '## What you get',
-      'Acumeet captures the meeting from the moment it joins, so your transcript, summary and action items cover that part of the meeting.',
-    ],
-    related: [
-      'Find your upcoming and past meetings',
-      'Choose which meetings Acumeet joins',
-      'Upload a recording',
-    ],
-  },
 
   /* ---------------------------------------------------------------- Transcripts and summaries */
-  {
-    collection: 'transcripts-and-summaries',
-    title: 'Read your meeting summary',
-    lead: 'Every report opens on the Summary tab, with meeting scores, an overview, key insights, action items and follow-ups.',
-    updated: '8 Dec 2026',
-    minutes: 4,
-    body: [
-      '## Open a summary',
-      'Go to Reports and select a meeting. The report opens with the recording at the top and the Summary tab selected.',
-      M('app.acumeet.ai/reports/summary', 'Read your meeting summary'),
-      '## What’s in the summary',
-      'At the top you’ll see the meeting’s Quality Score, Sentiment and Engagement. The Overview describes what was discussed and what the team agreed.',
-      'Notes break the meeting into Key Insights and Objections/Friction Points, each with the time range it came from, so you can jump straight to that moment. Action Items and Post Meeting Follow-up list who agreed to do what, and by when.',
-      '## Switch the template',
-      'Use Template in the top right of the summary to change its format, for example from General to Sales. The Sales template focuses on deal details, objections and next steps.',
-      {
-        note: 'If sensitive information was found, the summary shows a note that it was redacted before the report was saved.',
-      },
-    ],
-    related: [
-      'Search, copy and download a transcript',
-      'Jump to key moments with highlights',
-      'Change your report language',
-    ],
-  },
   {
     collection: 'transcripts-and-summaries',
     title: 'Search, copy and download a transcript',
@@ -262,34 +146,6 @@ export const ARTICLES = [
   },
 
   /* ---------------------------------------------------------------- Atlas */
-  {
-    collection: 'atlas',
-    title: 'Ask Atlas about your meetings',
-    lead: 'Atlas is your meeting assistant. Ask it anything about your conversations and it answers from your meetings.',
-    updated: '8 Dec 2026',
-    minutes: 3,
-    body: [
-      '## Start a conversation',
-      {
-        steps: [
-          'Select Atlas at the top of the sidebar.',
-          'Type a question in Ask Atlas anything about your conversations, or pick a suggestion such as Summarize my recent meetings.',
-          'Press Enter or select the send button.',
-        ],
-      },
-      M('app.acumeet.ai/atlas', 'Ask Atlas about your meetings'),
-      '## Point Atlas at the right meetings',
-      'Use the filters above the question box to choose All meetings or specific ones, pick sources and set a date range. Atlas only uses meetings you have access to.',
-      '## Your sources',
-      'Your sources shows the apps Atlas can draw from, such as Google Meet and Slack. Select + to add another source.',
-      { note: 'Your conversations with Atlas are private to you.' },
-    ],
-    related: [
-      'Get more from Atlas answers',
-      'Ask Atlas about a single meeting',
-      'Write a follow-up email with Atlas',
-    ],
-  },
   {
     collection: 'atlas',
     title: 'Get more from Atlas answers',
@@ -395,135 +251,8 @@ export const ARTICLES = [
   },
 
   /* ---------------------------------------------------------------- Integrations */
-  {
-    collection: 'integrations',
-    title: 'Connect Asana',
-    lead: 'Send action items from your meetings straight to an Asana project.',
-    updated: '8 Dec 2026',
-    minutes: 3,
-    body: [
-      '## Connect your account',
-      {
-        steps: [
-          'Go to Integrations and select Asana.',
-          'Select Connect and sign in to Asana.',
-          'Allow Acumeet access.',
-        ],
-      },
-      M('app.acumeet.ai/integrations/asana', 'Connect Asana and choose a project'),
-      '## Choose where tasks go',
-      {
-        steps: [
-          'Select Configure.',
-          'Choose your Asana workspace and select Continue.',
-          'Choose a project, then a list, such as To Do.',
-          'Select Save.',
-        ],
-      },
-      '## How tasks are created',
-      'Acumeet can create Asana tasks from AI-assisted action items, assign them automatically, or create them from topics you track. Assignees, due dates and priorities come across with each task.',
-    ],
-    related: ['Connect Jira', 'Connect Microsoft To Do or Google Tasks', 'Connect Slack'],
-  },
-  {
-    collection: 'integrations',
-    title: 'Connect Jira',
-    lead: 'Turn meeting outcomes into Jira issues, with assignees, due dates and priorities.',
-    updated: '8 Dec 2026',
-    minutes: 3,
-    body: [
-      '## Connect Jira',
-      {
-        steps: [
-          'Go to Integrations and select Jira.',
-          'Select Connect.',
-          'Choose your Atlassian site, review the permissions and select Accept.',
-        ],
-      },
-      M('app.acumeet.ai/integrations/jira', 'Connect Jira'),
-      '## What Acumeet can access',
-      'Acumeet asks to manage Jira projects and to view and update Jira work. This lets it create issues from action items and keep their status in sync.',
-      '## Send an action item to Jira',
-      'Open an action item, select Sync tasks to your work apps and choose Jira. The activity log shows when it was synced.',
-    ],
-    related: ['Connect Asana', 'Connect Microsoft To Do or Google Tasks', 'Connect Slack'],
-  },
-  {
-    collection: 'integrations',
-    title: 'Connect Microsoft To Do or Google Tasks',
-    lead: 'Export Acumeet action items to your own task list.',
-    updated: '8 Dec 2026',
-    minutes: 2,
-    body: [
-      '## Connect',
-      {
-        steps: [
-          'Go to Integrations and filter by Productivity.',
-          'Select Microsoft To Do or Google Task.',
-          'Select Connect and sign in with your Microsoft or Google account.',
-        ],
-      },
-      M('app.acumeet.ai/integrations/microsoft-to-do', 'Connect Microsoft To Do or Google Tasks'),
-      '## What gets sent',
-      'Once connected, you can export action items as tasks, complete with assignees, due dates and priorities.',
-      '## Disconnect',
-      'Open the integration and select Disconnect. Tasks you’ve already sent stay in your app.',
-    ],
-    related: ['Connect Asana', 'Connect Jira', 'Connect Slack'],
-  },
 
   /* ---------------------------------------------------------------- Administration */
-  {
-    collection: 'administration',
-    title: 'Invite teammates to your workspace',
-    lead: 'Add people by email, choose their role and start sharing meetings.',
-    updated: '8 Dec 2026',
-    minutes: 3,
-    body: [
-      '## Send invites',
-      {
-        steps: [
-          'Go to Team and select Workspace.',
-          'Select Invite teammates.',
-          'Enter one or more email addresses, choose a role and select Invite.',
-        ],
-      },
-      M('app.acumeet.ai/team/workspace', 'Invite teammates to your workspace'),
-      '## Seats and billing',
-      'Each person becomes a billed seat when they accept your invite. You’ll see a seat preview before you send it.',
-      {
-        note: 'Admins can choose who is allowed to invite teammates in Workspace Settings › Teammate Invite Controls.',
-      },
-      '## Pick the right role',
-      'Admin: full access to workspace settings, billing and members. Executive: high-level insights with restricted editing. Manager: can manage workspaces, invite members and assign roles. Individual: can only see their own reports.',
-    ],
-    related: [
-      'Set roles and report access',
-      'Automate meetings with the Rules Engine',
-      'Create a workspace',
-    ],
-  },
-  {
-    collection: 'administration',
-    title: 'Set roles and report access',
-    lead: 'Decide who owns each meeting report and which roles can see transcripts, recordings and team reports.',
-    updated: '8 Dec 2026',
-    minutes: 4,
-    body: [
-      '## Manage roles',
-      'Go to Team and open Workspace Settings with the settings icon. Under User Roles & Permissions, select Manage next to a role to see or change who has it.',
-      M('app.acumeet.ai/team/settings', 'Workspace Settings › Roles & Permissions'),
-      '## Decide who owns reports',
-      'Under Report Ownership, choose whether a report belongs to the Meeting Host, the Calendar Organizer, or whoever was First to invite Acumeet.',
-      '## Control report access',
-      'Under Meeting Report Access, choose which roles can view and edit Transcripts, Audio & Video Playback and Team Reports.',
-    ],
-    related: [
-      'Invite teammates to your workspace',
-      'Automate meetings with the Rules Engine',
-      'Create a workspace',
-    ],
-  },
   {
     collection: 'administration',
     title: 'Automate meetings with the Rules Engine',
@@ -656,7 +385,7 @@ export const ARTICLES = [
     related: [
       'Buy more storage minutes',
       'Pay by invoice in Naira or US dollars',
-      'Change or cancel your plan',
+      'Upgrade your plan',
     ],
   },
   {
@@ -683,7 +412,7 @@ export const ARTICLES = [
     related: [
       'See your plan, usage and seats',
       'Pay by invoice in Naira or US dollars',
-      'Change or cancel your plan',
+      'Upgrade your plan',
     ],
   },
   {
@@ -714,7 +443,7 @@ export const ARTICLES = [
     related: [
       'See your plan, usage and seats',
       'Buy more storage minutes',
-      'Change or cancel your plan',
+      'Upgrade your plan',
     ],
   },
 
@@ -737,27 +466,6 @@ export const ARTICLES = [
     ],
     related: [
       'Acumeet didn’t join my meeting automatically',
-      'Reconnect your calendar',
-      'Recover a meeting with an upload',
-    ],
-  },
-  {
-    collection: 'troubleshooting',
-    title: 'Acumeet didn’t join my meeting automatically',
-    lead: 'If Acumeet skipped a meeting, it’s usually your join settings, the meeting itself or your calendar connection.',
-    updated: '8 Dec 2026',
-    minutes: 3,
-    body: [
-      '## Check your meeting preferences',
-      'Go to Settings › Meetings › Meeting Preferences. Make sure Automatically join my meetings covers this meeting, for example All meetings in my calendar.',
-      M('app.acumeet.ai/settings/meetings', 'Acumeet didn’t join my meeting automatically'),
-      '## Check the meeting',
-      'On the Meetings page, make sure Add Acumeet is on for that meeting. If the meeting moved, turn on Flexible so Acumeet follows the new time.',
-      '## Still not joining?',
-      'Check that your calendar is connected and that the host lets Acumeet Notetaker in from the lobby. You can always send Acumeet in with Add to live meeting.',
-    ],
-    related: [
-      'Why a meeting shows as missed or incomplete',
       'Reconnect your calendar',
       'Recover a meeting with an upload',
     ],
