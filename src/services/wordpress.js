@@ -1,20 +1,14 @@
 import DOMPurify from 'dompurify';
 
 /**
- * Headless WordPress (acumeet.ai) via the public REST API, read-only and unauthenticated, so only
- * published posts come back. The WordPress CORS setup already allows browser requests from any
- * origin.
- * Base URL: VITE_WP_API_URL, e.g. https://acumeet.ai/wp-json/wp/v2.
+ * Headless WordPress (acumeet.ai), read-only. Requests go through this site's own /api/wp proxy
+ * (server/wordpress.js), never straight to acumeet.ai: its cache pins the CORS header to one origin.
  */
-const WP_API = (import.meta.env.VITE_WP_API_URL || 'https://acumeet.ai/wp-json/wp/v2').replace(
-  /\/$/,
-  '',
-);
-
 export const BLOG_PAGE_SIZE = 9;
 
 async function wpFetch(path, params = {}, signal) {
-  const url = new URL(`${WP_API}${path}`);
+  const url = new URL('/api/wp', window.location.origin);
+  url.searchParams.set('path', path.replace(/^\//, ''));
   for (const [k, v] of Object.entries(params)) if (v != null) url.searchParams.set(k, v);
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`WordPress ${path} responded ${res.status}`);
@@ -158,7 +152,7 @@ function normalizePost(post) {
 
 /** One page of published posts, newest first. `category` is a WordPress category id. */
 export async function getPosts(
-  { page = 1, perPage = BLOG_PAGE_SIZE, category, exclude, search } = {},
+  { page = 1, perPage = BLOG_PAGE_SIZE, category, exclude, search, sticky } = {},
   signal,
 ) {
   const { data, total, totalPages } = await wpFetch(
@@ -170,6 +164,7 @@ export async function getPosts(
       categories: category,
       exclude,
       search: search || undefined,
+      sticky: sticky ? 'true' : undefined,
     },
     signal,
   );

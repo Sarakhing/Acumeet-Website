@@ -3,21 +3,52 @@ import { Link } from 'react-router';
 import { ROUTES } from '@/constants/routes';
 import { formatDate } from '@/services/wordpress';
 import { cn } from '@/utils/cn';
-import { COVERS } from './ResourceListing';
-
-const COVER_KEYS = Object.keys(COVERS);
+import mark from '@/assets/logos/acumeet-mark.svg';
 
 export const blogPostPath = (slug) => ROUTES.resourcesPage.blogPost.replace(':slug', slug);
 export const blogCategoryPath = (slug) => `${ROUTES.resourcesPage.blog}?category=${slug}#articles`;
 
-/** Featured image, or one of the Resources cover artworks (stable per post). */
+/** Soft brand wash used as the cover of every post that has no featured image. */
+const GENERIC_WASH = [
+  'radial-gradient(45% 60% at 30% 25%, rgb(255 186 0 / 0.20), rgb(255 186 0 / 0))',
+  'radial-gradient(55% 70% at 55% 95%, rgb(0 96 255 / 0.16), rgb(0 96 255 / 0))',
+  'radial-gradient(45% 65% at 100% 45%, rgb(158 0 89 / 0.14), rgb(158 0 89 / 0))',
+  '#f7f7f9',
+].join(', ');
+
+/**
+ * Generic cover: the site's soft wash, a faint dot grid and the Acumeet mark. Same for every post
+ * without a featured image, so nothing looks like a placeholder for a specific article.
+ */
+function GenericCover({ className }) {
+  return (
+    <div
+      aria-hidden="true"
+      style={{ background: GENERIC_WASH }}
+      className={cn('relative flex w-full items-center justify-center overflow-hidden', className)}
+    >
+      <div
+        className="absolute inset-0 opacity-60"
+        style={{
+          backgroundImage: 'radial-gradient(rgb(10 10 11 / 0.10) 1px, transparent 1px)',
+          backgroundSize: '18px 18px',
+          maskImage: 'radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%)',
+        }}
+      />
+      <img src={mark} alt="" className="relative w-[14%] min-w-[36px] max-w-[72px] opacity-90" />
+    </div>
+  );
+}
+
+/** Featured image from WordPress, or the generic cover. */
 export function PostImage({ post, className, sizes, eager }) {
+  if (!post.image) return <GenericCover className={className} />;
   return (
     <img
-      src={post.image || COVERS[COVER_KEYS[post.id % COVER_KEYS.length]]}
-      srcSet={post.image ? post.imageSrcSet : undefined}
+      src={post.image}
+      srcSet={post.imageSrcSet}
       sizes={sizes}
-      alt={post.image ? post.imageAlt : ''}
+      alt={post.imageAlt}
       loading={eager ? 'eager' : 'lazy'}
       className={cn('w-full object-cover', className)}
     />
@@ -113,8 +144,8 @@ export function BlogCard({ post }) {
   );
 }
 
-/** Latest post, large: cover left, copy right (stacked below 1024px). */
-export function FeaturedPost({ post }) {
+/** Large card: cover left, copy right (stacked below 1024px). */
+export function FeaturedPost({ post, label = 'Featured' }) {
   return (
     <article className="group relative grid items-center gap-8 rounded-[24px] border border-[#ececf0] bg-surface-white p-4 transition-shadow hover:shadow-[0_12px_40px_-16px_rgba(10,10,11,0.18)] sm:p-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
       <div className="overflow-hidden rounded-[16px]">
@@ -128,7 +159,7 @@ export function FeaturedPost({ post }) {
       <div className="flex flex-col gap-4 pb-2 lg:pb-0 lg:pr-6">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="rounded-pill bg-[#eef4ff] px-2.5 py-1 text-[12px] font-medium text-brand-blue">
-            Latest
+            {label}
           </span>
           <CategoryLabel post={post} />
         </div>

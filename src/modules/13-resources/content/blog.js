@@ -1,11 +1,5 @@
 import { ROUTES } from '@/constants/routes';
-import { link, listing, resBreadcrumb, resCta } from './resources';
-
-/** listing() config + rows → a `blog` section that fetches WordPress and keeps the rows as fallback. */
-const blogListing = (opts, rows, linkLabel) => {
-  const { items, ...rest } = listing(opts, rows, linkLabel);
-  return { ...rest, type: 'blog', link: linkLabel, fallback: items };
-};
+import { link, resBreadcrumb, resCta } from './resources';
 
 const TITLE = 'Ideas for better meetings and better decisions';
 
@@ -30,59 +24,25 @@ export default {
   },
 
   sections: [
-    /**
-     * 02 · Listing (49:138604): live WordPress posts (BlogListing), with Figma's rows below as the
-     * fallback if WordPress can't be reached or has no posts.
-     */
-    blogListing(
-      {
-        id: 'articles',
-        chips: [
-          'All',
-          'Product',
-          'AI',
-          'Meeting Intelligence',
-          'Security',
-          'Compliance',
-          'Enterprise Technology',
-          'Industry Insights',
-        ],
-        more: 'Load more articles',
-      },
-      [
-        [
-          '6 min read  |  George Okoro',
-          'What a credit committee record should capture',
-          ['Meeting Intelligence', 'Industry Insights'],
-        ],
-        [
-          '5 min read  |  Rachel Falade',
-          'Redaction before storage: why timing matters',
-          ['Security', 'Product'],
-        ],
-        [
-          '4 min read  |  Sarah King',
-          'Five signs your meeting actions are going missing',
-          ['Meeting Intelligence'],
-        ],
-        [
-          '7 min read  |  Ogonna Williams',
-          'Responsible AI in regulated meetings',
-          ['AI', 'Compliance'],
-        ],
-        [
-          '5 min read  |  Faith Adeola',
-          'From transcript to decision log',
-          ['Product', 'Meeting Intelligence'],
-        ],
-        [
-          '8 min read  |  George Okoro',
-          'Data residency questions to ask any AI vendor',
-          ['Security', 'Enterprise Technology'],
-        ],
+    /** Featured: WordPress sticky posts, or the newest post (BlogFeatured). */
+    { type: 'blogFeatured', title: 'Featured' },
+    /** 02 · Listing (49:138604): every WordPress post with filters, search and Load more. */
+    {
+      type: 'blog',
+      id: 'articles',
+      title: 'All articles',
+      chips: [
+        'All',
+        'Product',
+        'AI',
+        'Meeting Intelligence',
+        'Security',
+        'Compliance',
+        'Enterprise Technology',
+        'Industry Insights',
       ],
-      'Read more',
-    ),
+      more: 'Load more articles',
+    },
   ],
 
   cta: resCta(TITLE),

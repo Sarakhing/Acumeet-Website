@@ -3,15 +3,17 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
 import { MAX_BODY, ROUTES } from './server/support.js';
+import { handleWordPress } from './server/wordpress.js';
 
 /**
- * Serves the /api/support/* handlers (server/support.js) from the dev and preview servers, so the
+ * Serves the /api/support/* handlers (server/support.js) and the blog's /api/wp proxy
+ * (server/wordpress.js) from the dev and preview servers, so the
  * support forms work locally the same way they do on the host. Server-only env vars (no VITE_
  * prefix) are read from .env.local here and never reach the bundle.
  */
 function supportApi(env) {
   const middleware = async (req, res, next) => {
-    const handler = ROUTES[req.url.split('?')[0]];
+    const handler = { ...ROUTES, '/api/wp': handleWordPress }[req.url.split('?')[0]];
     if (!handler) return next();
     const chunks = [];
     let size = 0;

@@ -1,5 +1,6 @@
 import BlockPage from '@/components/blocks/BlockPage';
 import Checklist from '@/modules/11-enterprise/components/Checklist';
+import BlogFeatured from '../components/BlogFeatured';
 import BlogListing from '../components/BlogListing';
 import CustomerStories from '../components/CustomerStories';
 import ListingPlaceholder from '../components/ListingPlaceholder';
@@ -10,6 +11,7 @@ import ResourceListing from '../components/ResourceListing';
 /** Resources-only section types on top of BlockPage's shared ones. */
 const SECTIONS = {
   blog: BlogListing,
+  blogFeatured: BlogFeatured,
   calculator: ProductivityCalculator,
   checklist: Checklist,
   index: ResourceIndex,
