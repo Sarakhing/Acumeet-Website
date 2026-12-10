@@ -85,19 +85,46 @@ function cleanContent(html, title) {
     }
   });
   doc.body.querySelectorAll('img').forEach((img) => (img.loading = 'lazy'));
-  return doc.body.innerHTML.trim();
+  // Ids on h2s for the "On this page" list.
+  const used = new Set();
+  const headings = [...doc.body.querySelectorAll('h2')].map((h) => {
+    let id = slugify(h.textContent) || 'section';
+    while (used.has(id)) id += '-2';
+    used.add(id);
+    h.id = id;
+    return { id, text: h.textContent.trim() };
+  });
+  return { html: doc.body.innerHTML.trim(), headings };
+}
+
+export const slugify = (s = '') =>
+  s
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** Gravatar's grey silhouette means "no photo": ask for a 404 instead so the UI shows initials. */
+const avatar = (urls) => urls?.['96']?.replace(/([?&])d=[^&]*/, '$1d=404') || null;
+
+/** WordPress image sizes → srcset, smallest first. */
+function srcSet(media) {
+  const sizes = Object.values(media?.media_details?.sizes || {})
+    .filter((s) => s.width >= 300 && s.source_url)
+    .sort((a, b) => a.width - b.width);
+  return sizes.length ? sizes.map((s) => `${s.source_url} ${s.width}w`).join(', ') : undefined;
 }
 
 /** WordPress post → the shape the site uses. */
 function normalizePost(post) {
   const media = post._embedded?.['wp:featuredmedia']?.[0];
-  const categories = (post._embedded?.['wp:term']?.[0] || []).map((t) => ({
-    id: t.id,
-    name: htmlToText(t.name),
-    slug: t.slug,
-  }));
+  const terms = (post._embedded?.['wp:term'] || []).flat();
+  const term = (t) => ({ id: t.id, name: htmlToText(t.name), slug: t.slug });
+  const categories = terms.filter((t) => t.taxonomy === 'category').map(term);
+  const tags = terms.filter((t) => t.taxonomy === 'post_tag').map(term);
+  const author = post._embedded?.author?.[0];
   const title = htmlToText(post.title?.rendered);
-  const content = cleanContent(post.content?.rendered, title);
+  const { html: content, headings } = cleanContent(post.content?.rendered, title);
   const words = htmlToText(content).split(/\s+/).filter(Boolean).length;
   const excerpt = htmlToText(post.excerpt?.rendered);
   return {
@@ -107,20 +134,31 @@ function normalizePost(post) {
     // WordPress fills an empty excerpt from the body, which here is often just the title again.
     excerpt: loose(excerpt) === loose(title) ? '' : excerpt,
     content,
+    headings,
     hasBody: words > 0,
     minutes: Math.max(1, Math.round(words / 220)),
     date: post.date,
     modified: post.modified,
-    author: post._embedded?.author?.[0]?.name || 'Acumeet',
+    // Treated as edited only if changed a day or more after publishing.
+    updated: new Date(post.modified) - new Date(post.date) >= 864e5 ? post.modified : null,
+    author: {
+      name: author?.name || 'Acumeet',
+      bio: htmlToText(author?.description),
+      avatar: avatar(author?.avatar_urls),
+    },
     image: media?.source_url || null,
+    imageSrcSet: srcSet(media),
     imageAlt: media?.alt_text || '',
+    imageCaption: htmlToText(media?.caption?.rendered),
     categories,
+    tags,
+    link: post.link,
   };
 }
 
 /** One page of published posts, newest first. `category` is a WordPress category id. */
 export async function getPosts(
-  { page = 1, perPage = BLOG_PAGE_SIZE, category, exclude } = {},
+  { page = 1, perPage = BLOG_PAGE_SIZE, category, exclude, search } = {},
   signal,
 ) {
   const { data, total, totalPages } = await wpFetch(
@@ -131,6 +169,7 @@ export async function getPosts(
       per_page: perPage,
       categories: category,
       exclude,
+      search: search || undefined,
     },
     signal,
   );
