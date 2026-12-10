@@ -178,6 +178,7 @@ export const ROUTES = {
     overview: '/resources',
     blog: '/resources/blog',
     blogCategories: '/resources/blog/categories',
+    blogPost: '/resources/blog/:slug',
     caseStudies: '/resources/case-studies',
     whitepapers: '/resources/whitepapers',
     guides: '/resources/guides',

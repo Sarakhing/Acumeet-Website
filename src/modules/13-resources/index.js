@@ -1,4 +1,6 @@
 import { createElement, lazy } from 'react';
+
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 import { ROUTES } from '@/constants/routes';
 
 /**
@@ -20,6 +22,7 @@ const page = (loadContent) =>
 export const resourcesRoutes = [
   { path: rel(R.overview), element: page(() => import('./content/overview')) }, // 13.01 · 49:138234
   { path: rel(R.blog), element: page(() => import('./content/blog')) }, // 13.02 · 49:138510
+  { path: rel(R.blogPost), element: createElement(BlogPostPage) }, // WordPress post, no Figma frame
   { path: rel(R.blogCategories), element: page(() => import('./content/blog-categories')) }, // 13.03 · 49:138636
   { path: rel(R.caseStudies), element: page(() => import('./content/case-studies')) }, // 13.04 · 49:138741
   { path: rel(R.whitepapers), element: page(() => import('./content/whitepapers')) }, // 13.05 · 49:138861

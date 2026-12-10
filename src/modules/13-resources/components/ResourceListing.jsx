@@ -35,12 +35,12 @@ function CardLink({ label, to }) {
   );
 }
 
-function Card({ it }) {
+export function Card({ it }) {
   return (
     <article className="flex flex-col gap-3">
       <img
-        src={COVERS[it.cover]}
-        alt=""
+        src={it.image || COVERS[it.cover]}
+        alt={it.imageAlt || ''}
         width={384}
         height={240}
         loading="lazy"
@@ -50,6 +50,31 @@ function Card({ it }) {
       <h3 className="text-[17px] font-medium leading-[1.35] text-ink-900">{it.title}</h3>
       <CardLink label={it.link} to={it.to} />
     </article>
+  );
+}
+
+/** Category chips; the active one is blue. */
+export function FilterChips({ chips, active, onChange }) {
+  if (!chips.length) return null;
+  return (
+    <div role="group" aria-label="Filter" className="flex flex-wrap gap-2">
+      {chips.map((c) => (
+        <button
+          key={c}
+          type="button"
+          aria-pressed={c === active}
+          onClick={() => onChange(c)}
+          className={cn(
+            'rounded-[10px] px-4 py-2 text-[13px] font-medium transition-colors',
+            c === active
+              ? 'bg-brand-blue text-white'
+              : 'bg-[#f4f4f6] text-ink-800 hover:bg-[#ebebef]',
+          )}
+        >
+          {c}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -94,31 +119,12 @@ export default function ResourceListing({ id, chips = [], items = [], featured, 
   return (
     <section id={id} className="scroll-mt-20 bg-surface-white py-16 lg:py-[72px]">
       <Container className="flex flex-col gap-10">
-        {chips.length > 0 && (
-          <div role="group" aria-label="Filter" className="flex flex-wrap gap-2">
-            {chips.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={c === active}
-                onClick={() => setActive(c)}
-                className={cn(
-                  'rounded-[10px] px-4 py-2 text-[13px] font-medium transition-colors',
-                  c === active
-                    ? 'bg-brand-blue text-white'
-                    : 'bg-[#f4f4f6] text-ink-800 hover:bg-[#ebebef]',
-                )}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        )}
+        <FilterChips chips={chips} active={active} onChange={setActive} />
         {showFeatured && <Featured it={featured} />}
         {shown.length > 0 ? (
           <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((it) => (
-              <li key={it.title}>
+              <li key={it.key ?? it.title}>
                 <Card it={it} />
               </li>
             ))}

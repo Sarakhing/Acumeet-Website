@@ -1,6 +1,12 @@
 import { ROUTES } from '@/constants/routes';
 import { link, listing, resBreadcrumb, resCta } from './resources';
 
+/** listing() config + rows → a `blog` section that fetches WordPress and keeps the rows as fallback. */
+const blogListing = (opts, rows, linkLabel) => {
+  const { items, ...rest } = listing(opts, rows, linkLabel);
+  return { ...rest, type: 'blog', link: linkLabel, fallback: items };
+};
+
 const TITLE = 'Ideas for better meetings and better decisions';
 
 /** 13.02 · Blog (Figma 49:138510). No related row in Figma. */
@@ -24,8 +30,11 @@ export default {
   },
 
   sections: [
-    /** 02 · Listing (49:138604). */
-    listing(
+    /**
+     * 02 · Listing (49:138604): live WordPress posts (BlogListing), with Figma's rows below as the
+     * fallback if WordPress can't be reached or has no posts.
+     */
+    blogListing(
       {
         id: 'articles',
         chips: [
