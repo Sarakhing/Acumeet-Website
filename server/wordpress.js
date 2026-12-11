@@ -97,6 +97,10 @@ export async function handleWordPress(request, env = {}) {
   url.searchParams.forEach((value, key) => {
     if (key !== 'path') target.searchParams.set(key, value);
   });
+  // acumeet.ai's nginx cache keys on the full URL and is not purged when a
+  // post is published, so a fixed URL can return an old list indefinitely.
+  // A value that changes each minute caps that staleness at a minute.
+  target.searchParams.set('_fresh', String(Math.floor(Date.now() / 60000)));
 
   let res;
   try {
@@ -108,8 +112,9 @@ export async function handleWordPress(request, env = {}) {
 
   const headers = new Headers({
     'Content-Type': 'application/json; charset=utf-8',
-    // Fresh for a minute at the CDN, then served stale while it refreshes.
-    'Cache-Control': ok ? 'public, s-maxage=60, stale-while-revalidate=600' : 'no-store',
+    // Fresh for a minute at the CDN; a stale copy is served for at most one
+    // more minute while it refreshes, so new posts show within ~2 minutes.
+    'Cache-Control': ok ? 'public, s-maxage=60, stale-while-revalidate=60' : 'no-store',
   });
   for (const h of PASS_HEADERS) {
     const v = res.headers[h];
