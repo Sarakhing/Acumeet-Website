@@ -5,7 +5,7 @@ export const NAV_SECONDARY = [{ label: 'Pricing', to: ROUTES.pricing }];
 /** Footer — Figma "Footer" (19:15204). */
 export const FOOTER_CONTACT = [
   { label: '+1 716 317 9506', href: 'tel:+17163179506' },
-  { label: 'infotech@acumeet.ai', href: 'mailto:infotech@acumeet.ai' },
+  { label: 'info@acumeet.ai', href: 'mailto:info@acumeet.ai' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/acumeet-ai/' },
   { label: 'X (Twitter)', href: 'https://x.com/AcumeetAi' },
   { label: 'YouTube', href: 'https://www.youtube.com/@AcumeetAi' },

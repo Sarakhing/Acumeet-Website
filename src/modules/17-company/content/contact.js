@@ -57,7 +57,7 @@ export default {
       title: 'Something else? Send us a message',
       lead: 'Tell us what you need and the right team will follow up.',
       details: [
-        ['EMAIL', 'infotech@acumeet.ai', 'mailto:infotech@acumeet.ai'],
+        ['EMAIL', 'info@acumeet.ai', 'mailto:info@acumeet.ai'],
         ['PHONE', '+1 716 317 9506', 'tel:+17163179506'],
       ],
       note: 'Contact details are taken from the site footer.',
