@@ -144,11 +144,19 @@ function Step({ it, i }) {
  *  variant 'tiles' — 308×150 white tiles: a tinted 40px mark (integration logo or duotone icon),
  *    the label and faint corner rings; tiles with `to` add a coloured "↗" and link.
  *  variant 'steps' — 275-tall "STEP n / 0n / label" cards (dark first, then tinted washes).
- * items: [{ title, icon?, to? }].
+ * items: [{ title, icon?, to? }]; tone: 'muted' | 'white' background.
  */
-export default function EnterpriseIndex({ title, lead, variant = 'tiles', items = [] }) {
+export default function EnterpriseIndex({
+  title,
+  lead,
+  variant = 'tiles',
+  tone = 'muted',
+  items = [],
+}) {
   return (
-    <section className="bg-surface-muted py-16 lg:py-28">
+    <section
+      className={cn('py-16 lg:py-28', tone === 'white' ? 'bg-surface-white' : 'bg-surface-muted')}
+    >
       <Container width="wide" className="flex flex-col gap-10">
         <SectionHeading title={title} lead={lead} titleSize={44} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

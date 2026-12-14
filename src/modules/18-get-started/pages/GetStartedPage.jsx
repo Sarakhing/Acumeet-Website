@@ -1,7 +1,14 @@
 import Breadcrumb from '@/components/navigation/Breadcrumb';
+import EnterpriseIndex from '@/modules/11-enterprise/components/EnterpriseIndex';
 import { Choose, GSHero, HeroForm, NotSure } from '../components/GSSections';
 
-const SECTIONS = { hero: GSHero, choose: Choose, notSure: NotSure, heroForm: HeroForm };
+const SECTIONS = {
+  hero: GSHero,
+  choose: Choose,
+  notSure: NotSure,
+  heroForm: HeroForm,
+  index: EnterpriseIndex,
+};
 
 /**
  * Get Started pages (18.01, 18.03–18.07; Figma "18 · Get Started"): breadcrumb →

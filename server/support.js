@@ -5,8 +5,9 @@
  *
  *   SUPPORT_TICKET_URL  "Raise a ticket" flow (support forms, and "Support" on the contact form)
  *   TICKET_STATUS_URL   "Ticket status" flow (Check ticket status modal)
- *   FORM_REQUEST_URL    "Website form request" flow (every Get Started form: demos, PoC, contact
- *                       sales, contact enterprise): emails the requester and notifies the team
+ *   FORM_BOOK_DEMO_URL, FORM_ENTERPRISE_DEMO_URL, FORM_POC_URL
+ *                       one flow each for those forms: emails the requester and notifies the team
+ *   FORM_REQUEST_URL    the same for every other form (contact sales, contact enterprise, contact)
  *
  * Handlers use only the web-standard Request/Response, so they run on Vercel functions (api/),
  * the Vite dev/preview server (vite.config.js), or any other host that speaks fetch.
@@ -120,7 +121,6 @@ export async function handleTicketStatus(request, env) {
  * and `emails.team` (the notification). `answers` is [{ label, value }] in form order.
  */
 export async function handleFormRequest(request, env) {
-  if (!env.FORM_REQUEST_URL) return json(500, { message: 'Forms are not configured' });
   const { body, error } = await readJson(request);
   if (error) return error;
   const spam = spamReason(request, body);
@@ -131,6 +131,8 @@ export async function handleFormRequest(request, env) {
 
   const form = str(body.form, 60);
   if (!Object.hasOwn(FORMS, form)) return json(400, { message: 'Unknown form' });
+  const flowUrl = env[FORMS[form].flow] || env.FORM_REQUEST_URL;
+  if (!flowUrl) return json(500, { message: 'This form is not configured' });
   const firstName = str(body.firstName, 100);
   const lastName = str(body.lastName, 100);
   const payload = {
@@ -153,7 +155,7 @@ export async function handleFormRequest(request, env) {
   if (!payload.name || !EMAIL.test(payload.email)) {
     return json(400, { message: 'Please fill in your name and work email' });
   }
-  return forward(env.FORM_REQUEST_URL, { ...payload, emails: formEmails(payload) });
+  return forward(flowUrl, { ...payload, emails: formEmails(payload) });
 }
 
 /** Path → handler, shared by the Vercel functions and the Vite middleware. */

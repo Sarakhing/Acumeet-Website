@@ -3,8 +3,7 @@ import { ROUTES } from '@/constants/routes';
 const E = ROUTES.enterprisePage;
 
 /**
- * Enterprise catalogue (Figma "11 · Enterprise", 49:67845). `tab` = the "Enterprise tabs" label
- * (PoC sub-pages have no tab of their own — they highlight "Proof of concept"); `icon` = its
+ * Enterprise catalogue (Figma "11 · Enterprise", 49:67845). `tab` = the "Enterprise tabs" label; `icon` = its
  * duotone icon; `tagline` = the "Explore Enterprise" journey line on 11.01.
  */
 export const ENTERPRISE = {
@@ -116,32 +115,7 @@ export const ENTERPRISE = {
     tab: 'Proof of concept',
     icon: 'target',
     tagline: 'Test Acumeet on your real workflows',
-    to: E.poc,
-    figma: '49:69557',
-  },
-  requestPoc: {
-    title: 'Request a PoC',
-    tagline: 'Request a proof of concept',
-    to: E.requestPoc,
-    figma: '49:69711',
-  },
-  pocProcess: {
-    title: 'PoC process',
-    tagline: 'A clear path from question to result',
-    to: E.pocProcess,
-    figma: '49:69804',
-  },
-  pocScope: {
-    title: 'PoC scope',
-    tagline: 'Focus the PoC on what matters',
-    to: E.pocScope,
-    figma: '49:69969',
-  },
-  pocSuccess: {
-    title: 'PoC success criteria',
-    tagline: 'Agree what success looks like first',
-    to: E.pocSuccess,
-    figma: '49:70167',
+    to: ROUTES.getStartedPage.poc, // the one PoC page, with the request form
   },
 };
 
@@ -153,7 +127,7 @@ export const GROUPS = [
   ],
   ['Rollout', ['deployment', 'implementation', 'onboarding', 'training', 'changeManagement']],
   ['Support', ['support', 'serviceLevels']],
-  ['Evaluate', ['poc', 'requestPoc', 'pocProcess', 'pocScope', 'pocSuccess']],
+  ['Evaluate', ['poc']],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -162,16 +136,15 @@ export const GROUPS = [
 
 export const CONTACT = (label) => ({ label, to: ROUTES.contactSales });
 export const DEMO = { label: 'Request an enterprise demo', to: ROUTES.bookDemo };
-export const REQUEST_POC = { label: 'Request a PoC', to: E.requestPoc };
+export const REQUEST_POC = { label: 'Request a PoC', to: ROUTES.getStartedPage.poc };
 export const TALK = CONTACT('Talk to enterprise');
 export const TRUST = { label: 'Visit the Trust Center', to: ROUTES.trustCenter };
 export const link = (label, to) => ({ label, to });
 
-/** Home / Enterprise Overview / {page}; PoC sub-pages add "Proof of concept". */
-export const entBreadcrumb = (label, { poc = false } = {}) => [
+/** Home / Enterprise Overview / {page}. */
+export const entBreadcrumb = (label) => [
   { label: 'Home', to: ROUTES.home },
   { label: 'Enterprise overview', to: E.overview },
-  ...(poc ? [{ label: 'Proof of concept', to: E.poc }] : []),
   { label },
 ];
 

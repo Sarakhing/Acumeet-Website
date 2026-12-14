@@ -16,15 +16,23 @@ const BOOKINGS_URL =
  * Accepted forms. Titles and the booking link are fixed here, never taken from the request: the
  * visitor email goes to whatever address was typed, so it mustn't carry text or links chosen by
  * whoever calls the endpoint beyond their own answers.
+ * `flow` names the setting that holds the form's own Power Automate URL; forms without one, or
+ * whose setting is empty, use FORM_REQUEST_URL.
  */
 export const FORMS = {
-  'book-demo': { title: 'Demo request', team: SALES_EMAIL, bookingUrl: BOOKINGS_URL },
+  'book-demo': {
+    title: 'Demo request',
+    team: SALES_EMAIL,
+    bookingUrl: BOOKINGS_URL,
+    flow: 'FORM_BOOK_DEMO_URL',
+  },
   'enterprise-demo': {
     title: 'Enterprise demo request',
     team: SALES_EMAIL,
     bookingUrl: BOOKINGS_URL,
+    flow: 'FORM_ENTERPRISE_DEMO_URL',
   },
-  poc: { title: 'Proof of concept request', team: SALES_EMAIL },
+  poc: { title: 'Proof of concept request', team: SALES_EMAIL, flow: 'FORM_POC_URL' },
   'contact-sales': { title: 'Sales enquiry', team: SALES_EMAIL },
   'contact-enterprise': { title: 'Enterprise enquiry', team: SALES_EMAIL },
   contact: { title: 'Website enquiry', team: INFO_EMAIL },

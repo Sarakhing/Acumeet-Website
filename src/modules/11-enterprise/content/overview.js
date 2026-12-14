@@ -1,6 +1,6 @@
 import { ROUTES } from '@/constants/routes';
 import { keySummary, rollout, entPage } from './shared';
-import { DEMO, ENTERPRISE, GROUPS, link, REQUEST_POC } from './enterprise';
+import { DEMO, ENTERPRISE, GROUPS, REQUEST_POC } from './enterprise';
 
 const heroActions = rollout(4, ['Fri', 'Jun 26', 'May 4'], { width: 400, shadow: 'float' });
 
@@ -68,7 +68,6 @@ export default {
       title: 'Test Acumeet on your real workflows',
       lead: 'Evaluate Acumeet against the workflows, controls and outcomes that matter to your organisation.',
       primary: REQUEST_POC,
-      secondary: link('PoC Process', ENTERPRISE.pocProcess.to),
       caption: 'A clear path from question to result',
       steps: [
         'Define the problem',

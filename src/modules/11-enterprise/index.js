@@ -1,4 +1,5 @@
 import { createElement, lazy } from 'react';
+import { Navigate } from 'react-router';
 import { ROUTES } from '@/constants/routes';
 
 /**
@@ -31,9 +32,9 @@ export const enterpriseRoutes = [
   { path: rel(E.changeManagement), element: page(() => import('./content/change-management')) }, // 11.11 · 49:69194
   { path: rel(E.support), element: page(() => import('./content/support')) }, // 11.12 · 49:69323
   { path: rel(E.serviceLevels), element: page(() => import('./content/service-levels')) }, // 11.13 · 49:69408
-  { path: rel(E.poc), element: page(() => import('./content/poc')) }, // 11.14 · 49:69557
-  { path: rel(E.requestPoc), element: page(() => import('./content/request-poc')) }, // 11.15 · 49:69711
-  { path: rel(E.pocProcess), element: page(() => import('./content/poc-process')) }, // 11.16 · 49:69804
-  { path: rel(E.pocScope), element: page(() => import('./content/poc-scope')) }, // 11.17 · 49:69969
-  { path: rel(E.pocSuccess), element: page(() => import('./content/poc-success')) }, // 11.18 · 49:70167
+  // 11.14–11.18 were five separate PoC pages; there is now one, with the form on it.
+  {
+    path: 'enterprise/proof-of-concept/*',
+    element: createElement(Navigate, { to: ROUTES.getStartedPage.poc, replace: true }),
+  },
 ];

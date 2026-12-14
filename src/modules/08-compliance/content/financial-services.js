@@ -117,6 +117,6 @@ export default {
     'See Acumeet in a financial services workflow',
     'Bring a committee meeting and see the record it creates.',
     BOOK_DEMO,
-    CONTACT('Request a PoC'),
+    { label: 'Request a PoC', to: ROUTES.getStartedPage.poc },
   ),
 };

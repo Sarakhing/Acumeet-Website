@@ -5,7 +5,8 @@
  * (gitignored). To run locally: cp -R server azure-api/server
  *
  * Env vars (Azure portal → Static Web App → Environment variables): SUPPORT_TICKET_URL,
- * TICKET_STATUS_URL, FORM_REQUEST_URL, and optionally WP_API_URL.
+ * TICKET_STATUS_URL, FORM_BOOK_DEMO_URL, FORM_ENTERPRISE_DEMO_URL, FORM_POC_URL,
+ * FORM_REQUEST_URL, and optionally WP_API_URL.
  */
 import { app } from '@azure/functions';
 import { handleFormRequest, handleTicket, handleTicketStatus } from '../server/support.js';

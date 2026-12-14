@@ -19,7 +19,7 @@ const chip = (label) => `Enterprise  ·  ${label}`;
 /**
  * page(key, { hero: 'centered' | 'rings' | 'window', eyebrow, title, accent?, lead, primary, secondary, … })
  * returns { tab, hero, carousel?, cta } — spread it into a content object. `tab` highlights the
- * page's tab (PoC sub-pages pass tabKey: 'poc').
+ * page's tab.
  */
 export const entPage = (key, { hero, eyebrow, tabKey = key, cta = true, ...h }) => {
   const head = { eyebrow: chip(eyebrow), ...h };

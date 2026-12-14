@@ -25,7 +25,7 @@ export default {
     accent: 'Keep it.',
     lead: 'Acumeet turns business conversations into structured, searchable records so decisions, actions and context do not disappear when the call ends.',
     primary: DEMO,
-    secondary: { label: 'Request a PoC', to: ROUTES.enterprisePage.requestPoc },
+    secondary: { label: 'Request a PoC', to: ROUTES.getStartedPage.poc },
   }),
 
   sections: [

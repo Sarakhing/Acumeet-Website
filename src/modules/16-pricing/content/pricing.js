@@ -52,7 +52,7 @@ export const CONTACT_SALES = to('Contact sales', ROUTES.contactSales);
 export const DEMO = to('Book a demo', ROUTES.bookDemo);
 export const VIEW_PRICING = to('View pricing', P.overview);
 export const TRY_FREE = to('Try free', ROUTES.appGetStarted);
-export const REQUEST_POC = to('Request a PoC', ROUTES.enterprisePage.requestPoc);
+export const REQUEST_POC = to('Request a PoC', ROUTES.getStartedPage.poc);
 
 /** Home / Pricing Overview / {page}. */
 export const priBreadcrumb = (label) => [

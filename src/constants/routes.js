@@ -139,7 +139,7 @@ export const ROUTES = {
     implementation: '/enterprise/implementation',
   },
   enterprise: '/enterprise',
-  // Enterprise pages (Figma "11 · Enterprise"). PoC pages nest under Proof of Concept.
+  // Enterprise pages (Figma "11 · Enterprise"). The PoC page is getStartedPage.poc.
   enterprisePage: {
     overview: '/enterprise',
     architecture: '/enterprise/architecture',
@@ -154,11 +154,6 @@ export const ROUTES = {
     changeManagement: '/enterprise/change-management',
     support: '/enterprise/support',
     serviceLevels: '/enterprise/service-levels',
-    poc: '/enterprise/proof-of-concept',
-    requestPoc: '/enterprise/proof-of-concept/request',
-    pocProcess: '/enterprise/proof-of-concept/process',
-    pocScope: '/enterprise/proof-of-concept/scope',
-    pocSuccess: '/enterprise/proof-of-concept/success-criteria',
   },
   compare: '/compare',
   // Compare pages (Figma "12 · Compare"); slugs match the footer. 12.08 is the /compare overview.

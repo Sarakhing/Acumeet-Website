@@ -385,6 +385,6 @@ export const overview = {
     title: 'See Acumeet AI in action',
     lead: 'Experience meeting capture, transcription, summaries, action tracking, redaction, search and analytics, all in one platform.',
     primary: { label: 'Book a demo', to: ROUTES.bookDemo },
-    secondary: { label: 'Request a PoC', to: ROUTES.contactSales },
+    secondary: { label: 'Request a PoC', to: ROUTES.getStartedPage.poc },
   },
 };

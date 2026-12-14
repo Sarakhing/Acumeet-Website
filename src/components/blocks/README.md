@@ -442,7 +442,7 @@ Figma section "10 · Deployment" (`48:393382`). Module: `src/modules/10-deployme
 - `content/shared.js`: deployment task lists (`tasks`, `rollout`) and the "Key value points" summary (`keySummary`).
 
 ## Enterprise (11.01–11.18)
-Figma section "11 · Enterprise" (`49:67845`). Module: `src/modules/11-enterprise/`. Routes: `ROUTES.enterprisePage.<key>`; the PoC pages sit under `/enterprise/proof-of-concept/…`. 11.08 Implementation is also Deployment's "Enterprise Implementation" entry.
+Figma section "11 · Enterprise" (`49:67845`). Module: `src/modules/11-enterprise/`. Routes: `ROUTES.enterprisePage.<key>`; the only PoC page is `/get-started/request-a-poc` (form, steps, coverage); `/enterprise/proof-of-concept/*` redirects to it. 11.08 Implementation is also Deployment's "Enterprise Implementation" entry.
 
 ### Page
 - `pages/EnterprisePage.jsx` is a `BlockPage` that puts `EnterpriseTabs` under the breadcrumb (`content.tab = { active, label }`; 11.08 has no tabs). `BlockPage` gained a `subnav` prop for this.
@@ -451,7 +451,7 @@ Figma section "11 · Enterprise" (`49:67845`). Module: `src/modules/11-enterpris
   - `index` — `components/EnterpriseIndex.jsx`. `tiles`: 4-up tiles with an icon or integration logo and corner rings; tiles with `to` add "↗". `steps`: the four "STEP n" cards on 11.16.
   - `intro`, `journey`, `spotlight` — the 11.01 blocks: `OverviewIntro`, `EnterpriseJourney` (every page grouped by stage) and `PocSpotlight`.
   - `stepper` — the shared `Stepper` (11.08).
-- `components/EnterpriseTabs.jsx` — the dark "ENTERPRISE / page" pill and a scrolling, grouped tab track with prev / next buttons. The active tab scrolls into view. PoC sub-pages highlight "Proof of concept".
+- `components/EnterpriseTabs.jsx` — the dark "ENTERPRISE / page" pill and a scrolling, grouped tab track with prev / next buttons. The active tab scrolls into view.
 - `components/DuoIcon.jsx` — recolours the mega-menu duotone icons at runtime: the tone layer takes `tone` and the line layer is ink. It also covers `deployment/ic-*.svg` and `enterprise/ic-*.svg` (funnel-simple).
 - Builders in `content/enterprise.js`: the `ENTERPRISE` catalogue and `GROUPS`, `statement`, `checklist`, `exploreEnterprise`, `RELATED`, `entBreadcrumb(label, { poc })`, and links (`DEMO`, `REQUEST_POC`, `TALK`, `TRUST`, `CONTACT`).
 - `content/shared.js`: `entPage(key, { hero: 'centered' | 'rings' | 'window', … })` returns tab + hero (+ carousel) + a CTA band that repeats the hero. It reuses the Deployment task / summary builders.
