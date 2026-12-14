@@ -46,5 +46,5 @@ const chips = (name, label, options) => ({ name, label, type: 'chips', options }
 
 export { chips, textarea };
 
-/** A HeroForm section: heroForm({ eyebrow, title, lead, value, steps? }, form). */
+/** A HeroForm section: heroForm({ eyebrow, title, lead, value }, form). */
 export const heroForm = (copy, form) => ({ type: 'heroForm', links: TRUST_LINKS, ...copy, form });

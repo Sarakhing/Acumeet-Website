@@ -10,15 +10,6 @@ export default {
         title: 'Evaluate Acumeet in your real business context',
         lead: 'A proof of concept gives your team a structured way to test Acumeet against agreed use cases and success criteria before a wider rollout.',
         value: { title: 'Define what success looks like before you start', body: null },
-        steps: [
-          ['Use case', 'Choose the meetings, teams or workflow to evaluate.'],
-          ['Scope', 'Agree what the evaluation will and will not cover.'],
-          [
-            'Requirements',
-            'Capture the integration, security, governance and operational needs that matter.',
-          ],
-          ['Success criteria', 'Agree how the evaluation will be assessed.'],
-        ],
       },
       {
         fields: [

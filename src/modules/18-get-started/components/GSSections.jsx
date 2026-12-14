@@ -8,7 +8,6 @@ import {
   DButton,
   Glow,
   GridLines,
-  pad,
   Pill,
   Rings,
   tint,
@@ -16,16 +15,15 @@ import {
 import { cn } from '@/utils/cn';
 import LeadForm from './LeadForm';
 
-/** Light square grid (ink 4.5%, 56px) behind the Get Started heroes. */
-function LightGrid() {
+/** Light square grid behind the Get Started heroes: 56px at 4.5% ink, 48px at 3.5% on the forms. */
+function LightGrid({ size = 56, ink = 0.045 }) {
   return (
     <span
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10"
       style={{
-        backgroundImage:
-          'linear-gradient(to right, rgba(11,11,18,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,11,18,0.045) 1px, transparent 1px)',
-        backgroundSize: '56px 56px',
+        backgroundImage: `linear-gradient(to right, rgba(11,11,18,${ink}) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,11,18,${ink}) 1px, transparent 1px)`,
+        backgroundSize: `${size}px ${size}px`,
       }}
     />
   );
@@ -54,7 +52,7 @@ function TrustLinks({ links }) {
         <Link
           key={label}
           to={to}
-          className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0b0b12] hover:underline"
+          className="inline-flex items-center gap-1.5 text-[14px] leading-[18px] font-medium text-[#4f5566] hover:underline"
         >
           {label}
           <span aria-hidden="true">→</span>
@@ -66,14 +64,14 @@ function TrustLinks({ links }) {
 
 /**
  * Figma "D · Hero and form" (18.03–18.07): #f7f7fa with a light grid and glows; on the left a
- * pill, 52px title, 18px lead, a magenta-ruled value note, optional numbered `steps` and the
+ * 52px title, 18px lead, a magenta-ruled value note and the
  * Trust Center / Privacy Policy links; on the right the request form (LeadForm props).
  */
-export function HeroForm({ eyebrow, title, titleSize = 52, lead, value, steps, links, form }) {
+export function HeroForm({ eyebrow, title, titleSize = 52, lead, value, links, form }) {
   usePageDescription(lead);
   return (
     <section className="relative isolate overflow-hidden bg-[#f7f7fa] pt-14 pb-16 lg:pt-[88px] lg:pb-28">
-      <LightGrid />
+      <LightGrid size={48} ink={0.035} />
       <LightGlows />
       <Container
         width="wide"
@@ -93,32 +91,11 @@ export function HeroForm({ eyebrow, title, titleSize = 52, lead, value, steps, l
           </h1>
           <p className="text-[17px] leading-[1.55] text-[#4f5566] lg:text-[18px]">{lead}</p>
           <div className="flex flex-col gap-2.5 border-l-2 border-[#9e0059] pl-5">
-            <p className="text-[20px] leading-[1.25] font-medium tracking-[-0.6px] text-[#0b0b12] lg:text-[22px]">
+            <p className="text-[20px] leading-[1.25] font-medium tracking-[-0.2px] text-[#0b0b12] lg:text-[22px]">
               {value.title}
             </p>
             {value.body && <p className="text-[16px] leading-[1.6] text-[#4f5566]">{value.body}</p>}
           </div>
-          {steps && (
-            <ol className="flex flex-col gap-2.5">
-              {steps.map(([name, body], i) => (
-                <li
-                  key={name}
-                  className="flex items-start gap-3.5 rounded-[14px] border border-[#e7e7ee] bg-surface-white px-4 py-3.5"
-                >
-                  <span
-                    className="flex size-8 shrink-0 items-center justify-center rounded-[8px] font-mono text-[11px] font-medium text-[#9e0059]"
-                    style={{ background: tint(i) }}
-                  >
-                    {pad(i + 1)}
-                  </span>
-                  <span className="flex flex-col gap-0.5">
-                    <span className="text-[15px] leading-5 font-medium text-[#0b0b12]">{name}</span>
-                    <span className="text-[14px] leading-[1.5] text-[#4f5566]">{body}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          )}
           <TrustLinks links={links} />
         </div>
         <LeadForm {...form} />

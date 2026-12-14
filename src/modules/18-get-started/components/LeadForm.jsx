@@ -43,7 +43,7 @@ function Chips({ name, options, label }) {
                 'inline-flex rounded-full border px-3 py-[7px] text-[13px] leading-[17px] font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-brand-blue',
                 picked.includes(o)
                   ? 'border-[#e6b3cf] bg-[#fbf0f5] text-[#9e0059]'
-                  : 'border-[#e7e7ee] bg-surface-white text-[#0b0b12]',
+                  : 'border-[#e7e7ee] bg-surface-white text-[#4f5566]',
               )}
             >
               {o}
@@ -64,10 +64,10 @@ function Field({ f, uid }) {
       </div>
     );
   const label = (
-    <label htmlFor={id} className={LABEL}>
+    <label htmlFor={id} className={cn(LABEL, 'flex items-center gap-1.5')}>
       {f.label}
       {f.optional && (
-        <span className="ml-1.5 text-[12px] font-normal text-[#8b90a3]">Optional</span>
+        <span className="text-[12px] leading-4 font-normal text-[#8b90a3]">Optional</span>
       )}
     </label>
   );
@@ -101,7 +101,7 @@ function Field({ f, uid }) {
         </select>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[12px] text-[#8b90a3]"
+          className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[14px] leading-[18px] font-medium text-[#8b90a3]"
         >
           ⌄
         </span>
@@ -206,7 +206,7 @@ export default function LeadForm({
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const card =
-    'rounded-[24px] border border-[#e7e7ee] bg-surface-white p-6 shadow-[0_24px_60px_-30px_rgba(11,11,18,0.18)] sm:p-8';
+    'rounded-[24px] border border-[#e7e7ee] bg-surface-white p-6 shadow-[0_30px_60px_-12px_rgba(10,10,26,0.08)] sm:p-8';
 
   if (sent) {
     return (
@@ -217,7 +217,7 @@ export default function LeadForm({
         >
           ✓
         </span>
-        <p className="text-[18px] leading-[1.45] font-medium tracking-[-0.5px] text-[#0b0b12]">
+        <p className="text-[18px] leading-[1.45] font-medium tracking-[-0.09px] text-[#0b0b12]">
           {thanks}
         </p>
         <button
@@ -248,7 +248,7 @@ export default function LeadForm({
       }}
     >
       {title && (
-        <h2 className="text-[22px] leading-[1.25] font-medium tracking-[-0.6px] text-[#0b0b12]">
+        <h2 className="text-[22px] leading-[29px] font-medium tracking-[-0.22px] text-[#0b0b12]">
           {title}
         </h2>
       )}
@@ -272,11 +272,6 @@ export default function LeadForm({
             sales@acumeet.ai
           </a>
           .
-        </p>
-      )}
-      {booking && (
-        <p className="-mt-2 text-center text-[13px] leading-[1.5] text-[#8b90a3]">
-          Next, you’ll pick a time that suits you.
         </p>
       )}
       <p className="text-[12px] leading-[1.5] text-[#8b90a3]">

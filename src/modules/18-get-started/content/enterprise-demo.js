@@ -23,17 +23,6 @@ export default {
           title: 'Built for a buying committee',
           body: 'Executives, IT, information security, compliance, risk and the business teams who use meeting intelligence every day.',
         },
-        steps: [
-          [
-            'Meeting intelligence',
-            'How conversations become transcripts, summaries, decisions and actions.',
-          ],
-          [
-            'Security and governance',
-            'How you can evaluate access, data handling, auditability and control.',
-          ],
-          ['Enterprise fit', 'Integrations, administration, deployment, onboarding and scale.'],
-        ],
       },
       {
         title: 'Test the questions that matter',

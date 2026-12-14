@@ -21,22 +21,6 @@ export default {
         title: 'Planning Acumeet across your organisation? Bring the complex questions.',
         lead: 'When meeting intelligence touches sensitive data and many stakeholders, evaluation gets more complex. Talk to us about the requirements behind a secure, governed rollout.',
         value: { title: 'Talk about the requirements behind the product', body: null },
-        steps: [
-          ['Security and access', 'The controls you need around sensitive meeting information.'],
-          [
-            'Governance and auditability',
-            'How meeting records, decisions and accountability fit your requirements.',
-          ],
-          [
-            'Data control and deployment',
-            'Where data and architecture need to sit to meet your policies.',
-          ],
-          ['Integrations and administration', 'How Acumeet fits the systems around your meetings.'],
-          [
-            'Onboarding and rollout',
-            'What your teams need to adopt Acumeet across the organisation.',
-          ],
-        ],
       },
       {
         fields: [
