@@ -1,4 +1,5 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Outlet } from 'react-router';
+import CookieBanner from '@/components/feedback/CookieBanner';
 import SiteLayout from '@/layouts/SiteLayout';
 import ComingSoon from '@/modules/placeholder/ComingSoon';
 import { homeRoutes } from '@/modules/01-home';
@@ -27,29 +28,40 @@ import { legalRoutes } from '@/modules/19-legal';
  */
 export const router = createBrowserRouter([
   {
-    element: <SiteLayout />,
+    // Wraps every page, including sign-up, which has no site layout.
+    element: (
+      <>
+        <Outlet />
+        <CookieBanner />
+      </>
+    ),
     children: [
-      ...homeRoutes,
-      ...solutionsRoutes,
-      ...productsRoutes,
-      ...industriesRoutes,
-      ...useCasesRoutes,
-      ...securityRoutes,
-      ...trustCenterRoutes,
-      ...complianceRoutes,
-      ...integrationsRoutes,
-      ...deploymentRoutes,
-      ...enterpriseRoutes,
-      ...compareRoutes,
-      ...resourcesRoutes,
-      ...developersRoutes,
-      ...supportRoutes,
-      ...pricingRoutes,
-      ...companyRoutes,
-      ...getStartedRoutes,
-      ...legalRoutes,
-      { path: '*', element: <ComingSoon /> },
+      {
+        element: <SiteLayout />,
+        children: [
+          ...homeRoutes,
+          ...solutionsRoutes,
+          ...productsRoutes,
+          ...industriesRoutes,
+          ...useCasesRoutes,
+          ...securityRoutes,
+          ...trustCenterRoutes,
+          ...complianceRoutes,
+          ...integrationsRoutes,
+          ...deploymentRoutes,
+          ...enterpriseRoutes,
+          ...compareRoutes,
+          ...resourcesRoutes,
+          ...developersRoutes,
+          ...supportRoutes,
+          ...pricingRoutes,
+          ...companyRoutes,
+          ...getStartedRoutes,
+          ...legalRoutes,
+          { path: '*', element: <ComingSoon /> },
+        ],
+      },
+      signUpRoute,
     ],
   },
-  signUpRoute,
 ]);

@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { ROUTES } from '@/constants/routes';
+import { trackEvent } from '@/services/analytics';
 import { cn } from '@/utils/cn';
 
 export const INPUT =
@@ -260,6 +261,7 @@ export default function LeadForm({
         setSending(true);
         setFailed(false);
         const ok = await sendFormRequest(form, { fields, formId, formTitle: submit, booking });
+        if (ok) trackEvent('generate_lead', { form_name: formId });
         if (booking) return window.location.assign(ROUTES.bookings);
         setSending(false);
         if (ok) setSent(true);

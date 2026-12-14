@@ -17,9 +17,9 @@ Acumeet will not activate non-essential cookies or similar technologies where pr
 ## 4.3 Actual cookie inventory
 ! Publication blocker :: Do not publish guessed cookie names, providers or durations. Complete a live scan of the website and application, including analytics, advertising, chat, video, payment and embedded third-party tools. Insert the verified inventory below.
 | Cookie / SDK | Provider | Purpose | Category | Duration
-| [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan]
-| [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan]
-| [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan]
+| _ga | Google Analytics | Tells visitors apart to count visits | Analytics | Up to 2 years
+| _ga_CEL5JQZNTQ | Google Analytics | Keeps track of the current visit | Analytics | Up to 2 years
+| acumeet-cookie-consent (local storage) | Acumeet | Remembers your cookie choice | Strictly necessary | 1 year
 | [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan] | [Complete after scan]
 
 ## 4.4 Managing preferences

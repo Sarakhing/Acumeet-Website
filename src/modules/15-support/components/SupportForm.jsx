@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import Container from '@/components/ui/Container';
 import DuoIcon from '@/modules/11-enterprise/components/DuoIcon';
+import { trackEvent } from '@/services/analytics';
 import { cn } from '@/utils/cn';
 import { TICKET_STATUS_HASH } from './ticketStatus';
 
@@ -399,6 +400,9 @@ export default function SupportForm({ variant = 'full', id, title, lead, aside }
     setState('sending');
     try {
       setSummary(await sendTicket(form, { variant, file }));
+      trackEvent('support_request', {
+        form_name: variant === 'panel' ? 'contact-support' : 'raise-a-ticket',
+      });
       setFile(null);
       setState('sent');
     } catch (err) {

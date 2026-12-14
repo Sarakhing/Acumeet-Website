@@ -3,6 +3,7 @@ import Logo from '@/components/ui/Logo';
 import Container from '@/components/ui/Container';
 import { FOOTER_COLUMNS, FOOTER_CONTACT } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
+import { openCookieSettings } from '@/services/analytics';
 import { cn } from '@/utils/cn';
 
 const link = 'text-body-sm text-white/78 transition-colors hover:text-white';
@@ -56,7 +57,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-2 border-t border-white/13 pt-5 text-caption text-white/45 sm:flex-row sm:justify-between">
           <p>Copyright © {new Date().getFullYear()}. Acumeet. All rights reserved.</p>
-          <p className="flex gap-3">
+          <p className="flex flex-wrap gap-x-3 gap-y-1">
             <Link to={ROUTES.legal.privacy} className="hover:text-white">
               Privacy policy
             </Link>
@@ -64,6 +65,10 @@ export default function Footer() {
             <Link to={ROUTES.legal.terms} className="hover:text-white">
               Terms & conditions
             </Link>
+            <span aria-hidden="true">·</span>
+            <button type="button" onClick={openCookieSettings} className="hover:text-white">
+              Cookie settings
+            </button>
           </p>
         </div>
       </Container>
