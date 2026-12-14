@@ -7,6 +7,7 @@ import ScaleToFit from '@/components/ui/ScaleToFit';
 import DotGrid from '@/components/patterns/DotGrid';
 import Rings from '@/components/patterns/Rings';
 import Hairlines from '@/components/patterns/Hairlines';
+import { usePageDescription } from '@/hooks/usePageMeta';
 import { cn } from '@/utils/cn';
 
 /** Magenta-arrow text link ("Explore Acumeet Security →"). */
@@ -408,6 +409,7 @@ function CenteredWashHero({
  * See src/components/blocks/README.md for props.
  */
 export default function SolutionHero({ variant = 'wash', visualWidth = 665, ...props }) {
+  usePageDescription(props.lead);
   if (variant === 'rings') return <RingsHero {...props} />;
   if (variant === 'centered') return <CenteredWashHero visualWidth={visualWidth} {...props} />;
   return <WashHero visualWidth={visualWidth} {...props} />;

@@ -40,7 +40,7 @@ export default {
           title: 'Support',
           body: 'Search guides and documentation, or contact our team.',
           link: 'Contact support',
-          to: ROUTES.supportPage.contact,
+          to: ROUTES.support,
         },
         {
           icon: 'calendar-check',

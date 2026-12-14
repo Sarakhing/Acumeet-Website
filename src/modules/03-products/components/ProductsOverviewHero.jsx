@@ -1,3 +1,4 @@
+import { usePageDescription } from '@/hooks/usePageMeta';
 import { HERO_WASH } from '@/components/blocks/heroWash';
 import Button from '@/components/ui/Button';
 import Container from '@/components/ui/Container';
@@ -14,8 +15,8 @@ import ProductsOverviewHeroVisual, {
  * stay put on wider/narrower screens.
  */
 
-
 export default function ProductsOverviewHero({ chip, title, lead, primary, secondary }) {
+  usePageDescription(lead);
   return (
     <section
       aria-labelledby="products-hero-title"
@@ -32,9 +33,7 @@ export default function ProductsOverviewHero({ chip, title, lead, primary, secon
       />
       <Container className="relative">
         <div className="mx-auto flex max-w-[980px] flex-col items-center gap-6 text-center">
-          <p className="eyebrow">
-            {chip}
-          </p>
+          <p className="eyebrow">{chip}</p>
           <h1
             id="products-hero-title"
             className="text-[38px] font-medium leading-[1.06] tracking-[-1.1px] text-ink-800 text-balance sm:text-[52px] sm:tracking-[-1.56px] lg:text-[64px] lg:leading-[1.04] lg:tracking-[-1.92px]"

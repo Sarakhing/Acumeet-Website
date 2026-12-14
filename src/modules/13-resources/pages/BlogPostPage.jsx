@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/navigation/Breadcrumb';
 import CtaBand from '@/components/blocks/CtaBand';
 import Container from '@/components/ui/Container';
 import { ROUTES } from '@/constants/routes';
+import { usePageDescription } from '@/hooks/usePageMeta';
 import { formatDate, getPostBySlug, getPosts } from '@/services/wordpress';
 import { cn } from '@/utils/cn';
 import { Avatar, BlogCard, blogCategoryPath, Dot, PostImage } from '../components/BlogCard';
@@ -233,17 +234,9 @@ export default function BlogPostPage() {
   );
 }
 
-/** React 19 hoists these into <head>. The description replaces index.html's own tag. */
+/** Article details for search engines; React hoists the tags into <head>. */
 function Head({ post, url, description }) {
-  useEffect(() => {
-    const tag = document.querySelector('meta[name="description"]');
-    if (!tag) return undefined;
-    const before = tag.content;
-    tag.content = description;
-    return () => {
-      tag.content = before;
-    };
-  }, [description]);
+  usePageDescription(description);
   const image = post.image || undefined;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -259,15 +252,7 @@ function Head({ post, url, description }) {
   };
   return (
     <>
-      <title>{`${post.title} · Acumeet`}</title>
-      <link rel="canonical" href={url} />
-      <meta property="og:type" content="article" />
-      <meta property="og:title" content={post.title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
-      {image && <meta property="og:image" content={image} />}
       <meta property="article:published_time" content={post.date} />
-      <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
     </>
   );

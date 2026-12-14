@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { usePageDescription } from '@/hooks/usePageMeta';
 import Container from '@/components/ui/Container';
 import { DTitle } from '@/modules/17-company/components/DSections';
 import {
@@ -69,6 +70,7 @@ function TrustLinks({ links }) {
  * Trust Center / Privacy Policy links; on the right the request form (LeadForm props).
  */
 export function HeroForm({ eyebrow, title, titleSize = 52, lead, value, steps, links, form }) {
+  usePageDescription(lead);
   return (
     <section className="relative isolate overflow-hidden bg-[#f7f7fa] pt-14 pb-16 lg:pt-[88px] lg:pb-28">
       <LightGrid />
@@ -127,6 +129,7 @@ export function HeroForm({ eyebrow, title, titleSize = 52, lead, value, steps, l
 
 /** Figma 18.01 "D · Hero": grid + glow, centred pill, 64px title, lead and two buttons. */
 export function GSHero({ eyebrow, title, lead, primary, secondary }) {
+  usePageDescription(lead);
   return (
     <section className="relative isolate overflow-hidden bg-[#f7f7fa] py-16 lg:pt-[104px] lg:pb-24">
       <LightGrid />

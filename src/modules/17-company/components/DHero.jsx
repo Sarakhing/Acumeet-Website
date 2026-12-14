@@ -1,3 +1,4 @@
+import { usePageDescription } from '@/hooks/usePageMeta';
 import Container from '@/components/ui/Container';
 import { cn } from '@/utils/cn';
 import { DarkGlows, DButton, Glow, GridLines, Pill, Rings } from './primitives';
@@ -71,6 +72,7 @@ export default function DHero({
   flow = false,
   pb = 96,
 }) {
+  usePageDescription(lead);
   const center = align === 'center';
   return (
     <section

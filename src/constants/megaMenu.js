@@ -29,7 +29,6 @@ const TC = ROUTES.trustCenter;
 const COMP = ROUTES.compliance;
 const RES = ROUTES.resources;
 const DEV = ROUTES.developers;
-const SUP = ROUTES.support;
 
 const link = (label, to, icon, tint, extra) => ({ label, to, icon, tint, ...extra });
 
@@ -78,6 +77,7 @@ export const MEGA_MENU = [
         {
           title: 'Integrations',
           links: [
+            link('All integrations', ROUTES.integrations, 'stack', 'blue'),
             link('Meeting platforms', `${INT}/meeting-platforms`, 'video-camera', 'orange'),
             link('Productivity', `${INT}/productivity`, 'briefcase', 'pink'),
             link('Identity', `${INT}/identity`, 'user-check', 'green'),
@@ -93,7 +93,7 @@ export const MEGA_MENU = [
     ],
     footerLinks: [
       { label: 'Explore the platform', to: ROUTES.products },
-      { label: 'Integration overview', to: ROUTES.integrations },
+      { label: 'All integrations', to: ROUTES.integrations },
     ],
     feature: {
       tone: 'purple',
@@ -363,18 +363,9 @@ export const MEGA_MENU = [
         {
           title: 'Support',
           links: [
-            link('Help Center', ROUTES.helpCenter, 'books', 'green'),
-            link('Getting started', `${SUP}/getting-started`, 'target', 'purple'),
-            link('Feature guides', `${SUP}/feature-guides`, 'books', 'blue'),
-            link('Administration', `${SUP}/administration`, 'user-check', 'green'),
-            link('Billing', `${SUP}/billing`, 'storefront', 'pink'),
-            link('Security', `${SUP}/security`, 'shield-check', 'teal'),
-            link('Troubleshooting', `${SUP}/troubleshooting`, 'wrench', 'green'),
-            link('FAQs', `${SUP}/faqs`, 'magnifying-glass', 'orange'),
-            link('Contact support', `${SUP}/contact`, 'lifebuoy', 'green'),
-            link('Raise a ticket', `${SUP}/raise-a-ticket`, 'file-text', 'blue'),
+            link('Help Center', ROUTES.helpCenter, 'books', 'blue'),
+            link('Contact support', ROUTES.support, 'lifebuoy', 'green'),
             link('Ticket status', '#ticket-status', 'clock', 'purple'), // opens the modal in place
-            link('Support plans', `${ROUTES.pricing}#support-plans`, 'handshake', 'blue'),
           ],
         },
       ],

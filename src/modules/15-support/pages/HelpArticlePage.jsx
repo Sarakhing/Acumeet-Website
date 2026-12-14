@@ -5,6 +5,7 @@ import Container from '@/components/ui/Container';
 import DotGrid from '@/components/patterns/DotGrid';
 import DuoIcon from '@/modules/11-enterprise/components/DuoIcon';
 import { ROUTES } from '@/constants/routes';
+import { usePageDescription } from '@/hooks/usePageMeta';
 import { cn } from '@/utils/cn';
 import { TINTS } from '../components/HelpCenter';
 import { NeedMoreHelp } from '../components/HelpAside';
@@ -49,6 +50,7 @@ export default function HelpArticlePage() {
   const a = c && findArticle(collection, article);
   const headings = a ? a.body.filter(isHeading).map((b) => b.slice(3)) : [];
   const active = useScrollSpy(headings.map(headingId));
+  usePageDescription(a?.lead);
   if (!a) return <Navigate to={c ? collectionPath(c.slug) : ROUTES.helpCenter} replace />;
 
   const t = TINTS[c.tint] ?? TINTS.blue;

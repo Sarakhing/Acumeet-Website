@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { usePageDescription } from '@/hooks/usePageMeta';
 import Container from '@/components/ui/Container';
 import { cn } from '@/utils/cn';
 import { Code, EarlyAccess, GRID_BG_DARK } from './code';
@@ -14,6 +15,7 @@ const LANGS = ['cURL', 'JavaScript', 'Python'];
  * "summary.ready" toast overlapping its lower left.
  */
 export default function DevHero({ title, accent, lead, primary, secondary }) {
+  usePageDescription(lead);
   const [lang, setLang] = useState('cURL');
   return (
     <section className="relative overflow-hidden bg-[#0b0b10]">

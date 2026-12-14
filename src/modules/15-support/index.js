@@ -30,19 +30,12 @@ export const supportRoutes = [
   { path: HC, element: page(() => import('./content/help-center')) }, // 392:73803
   { path: `${HC}/:collection`, element: createElement(HelpCollectionPage) }, // 406:65575
   { path: `${HC}/:collection/:article`, element: createElement(HelpArticlePage) }, // 448:70982
-  { path: rel(S.gettingStarted), element: page(() => import('./content/getting-started')) }, // 15.04 · 49:167278
-  { path: rel(S.featureGuides), element: page(() => import('./content/feature-guides')) }, // 15.05 · 49:167407
-  { path: rel(S.administration), element: page(() => import('./content/administration')) }, // 15.07 · 49:167457
-  { path: rel(S.billing), element: page(() => import('./content/billing')) }, // 15.08 · 49:167571
-  { path: rel(S.security), element: page(() => import('./content/security')) }, // 15.09 · 49:167728
-  { path: rel(S.troubleshooting), element: page(() => import('./content/troubleshooting')) }, // 15.10 · 49:167791
-  { path: rel(S.faqs), element: page(() => import('./content/faqs')) }, // 15.11 · 49:167903
-  { path: rel(S.contact), element: page(() => import('./content/contact')) }, // 15.12 · 49:168043
-  { path: rel(S.raiseTicket), element: page(() => import('./content/raise-ticket')) }, // 15.13 · 49:168095
-  // Retired pages (2026-12-08): ticket status is a modal, service status is gone, support plans
-  // live on the pricing page. Old links keep working.
+  // Retired pages keep working: /support is the only support page, ticket status is a modal and
+  // support plans live on the pricing page. More specific paths win over the catch-all.
+  { path: 'support/raise-a-ticket', element: redirect(S.ticket) },
+  { path: 'support/contact', element: redirect(S.ticket) },
   { path: 'support/ticket-status', element: redirect(`${S.overview}#ticket-status`) },
   { path: 'support/help-center', element: redirect(ROUTES.helpCenter) },
-  { path: 'support/service-status', element: redirect(S.overview) },
   { path: 'support/support-plans', element: redirect(S.supportPlans) },
+  { path: 'support/*', element: redirect(S.overview) },
 ];

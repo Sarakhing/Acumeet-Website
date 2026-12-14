@@ -1,6 +1,6 @@
 /**
  * Central route map. Sections not built yet point at their future paths;
- * the router renders a "Coming soon" placeholder for them.
+ * the router shows "We can’t find that page" for them.
  */
 export const ROUTES = {
   home: '/',
@@ -209,19 +209,11 @@ export const ROUTES = {
   // Help Center (Figma "15 · Help Center"): stands alone, not under /support.
   helpCenter: '/help-center',
   support: '/support',
-  // Support pages (Figma "15 · Support"); slugs match the header mega menu. 15.03 Documentation is
-  // 13.12 and 15.06 Integration Guides is 14.07.
+  // /support is the only support page (2026-12-14); older /support/* addresses redirect to it.
+  // Guides and FAQs live in the Help Center.
   supportPage: {
     overview: '/support',
-    gettingStarted: '/support/getting-started',
-    featureGuides: '/support/feature-guides',
-    administration: '/support/administration',
-    billing: '/support/billing',
-    security: '/support/security',
-    troubleshooting: '/support/troubleshooting',
-    faqs: '/support/faqs',
-    contact: '/support/contact',
-    raiseTicket: '/support/raise-a-ticket',
+    ticket: '/support#ticket', // the request form on that page
     ticketStatus: '#ticket-status', // modal, not a page (SiteLayout · TicketStatusHost)
     supportPlans: '/pricing#support-plans', // section on the pricing page
   },
@@ -262,7 +254,6 @@ export const ROUTES = {
   },
   bookDemo: '/get-started/book-a-demo',
   contactSales: '/get-started/contact-sales',
-  signIn: '/sign-in',
   // Web app entry points (external). Nav CTAs link straight to the app.
   appLogin: 'https://app.acumeet.ai/signup-email',
   appGetStarted: 'https://app.acumeet.ai/',

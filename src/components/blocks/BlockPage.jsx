@@ -1,3 +1,4 @@
+import { usePageDescription } from '@/hooks/usePageMeta';
 import Breadcrumb from '@/components/navigation/Breadcrumb';
 import SolutionHero from '@/components/blocks/SolutionHero';
 import HeroCarousel from '@/components/blocks/HeroCarousel';
@@ -32,12 +33,15 @@ const BASE_SECTIONS = {
  */
 export default function BlockPage({ content: c, sections = {}, subnav }) {
   const registry = { ...BASE_SECTIONS, ...sections };
+  usePageDescription(c.hero ? undefined : c.sections[0]?.lead);
   return (
     <>
       <Breadcrumb items={c.breadcrumb} />
       {subnav}
       {c.hero && (
-        <SolutionHero {...c.hero}>{c.carousel && <HeroCarousel slides={c.carousel} />}</SolutionHero>
+        <SolutionHero {...c.hero}>
+          {c.carousel && <HeroCarousel slides={c.carousel} />}
+        </SolutionHero>
       )}
       {c.sections.map(({ type, ...props }, i) => {
         const Section = registry[type];

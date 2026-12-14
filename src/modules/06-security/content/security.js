@@ -51,7 +51,7 @@ export const SECURITY_KEYS = Object.keys(SECURITY).filter((k) => k !== 'overview
 /** Every Security hero: "Discuss your security requirements" + "Contact the security team →". */
 export const HERO_ACTIONS = {
   primary: { label: 'Discuss your security requirements', to: ROUTES.contactSales },
-  secondary: { label: 'Contact the security team', to: `${ROUTES.support}/security` },
+  secondary: { label: 'Contact the security team', to: ROUTES.support },
 };
 
 /** Home / Security Overview / {page}. */

@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
 import { MAX_BODY, ROUTES } from './server/support.js';
 import { handleWordPress } from './server/wordpress.js';
+import sitemap from './build/sitemap.js';
 
 /**
  * Serves the /api/support/* handlers (server/support.js) and the blog's /api/wp proxy
@@ -47,15 +48,16 @@ function supportApi(env) {
   };
 }
 
+const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) };
+
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
     supportApi({ ...process.env, ...loadEnv(mode, process.cwd(), '') }),
+    sitemap({ alias }),
   ],
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
+  resolve: { alias },
   server: {
     host: '0.0.0.0',
     port: 5173,

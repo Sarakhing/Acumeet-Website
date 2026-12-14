@@ -1,24 +1,22 @@
-import { createElement as h } from 'react';
 import { ROUTES } from '@/constants/routes';
-import SupportSearch from '../components/SupportSearch';
+import { collectionPath } from '../help-center/data';
 import { DEMO } from './support';
 
 const S = ROUTES.supportPage;
 
-/** 15.01 · Support Overview (Figma 49:167033). 15.02 Help Center (help-center.js) reuses its hero. */
+/** 15.01 · Support Overview (Figma 49:167033). */
 export default {
   breadcrumb: [{ label: 'Home', to: ROUTES.home }, { label: 'Support overview' }],
 
-  /** 01 · Hero: centred copy with live search over the support guides and FAQs. */
+  /** 01 · Hero: centred copy. Search lives in the Help Center. */
   hero: {
     variant: 'centered',
     eyebrow: 'Support',
     title: 'How can we',
     accent: 'help?',
-    lead: 'Search our guides and answers, or send a request to the support team.',
-    primary: null,
-    secondary: null,
-    extra: h(SupportSearch, { contactHref: '#ticket' }),
+    lead: 'Send a request to our support team, or find a quick answer in our guides.',
+    primary: { label: 'Submit a request', to: S.ticket },
+    secondary: { label: 'Browse the Help Center', to: ROUTES.helpCenter },
   },
 
   sections: [
@@ -31,21 +29,29 @@ export default {
         [
           'Getting started',
           'Set up Acumeet and connect your first meeting platform.',
-          S.gettingStarted,
+          collectionPath('getting-started'),
         ],
         [
           'Feature guides',
           'Learn transcription, summaries, action items, speaker recognition, Redaction AI and Atlas.',
-          S.featureGuides,
+          collectionPath('advanced-features'),
         ],
         [
           'Integration guides',
           'Connect Acumeet to your meeting and work tools.',
-          ROUTES.developersPage.integrationGuides,
+          collectionPath('integrations'),
         ],
-        ['Admin and security', 'Manage users, access and enterprise controls.', S.administration],
-        ['Billing', 'Plans, invoices and account questions.', S.billing],
-        ['FAQs and troubleshooting', 'Quick answers and fixes for common issues.', S.faqs],
+        [
+          'Admin and security',
+          'Manage users, access and enterprise controls.',
+          collectionPath('teams-and-workspaces'),
+        ],
+        ['Billing', 'Plans, invoices and account questions.', collectionPath('billing-and-plans')],
+        [
+          'FAQs and troubleshooting',
+          'Quick answers and fixes for common issues.',
+          collectionPath('faqs'),
+        ],
         [
           'Documentation',
           'Product documentation for features, workflows and administration.',

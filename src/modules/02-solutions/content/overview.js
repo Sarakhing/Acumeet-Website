@@ -61,7 +61,14 @@ const showcaseRows = [
           width: 480,
           count: 7,
           tone: 'highlight',
-          sentence: ['Send the contract to', { token: '[EMAIL_ADDRESS]' }, 'and copy', { token: '[PERSON_NAME]' }, 'on account', { token: '[ACCOUNT_NUMBER]' }],
+          sentence: [
+            'Send the contract to',
+            { token: '[EMAIL_ADDRESS]' },
+            'and copy',
+            { token: '[PERSON_NAME]' },
+            'on account',
+            { token: '[ACCOUNT_NUMBER]' },
+          ],
           rows: [
             { label: 'Email address', match: '100%' },
             { label: 'Account number', match: '89%' },
@@ -210,8 +217,16 @@ const showcaseRows = [
             shadow: 'mock',
             avatarSize: 20,
             tasks: [
-              { title: 'Identify top recurring items for PO automation pilot', due: 'Fri', avatar: taskAvatar1 },
-              { title: 'Confirm supplier onboarding checklist owners', due: 'May 8', avatar: taskAvatar2 },
+              {
+                title: 'Identify top recurring items for PO automation pilot',
+                due: 'Fri',
+                avatar: taskAvatar1,
+              },
+              {
+                title: 'Confirm supplier onboarding checklist owners',
+                due: 'May 8',
+                avatar: taskAvatar2,
+              },
               { title: 'Draft the Q3 vendor scorecard', due: 'Jun 13', avatar: taskAvatar3 },
             ],
           }),
@@ -235,14 +250,25 @@ const STATUSES = [
 ];
 const TINTS = ['amber', 'blue', 'pink', 'mint'];
 
-const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+/** "Learn more" → the page about that meeting type (they sit under Financial services). */
+const IND = ROUTES.industry;
+const MEETING_PAGES = {
+  'Executive meetings': IND.executiveMeetings,
+  'Credit committees': IND.creditCommittees,
+  'Risk committees': IND.riskCommittees,
+  'Compliance meetings': IND.complianceMeetings,
+  'Fraud investigations': IND.fraudInvestigations,
+  'Board meetings': IND.boardMeetings,
+  'Audit meetings': IND.auditMeetings,
+  'AML reviews': IND.amlReviews,
+  'Customer strategy': ROUTES.useCase.customerStrategy,
+};
 
-/** "Learn more" goes to the matching use-case page (Figma: "Button → 15.x <meeting type>"). */
 const meetingType = (i, { title, lead, captures, record }) => ({
   title,
   lead,
   captures,
-  cta: { label: 'Learn more', to: `${ROUTES.useCases}/${slugify(title)}` },
+  cta: { label: 'Learn more', to: MEETING_PAGES[title] },
   tint: TINTS[i % TINTS.length],
   visual: h(MeetingRecordCard, {
     title: `${title} record`,
@@ -256,56 +282,145 @@ const meetingTypes = [
   {
     title: 'Executive meetings',
     lead: 'Turn leadership discussions into structured records of decisions, owners and next steps.',
-    captures: ['Key discussion points', 'Decisions and rationale', 'Action items and owners', 'Follow-up status'],
-    record: ['Key discussion points', 'Decisions and rationale', 'Action items and owners', 'Follow-up status', 'Searchable meeting history'],
+    captures: [
+      'Key discussion points',
+      'Decisions and rationale',
+      'Action items and owners',
+      'Follow-up status',
+    ],
+    record: [
+      'Key discussion points',
+      'Decisions and rationale',
+      'Action items and owners',
+      'Follow-up status',
+      'Searchable meeting history',
+    ],
   },
   {
     title: 'Credit committees',
     lead: 'Capture committee discussions, decisions, responsibilities and follow-up in a record your team can search.',
-    captures: ['Decision context', 'Conditions and follow-up', 'Assigned actions', 'Owners and deadlines'],
-    record: ['Decision context', 'Conditions and follow-up', 'Assigned actions', 'Owners and deadlines', 'Searchable committee history'],
+    captures: [
+      'Decision context',
+      'Conditions and follow-up',
+      'Assigned actions',
+      'Owners and deadlines',
+    ],
+    record: [
+      'Decision context',
+      'Conditions and follow-up',
+      'Assigned actions',
+      'Owners and deadlines',
+      'Searchable committee history',
+    ],
   },
   {
     title: 'Risk committees',
     lead: 'Capture emerging risks, decisions, owners and follow-up in one structured record.',
     captures: ['Risks raised', 'Decisions taken', 'Mitigation actions', 'Owners and deadlines'],
-    record: ['Risks raised', 'Decisions taken', 'Mitigation actions', 'Owners and deadlines', 'Searchable meeting history'],
+    record: [
+      'Risks raised',
+      'Decisions taken',
+      'Mitigation actions',
+      'Owners and deadlines',
+      'Searchable meeting history',
+    ],
   },
   {
     title: 'Compliance meetings',
     lead: 'Capture discussions, approvals, responsibilities and follow-up in structured records.',
-    captures: ['Discussion context', 'Decisions and approvals', 'Action ownership', 'Follow-up status'],
-    record: ['Discussion context', 'Decisions and approvals', 'Action ownership', 'Follow-up status', 'Searchable meeting records'],
+    captures: [
+      'Discussion context',
+      'Decisions and approvals',
+      'Action ownership',
+      'Follow-up status',
+    ],
+    record: [
+      'Discussion context',
+      'Decisions and approvals',
+      'Action ownership',
+      'Follow-up status',
+      'Searchable meeting records',
+    ],
   },
   {
     title: 'Fraud investigations',
     lead: 'Capture discussion context, decisions and assigned actions while applying stronger controls to sensitive information.',
-    captures: ['Discussion summaries', 'Decisions and next steps', 'Action owners', 'Sensitive-data redaction'],
-    record: ['Discussion summaries', 'Decisions and next steps', 'Action owners', 'Searchable meeting context', 'Sensitive-data redaction'],
+    captures: [
+      'Discussion summaries',
+      'Decisions and next steps',
+      'Action owners',
+      'Sensitive-data redaction',
+    ],
+    record: [
+      'Discussion summaries',
+      'Decisions and next steps',
+      'Action owners',
+      'Searchable meeting context',
+      'Sensitive-data redaction',
+    ],
   },
   {
     title: 'Board meetings',
     lead: 'Capture board discussion, decisions and actions in structured records authorised teams can find when they need them.',
     captures: ['Key discussions', 'Decisions and approvals', 'Action owners', 'Follow-up items'],
-    record: ['Key discussions', 'Decisions and approvals', 'Action owners', 'Follow-up items', 'Searchable meeting history'],
+    record: [
+      'Key discussions',
+      'Decisions and approvals',
+      'Action owners',
+      'Follow-up items',
+      'Searchable meeting history',
+    ],
   },
   {
     title: 'Audit meetings',
     lead: 'Capture findings, discussion context, responsibilities and follow-up in a record your team can search.',
-    captures: ['Findings discussed', 'Decisions and responses', 'Remediation actions', 'Owners and deadlines'],
-    record: ['Findings discussed', 'Decisions and responses', 'Remediation actions', 'Owners and deadlines', 'Searchable meeting history'],
+    captures: [
+      'Findings discussed',
+      'Decisions and responses',
+      'Remediation actions',
+      'Owners and deadlines',
+    ],
+    record: [
+      'Findings discussed',
+      'Decisions and responses',
+      'Remediation actions',
+      'Owners and deadlines',
+      'Searchable meeting history',
+    ],
   },
   {
     title: 'AML reviews',
     lead: 'Capture sensitive discussions, review decisions and assigned actions with stronger control over meeting information.',
-    captures: ['Review discussion context', 'Decisions and escalation points', 'Assigned actions', 'Sensitive-data redaction'],
-    record: ['Review discussion context', 'Decisions and escalation points', 'Assigned actions', 'Searchable meeting history', 'Sensitive-data redaction'],
+    captures: [
+      'Review discussion context',
+      'Decisions and escalation points',
+      'Assigned actions',
+      'Sensitive-data redaction',
+    ],
+    record: [
+      'Review discussion context',
+      'Decisions and escalation points',
+      'Assigned actions',
+      'Searchable meeting history',
+      'Sensitive-data redaction',
+    ],
   },
   {
     title: 'Customer strategy',
     lead: 'Capture customer context, decisions and action ownership so teams move from discussion to coordinated execution.',
-    captures: ['Customer priorities', 'Decisions and commitments', 'Action owners', 'Follow-up deadlines'],
-    record: ['Customer priorities', 'Decisions and commitments', 'Action owners', 'Follow-up deadlines', 'Searchable account context'],
+    captures: [
+      'Customer priorities',
+      'Decisions and commitments',
+      'Action owners',
+      'Follow-up deadlines',
+    ],
+    record: [
+      'Customer priorities',
+      'Decisions and commitments',
+      'Action owners',
+      'Follow-up deadlines',
+      'Searchable account context',
+    ],
   },
 ].map((m, i) => meetingType(i, m));
 
@@ -357,9 +472,27 @@ export const overview = {
     lead: 'Access controls, audit logs and data ownership are built in. See how Acumeet handles security and privacy.',
     cta: { label: 'Visit the Trust Center', to: ROUTES.trustCenter },
     items: [
-      { icon: icLock, iconWidth: 15.8, iconHeight: 17.8, title: 'Access controls', body: 'Decide who sees each meeting' },
-      { icon: icActivity, iconWidth: 19.8, iconHeight: 17.8, title: 'Audit logs', body: 'Every admin action recorded' },
-      { icon: icKey, iconWidth: 16.8, iconHeight: 16.8, title: 'Data ownership', body: 'Your organisation owns its records' },
+      {
+        icon: icLock,
+        iconWidth: 15.8,
+        iconHeight: 17.8,
+        title: 'Access controls',
+        body: 'Decide who sees each meeting',
+      },
+      {
+        icon: icActivity,
+        iconWidth: 19.8,
+        iconHeight: 17.8,
+        title: 'Audit logs',
+        body: 'Every admin action recorded',
+      },
+      {
+        icon: icKey,
+        iconWidth: 16.8,
+        iconHeight: 16.8,
+        title: 'Data ownership',
+        body: 'Your organisation owns its records',
+      },
     ],
   },
 
@@ -368,12 +501,36 @@ export const overview = {
     titleTo: ROUTES.industries,
     lead: 'Every industry has different workflows, risks and meeting needs. See how Acumeet reduces manual documentation and keeps critical meeting knowledge easy to find.',
     items: [
-      { title: 'Financial services', body: 'Turn Financial Meetings Into Actionable Intelligence', slug: 'financial-services' },
-      { title: 'Banking', body: 'Bring Clarity to Banking Conversations and Decisions', slug: 'banking' },
-      { title: 'Insurance', body: 'Make Insurance Meetings More Structured and Actionable', slug: 'insurance' },
-      { title: 'Telecommunications', body: 'Turn Telecommunications Meetings Into Coordinated Action', slug: 'telecommunications' },
-      { title: 'Public sector', body: 'Make Public Sector Meetings Easier to Document and Follow Through', slug: 'public-sector' },
-      { title: 'Enterprise', body: 'Connect Enterprise Conversations to Decisions and Delivery', slug: 'enterprise' },
+      {
+        title: 'Financial services',
+        body: 'Turn Financial Meetings Into Actionable Intelligence',
+        slug: 'financial-services',
+      },
+      {
+        title: 'Banking',
+        body: 'Bring Clarity to Banking Conversations and Decisions',
+        slug: 'financial-services/banking',
+      },
+      {
+        title: 'Insurance',
+        body: 'Make Insurance Meetings More Structured and Actionable',
+        slug: 'financial-services/insurance',
+      },
+      {
+        title: 'Telecommunications',
+        body: 'Turn Telecommunications Meetings Into Coordinated Action',
+        slug: 'telecommunications',
+      },
+      {
+        title: 'Public sector',
+        body: 'Make Public Sector Meetings Easier to Document and Follow Through',
+        slug: 'public-sector',
+      },
+      {
+        title: 'Enterprise',
+        body: 'Connect Enterprise Conversations to Decisions and Delivery',
+        slug: 'enterprise',
+      },
       {
         title: 'Other regulated industries',
         body: 'Meeting Intelligence for Regulated and Accountability-Driven Organisations',

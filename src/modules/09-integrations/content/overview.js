@@ -1,88 +1,135 @@
-import { actions, CONNECTED, CRM_CONNECTED, integrations } from '@/components/visuals/mocks';
-import { windowHero } from '@/components/blocks/heroPresets';
+import { createElement as h } from 'react';
 import { ROUTES } from '@/constants/routes';
-import { po, vendor } from './shared';
-import { CONTACT, INTEGRATION_KEYS, INTEGRATIONS, splits } from './integrations';
+import ToolOrbit from '../components/ToolOrbit';
+import { INTEGRATION_KEYS, INTEGRATIONS } from './integrations';
+import { CATEGORIES, TOOLS } from './tools';
 
-/** 09.01 · Integration Overview (Figma 48:383883). No related row in Figma. */
+const GUIDES = `${ROUTES.helpCenter}/integrations`;
+
+/**
+ * Integrations home (no Figma frame; replaces 09.01 from 2026-12-14). The one place to start for
+ * anything about integrations: the tools, how connecting works, the nine topic pages and guides.
+ */
 export default {
-  breadcrumb: [{ label: 'Home', to: ROUTES.home }, { label: 'Integration overview' }],
+  breadcrumb: [{ label: 'Home', to: ROUTES.home }, { label: 'Integrations' }],
 
-  /** 01 · Hero (726): integrations in an app window, action items overlapping, "Live" chip. */
-  ...windowHero({
-    eyebrow: 'Acumeet integrations',
-    title: 'Bring meeting intelligence into the tools your',
-    accent: 'teams already use.',
-    lead: 'Acumeet turns conversations into organised meeting knowledge—summaries, decisions, and action items your teams can use beyond the meeting. Explore the platforms, productivity tools, identity systems, storage options, security services, analytics, and developer pathways that can connect your meeting workflows.',
-    primary: { label: 'Explore integrations', to: '#find-your-integration' },
-    secondary: CONTACT('Talk to our team'),
-    window: integrations(CRM_CONNECTED, 6, { width: 500 }),
-    overlay: actions(4, po(['Jun 12', 'Next week', 'Jun 22']), { width: 360, shadow: 'float' }),
-    overlayY: 227,
-    height: 726,
-  }),
+  hero: {
+    variant: 'centered',
+    title: 'Connect Acumeet to the tools',
+    accent: 'you already use',
+    lead: 'Acumeet joins meetings from your calendar, then sends the summaries and action items to the places your team works.',
+    primary: { label: 'Browse integrations', to: '#tools' },
+    secondary: { label: 'Read the setup guides', to: GUIDES },
+    visual: h(ToolOrbit),
+    visualWidth: 1040,
+    visualCompact: h(ToolOrbit, { compact: true }),
+    visualCompactWidth: 520,
+  },
 
   sections: [
-    /** Statement (48:383977). */
     {
-      type: 'statement',
-      tone: 'subtle',
-      pattern: 'waveform',
-      title: 'Your meetings should move',
-      accent: 'work forward.',
-      paragraphs: [
-        'Your meetings should move work forward, not create another place to check. Acumeet helps teams capture what matters in a conversation and carry that context into the workflows where people collaborate, manage work, review performance, and make decisions.',
+      type: 'tools',
+      id: 'tools',
+      title: 'Integrations you can',
+      accent: 'use today',
+      lead: 'Choose a tool to see what it does and how to connect it.',
+      tools: TOOLS,
+      categories: CATEGORIES,
+    },
+    {
+      type: 'steps',
+      title: 'How it works',
+      lead: 'Connect once, and Acumeet takes care of the rest.',
+      steps: [
+        {
+          title: 'Connect your calendar',
+          body: 'Sign in with Google or Microsoft and approve access. Acumeet finds your upcoming meeting links.',
+        },
+        {
+          title: 'Acumeet joins your meetings',
+          body: 'It records and transcribes your Zoom, Teams and Google Meet calls, then writes the summary and action items.',
+        },
+        {
+          title: 'Send work where it belongs',
+          body: 'Share the summary in Slack, and push action items to Asana, Jira, Microsoft To Do or Google Tasks.',
+        },
       ],
     },
-
-    /** Index · Find Your Integration (48:383981). */
     {
       type: 'index',
-      id: 'find-your-integration',
-      title: 'Find your',
-      accent: 'integration',
-      lead: 'Explore integrations by the job they help your organisation do. Choose a category to learn about the intended connection, the workflow it supports, and the implementation details to confirm with your Acumeet team.',
+      title: 'Explore integrations',
+      accent: 'by topic',
+      lead: 'See how Acumeet fits with the systems your organisation runs on.',
       items: INTEGRATION_KEYS.map((k) => ({
         title: INTEGRATIONS[k].title,
         to: INTEGRATIONS[k].to,
         icon: INTEGRATIONS[k].icon,
       })),
     },
-
-    ...splits([
-      {
-        title: 'From Conversation To Follow-Through',
-        body: [
-          'Capture the conversation. Organise the key points. Make decisions and next steps easier to find. Then connect meeting outcomes to the tools and processes your organisation uses to get work done.',
-        ],
-        visual: actions(3, vendor(['Next week', 'Jun 24', 'Fri']), { width: 440 }),
-      },
-      {
-        title: 'Built for real-world enterprise workflows',
-        body: [
-          'Enterprise integration needs vary by environment. Our team can help assess your systems, security requirements, identity model, data-handling expectations, and target workflows before an integration is implemented.',
-        ],
-        visual: integrations(CONNECTED, 6),
-      },
-    ]),
-
-    /** Directory · INTEGRATIONS (48:384209). */
     {
-      type: 'directory',
-      eyebrow: 'Integrations',
-      title: 'Explore integrations',
-      items: INTEGRATION_KEYS.map((k) => ({
-        title: INTEGRATIONS[k].title,
-        description: INTEGRATIONS[k].tagline,
-        to: INTEGRATIONS[k].to,
-      })),
+      type: 'ways',
+      title: 'Guides and documentation',
+      lead: 'Step-by-step help for your team, and reference material for your developers.',
+      items: [
+        {
+          icon: 'books',
+          tone: 'blue',
+          title: 'Setup guides',
+          body: 'Connect calendars, meeting platforms, Slack and task tools, with screenshots for each step.',
+          link: 'Open setup guides',
+          to: GUIDES,
+        },
+        {
+          icon: 'cpu',
+          tone: 'purple',
+          title: 'Integration guides for developers',
+          body: 'Plan and build an integration between Acumeet and your own systems.',
+          link: 'Read integration guides',
+          to: ROUTES.developersPage.integrationGuides,
+        },
+        {
+          icon: 'lightning',
+          tone: 'green',
+          title: 'API and webhooks',
+          body: 'Use the API documentation to work with meeting data, and webhooks to react when something changes.',
+          link: 'View API documentation',
+          to: ROUTES.developersPage.apiDocumentation,
+        },
+      ],
     },
   ],
 
+  faq: {
+    title: 'Integration questions',
+    defaultOpen: 0,
+    items: [
+      {
+        q: 'Which calendars does Acumeet support?',
+        a: 'Google Calendar and Outlook Calendar (Microsoft 365). Each account connects to one calendar. To switch, reconnect with the other account.',
+      },
+      {
+        q: 'Do I need an administrator to connect a tool?',
+        a: 'Sometimes. Slack may ask for permission to install apps, and Microsoft 365 organisations may need an administrator to approve Acumeet. The setup guides explain what to ask for.',
+      },
+      {
+        q: 'Are action items sent to my task tool automatically?',
+        a: 'Acumeet finds the action items, and the meeting host reviews them first. They then choose the tool and the project or list to send each one to.',
+      },
+      {
+        q: 'Can we keep recordings in our own storage?',
+        a: 'Yes, on enterprise accounts. You can use Amazon S3, Google Cloud Storage or Azure Blob Storage.',
+      },
+      {
+        q: 'Can I disconnect a tool later?',
+        a: 'Yes. Open Integrations in Acumeet and select Disconnect. You can reconnect at any time.',
+      },
+    ],
+  },
+
   cta: {
-    title: 'Have a specific system or workflow in mind?',
-    lead: 'Tell us what your team uses and what you need to connect.',
-    primary: CONTACT('Discuss your integration needs'),
-    secondary: null,
+    title: 'Need a tool that isn’t listed?',
+    lead: 'Tell us what your team uses and what you want to connect.',
+    primary: { label: 'Contact sales', to: ROUTES.contactSales },
+    secondary: { label: 'Contact support', to: ROUTES.support },
   },
 };

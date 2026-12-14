@@ -5,6 +5,7 @@ import Container from '@/components/ui/Container';
 import DotGrid from '@/components/patterns/DotGrid';
 import DuoIcon from '@/modules/11-enterprise/components/DuoIcon';
 import { ROUTES } from '@/constants/routes';
+import { usePageDescription } from '@/hooks/usePageMeta';
 import { cn } from '@/utils/cn';
 import { TINTS } from '../components/HelpCenter';
 import { StillStuck } from '../components/HelpAside';
@@ -27,6 +28,7 @@ export default function HelpCollectionPage() {
   const c = findCollection(collection);
   const [query, setQuery] = useState('');
   const searchId = useId();
+  usePageDescription(c?.lead);
   if (!c) return <Navigate to={ROUTES.helpCenter} replace />;
 
   const dark = c.tint === 'dark';

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import Logo from '@/components/ui/Logo';
+import { usePageTitle } from '@/hooks/usePageMeta';
 import { ROUTES } from '@/constants/routes';
 import { DarkGlows, GridLines, Pill } from '@/modules/17-company/components/primitives';
 import avatar from '@/assets/images/get-started/avatar-rachel-falade.png';
@@ -49,8 +50,8 @@ const SSO =
  * button opens the matching page there.
  */
 export default function SignUpPage() {
+  usePageTitle('Sign up');
   useEffect(() => {
-    document.title = 'Sign up · Acumeet';
     window.scrollTo(0, 0);
   }, []);
   return (

@@ -1,7 +1,8 @@
 import { createBrowserRouter, Outlet } from 'react-router';
 import CookieBanner from '@/components/feedback/CookieBanner';
 import SiteLayout from '@/layouts/SiteLayout';
-import ComingSoon from '@/modules/placeholder/ComingSoon';
+import NotFound from './NotFound';
+import RouteError from './RouteError';
 import { homeRoutes } from '@/modules/01-home';
 import { solutionsRoutes } from '@/modules/02-solutions';
 import { productsRoutes } from '@/modules/03-products';
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
         <CookieBanner />
       </>
     ),
+    errorElement: <RouteError />,
     children: [
       {
         element: <SiteLayout />,
@@ -58,7 +60,7 @@ export const router = createBrowserRouter([
           ...companyRoutes,
           ...getStartedRoutes,
           ...legalRoutes,
-          { path: '*', element: <ComingSoon /> },
+          { path: '*', element: <NotFound /> },
         ],
       },
       signUpRoute,

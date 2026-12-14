@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { usePageDescription } from '@/hooks/usePageMeta';
 import Container from '@/components/ui/Container';
 import { EarlyAccess, GRID_BG } from './code';
 
@@ -26,6 +27,7 @@ function Cta({ to, label, primary }) {
  * (endpoints, code, checks…) on the right.
  */
 export default function DocsHero({ path, eyebrow, title, lead, primary, secondary, panel }) {
+  usePageDescription(lead);
   return (
     <section className="relative overflow-hidden bg-[#f7f7f9]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={GRID_BG} />
@@ -48,9 +50,7 @@ export default function DocsHero({ path, eyebrow, title, lead, primary, secondar
             </span>
             <EarlyAccess />
           </div>
-          <p className="eyebrow">
-            {eyebrow}
-          </p>
+          <p className="eyebrow">{eyebrow}</p>
           <h1 className="text-[38px] font-medium leading-[1.08] tracking-[-1.4px] text-ink-900 sm:text-[48px] lg:text-[56px] lg:leading-[1.04] lg:tracking-[-2.2px]">
             {title}
           </h1>

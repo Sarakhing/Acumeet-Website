@@ -8,7 +8,7 @@ const I = ROUTES.integrationsPage;
  * Slugs match the header mega menu.
  */
 export const INTEGRATIONS = {
-  overview: { title: 'Integration overview', to: I.overview, figma: '48:383883' },
+  overview: { title: 'All integrations', to: I.overview, figma: '48:383883' },
   meetingPlatforms: {
     title: 'Meeting platforms',
     tagline: 'Make meeting knowledge easier to capture and reuse.',
@@ -79,10 +79,10 @@ export const INTEGRATION_KEYS = Object.keys(INTEGRATIONS).filter((k) => k !== 'o
 /** Every "Discuss …" / "Ask about …" / "Request …" action goes to the contact form. */
 export const CONTACT = (label) => ({ label, to: ROUTES.contactSales });
 
-/** Home / Integration Overview / {page}. */
+/** Home / Integrations / {page}. */
 export const intBreadcrumb = (label) => [
   { label: 'Home', to: ROUTES.home },
-  { label: 'Integration overview', to: I.overview },
+  { label: 'Integrations', to: I.overview },
   { label },
 ];
 

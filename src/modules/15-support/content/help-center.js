@@ -42,7 +42,10 @@ export default {
   // No request form on this page, so "submit a request" in search goes to the support form.
   hero: {
     ...overview.hero,
-    extra: h(SupportSearch, { contactHref: `${ROUTES.supportPage.overview}#ticket` }),
+    lead: 'Search our guides and answers, or send a request to the support team.',
+    primary: null,
+    secondary: null,
+    extra: h(SupportSearch, { contactHref: ROUTES.supportPage.ticket }),
   },
 
   sections: [

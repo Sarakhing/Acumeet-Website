@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import HoneypotField from '@/components/ui/HoneypotField';
 import Container from '@/components/ui/Container';
 import DuoIcon from '@/modules/11-enterprise/components/DuoIcon';
 import { trackEvent } from '@/services/analytics';
@@ -65,6 +66,7 @@ async function sendTicket(form, { variant, file }) {
     name: text('name'),
     email: text('email'),
     company: text('company'),
+    extraNote: text('extraNote'),
     subject: text('subject'),
     issueType: text('issue'),
     description: text('description'),
@@ -430,6 +432,7 @@ export default function SupportForm({ variant = 'full', id, title, lead, aside }
       </div>
     ) : (
       <form onSubmit={onSubmit} className={card}>
+        <HoneypotField />
         {panel && (
           <div className="flex flex-col gap-2">
             <h3 className="text-[26px] font-medium tracking-[-0.6px] text-ink-900">{title}</h3>

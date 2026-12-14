@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
+import HoneypotField from '@/components/ui/HoneypotField';
 import { ROUTES } from '@/constants/routes';
 import { sendFormRequest } from '@/services/forms';
 import { cn } from '@/utils/cn';
@@ -176,6 +177,7 @@ function toRequest(form, fields, formId) {
     email: get('email'),
     organisation: get('organisation'),
     role: get('role'),
+    extraNote: get('extraNote'),
     answers: fields.map((f) => ({ label: f.label, value: get(f.name) })).filter((a) => a.value),
   };
 }
@@ -250,6 +252,7 @@ export default function LeadForm({
           {title}
         </h2>
       )}
+      <HoneypotField />
       <div className="grid gap-[18px] sm:grid-cols-2 sm:gap-x-3.5">
         {fields.map((f) => (
           <Field key={f.name} f={f} uid={uid} />

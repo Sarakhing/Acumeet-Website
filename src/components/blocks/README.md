@@ -419,6 +419,7 @@ Figma section "09 · Integrations" (`48:383882`). Module: `src/modules/09-integr
 ### Page
 - `pages/IntegrationsPage.jsx` is a `BlockPage` that adds one Integrations section type:
   - `index` — `components/IntegrationIndex.jsx`. Figma "Index · Find Your Integration": a 48px heading, then 3-up 416×150 link tiles, each with a tinted icon mark, a coloured "↗" and corner rings. The icons are in `assets/images/integrations/ic-*.svg`. `id` is the anchor for the hero's "Explore integrations" button.
+- The overview (`/integrations`) adds `components/ToolOrbit.jsx` (hero logos) and `components/ToolDirectory.jsx` (search, filter, cards). The tools are listed in `content/tools.js`; each one links to its Help Center guide.
 - Builders in `content/integrations.js`:
   - `splits([{ eyebrow?, title, body[], cta, visual }])` — alternating rows. The panels cycle pink rings → blue dots → lilac hairlines → mint waveform → amber rings. Figma's "supporting" lines are plain 17px paragraphs, so they go in `body`.
   - `intCta(title)` — headline, an empty sub-line (non-breaking space) and "Book a demo"
@@ -526,18 +527,10 @@ Figma section "14 · Developers" (`49:155703`). Module: `src/modules/14-develope
 Figma section "15 · Support" (`49:167019`). Module: `src/modules/15-support/`. Routes: `ROUTES.supportPage.<key>`, with slugs that match the mega menu. 15.02 Help Center is the overview, 15.03 Documentation is 13.12 and 15.06 Integration Guides is 14.07, so they have no routes of their own.
 
 ### Page
-- `pages/SupportPage.jsx` is a `BlockPage` that adds:
-  - `index` — the Resources `ResourceIndex` bento, which now takes an optional `title` / `accent`.
-  - `form` — `components/SupportForm.jsx`:
-    - `panel`: "Need a person?" beside a ticket card with issue-type chips and an attachment row.
-    - `full`: stacked fields with an issue-type select.
-    - `status`: ticket reference and work email.
-  - There is no backend yet: submitting validates the fields and shows Figma's confirmation, and nothing is sent.
-- `components/SupportSearch.jsx` — the 15.01 hero search (via the wash hero's new `extra` slot). It opens `/support/faqs?q=…`.
-- `components/SupportCards.jsx` — new mock cards: My tickets, Support by plan (`selected`), Choose a plan, Billing, Invoices, Add-ons and Support ticket (status timeline, `step` 0–3).
-- Builders:
-  - `content/support.js`: the `SUPPORT` catalogue, `statement`, `explorer` (44px heads), `faq(title, items)`, `exploreSupport`, `RELATED`, `cta`, and the card builders.
-  - `content/shared.js`: the support task lists, the "SSO setup ticket" search, summaries and transcript lines.
+- `/support` is the only support page. Every other `/support/*` address redirects (see `index.js`): tickets and contact to `/support#ticket`, ticket status to the pop-up, the rest to `/support`. The Help Center (`/help-center`) is separate and holds the guides.
+- `components/SupportForm.jsx` posts to `server/support.js`, which forwards to Power Automate. Public forms include `HoneypotField` and are checked by `server/spam.js`.
+- `components/SupportSearch.jsx` is the Help Center search.
+- `content/support.js` keeps the builders and mock cards that Pricing reuses.
 
 ### Shared changes
 - `SolutionHero` (wash variant): an `extra` slot above the buttons.

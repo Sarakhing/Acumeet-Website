@@ -1,23 +1,10 @@
 import { ROUTES } from '@/constants/routes';
 
 /**
- * Client-side search over the Support section. The index is built on first use from the same
- * content modules the support routes load (so it adds no extra download beyond those pages):
- * each page (title, eyebrow, lead), its section headings and cards, and every FAQ.
+ * Client-side search for the Help Center. The index is built on first use from the Help Center
+ * overview and every article.
  */
-const S = ROUTES.supportPage;
-const PAGES = [
-  [ROUTES.helpCenter, () => import('./content/help-center')],
-  [S.gettingStarted, () => import('./content/getting-started')],
-  [S.featureGuides, () => import('./content/feature-guides')],
-  [S.administration, () => import('./content/administration')],
-  [S.billing, () => import('./content/billing')],
-  [S.security, () => import('./content/security')],
-  [S.troubleshooting, () => import('./content/troubleshooting')],
-  [S.faqs, () => import('./content/faqs')],
-  [S.contact, () => import('./content/contact')],
-  [S.raiseTicket, () => import('./content/raise-ticket')],
-];
+const PAGES = [[ROUTES.helpCenter, () => import('./content/help-center')]];
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const join = (...parts) => parts.map(str).filter(Boolean).join(' ');

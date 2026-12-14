@@ -1,6 +1,9 @@
 import { ROUTES } from './routes';
 
-export const NAV_SECONDARY = [{ label: 'Pricing', to: ROUTES.pricing }];
+export const NAV_SECONDARY = [
+  { label: 'Integrations', to: ROUTES.integrations },
+  { label: 'Pricing', to: ROUTES.pricing },
+];
 
 /** Footer — Figma "Footer" (19:15204). */
 export const FOOTER_CONTACT = [
@@ -23,6 +26,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Action item management', to: `${ROUTES.products}/action-item-management` },
       { label: 'Atlas', to: `${ROUTES.products}/atlas` },
       { label: 'Meeting intelligence', to: `${ROUTES.products}/meeting-intelligence` },
+      { label: 'Integrations', to: ROUTES.integrations },
       { label: 'Product overview', to: ROUTES.products },
     ],
   },

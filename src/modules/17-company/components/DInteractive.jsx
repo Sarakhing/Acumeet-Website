@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
+import HoneypotField from '@/components/ui/HoneypotField';
 import Container from '@/components/ui/Container';
 import DuoIcon from '@/modules/11-enterprise/components/DuoIcon';
 import { ROUTES } from '@/constants/routes';
@@ -99,7 +100,7 @@ const INPUT =
 async function sendContact(form, topic) {
   const data = new FormData(form);
   const get = (name) => String(data.get(name) ?? '').trim();
-  const contact = { name: get('name'), email: get('email') };
+  const contact = { name: get('name'), email: get('email'), extraNote: get('extraNote') };
   const message = get('message');
   if (topic === 'Support') {
     return sendSupportRequest({
@@ -174,6 +175,7 @@ export function ContactForm() {
         else setFailed(true);
       }}
     >
+      <HoneypotField />
       <div className="grid gap-[18px] sm:grid-cols-2 sm:gap-3.5">
         <label className="flex flex-col gap-2">
           <span className={label}>Name</span>

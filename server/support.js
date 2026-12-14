@@ -13,6 +13,7 @@
  */
 
 import { FORMS, formEmails } from './formEmails.js';
+import { spamReason } from './spam.js';
 
 /** Largest request body accepted (Vercel caps function bodies at 4.5 MB). */
 export const MAX_BODY = 4.4 * 1024 * 1024;
@@ -64,6 +65,11 @@ export async function handleTicket(request, env) {
   if (!env.SUPPORT_TICKET_URL) return json(500, { message: 'Support form is not configured' });
   const { body, error } = await readJson(request);
   if (error) return error;
+  const spam = spamReason(request, body);
+  if (spam) {
+    console.warn('Form refused:', spam);
+    return json(400, { message: 'We could not accept this request' });
+  }
 
   const payload = {
     source: 'acumeet-website',
@@ -117,6 +123,11 @@ export async function handleFormRequest(request, env) {
   if (!env.FORM_REQUEST_URL) return json(500, { message: 'Forms are not configured' });
   const { body, error } = await readJson(request);
   if (error) return error;
+  const spam = spamReason(request, body);
+  if (spam) {
+    console.warn('Form refused:', spam);
+    return json(400, { message: 'We could not accept this request' });
+  }
 
   const form = str(body.form, 60);
   if (!Object.hasOwn(FORMS, form)) return json(400, { message: 'Unknown form' });
