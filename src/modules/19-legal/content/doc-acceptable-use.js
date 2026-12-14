@@ -1,7 +1,7 @@
 /** 19.05 · Acceptable Use Policy document (Figma 67:74315), verbatim. Format: see doc-privacy.js. */
 export default {
   title: 'Acceptable Use Policy',
-  meta: 'Effective date: [DD Month YYYY]',
+  meta: 'Effective date: 1 January 2026 | Last updated: 14 December 2026',
   body: `This Acceptable Use Policy (AUP) applies to all customers, administrators and users of Acumeet AI and supplements the Terms.
 
 ## 5.1 Lawful and authorised use
@@ -32,5 +32,5 @@ Do not rely on AI-generated content as the sole basis for decisions that materia
 Acumeet may investigate suspected violations and may remove content, restrict features, suspend accounts or terminate access where reasonably necessary to protect users, the Services, third parties or comply with law. Where practicable, Acumeet will provide notice and an opportunity to remedy. Acumeet may preserve relevant records and disclose information where legally required or reasonably necessary to investigate security or unlawful activity.
 
 ## 5.7 Reporting
-Report suspected misuse or security concerns to [security email] or [privacy email]. General contact: info@acumeet.ai.`,
+Report suspected misuse or security concerns to info@acumeet.ai.`,
 };

@@ -1,7 +1,7 @@
 import { ROUTES } from '@/constants/routes';
 import { coBreadcrumb } from './company';
 
-/** 17.07 · Careers (Figma 49:188763). "[careers email]" is Figma placeholder text. */
+/** 17.07 · Careers (Figma 49:188763). */
 export default {
   breadcrumb: coBreadcrumb('Careers'),
   sections: [
@@ -44,7 +44,7 @@ export default {
       teams: ['All teams', 'Engineering', 'Product & design', 'Go-to-market'],
       empty: {
         title: 'There are no open roles listed right now',
-        body: 'Interested in working with us? Send your CV and a short note to [careers email]. We will keep it on file for future roles.',
+        body: 'Interested in working with us? Send your CV and a short note to info@acumeet.ai. We will keep it on file for future roles.',
         cta: { label: 'Contact us', to: ROUTES.companyPage.contact },
       },
     },

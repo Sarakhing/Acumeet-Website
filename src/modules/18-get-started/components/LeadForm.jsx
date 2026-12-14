@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { ROUTES } from '@/constants/routes';
-import { trackEvent } from '@/services/analytics';
+import { sendFormRequest } from '@/services/forms';
 import { cn } from '@/utils/cn';
 
 export const INPUT =
@@ -164,50 +164,28 @@ export const INDUSTRY = {
   placeholder: 'Select your industry',
 };
 
-/**
- * Posts a form's answers to /api/form-request, which emails the requester and the team. Waits up
- * to 8s (keepalive, so a redirect right after doesn't cut it off). Returns true when it was sent.
- */
-async function sendFormRequest(form, { fields, formId, formTitle, booking }) {
+/** Turns a submitted form into the request body: the answers as labelled rows plus the contact. */
+function toRequest(form, fields, formId) {
   const data = new FormData(form);
-  const value = (f) => data.getAll(f.name).map(String).join(', ').trim();
-  const answers = fields.map((f) => ({ label: f.label, value: value(f) })).filter((a) => a.value);
-  const get = (name) => String(data.get(name) ?? '').trim();
-  try {
-    const res = await fetch('/api/form-request', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        form: formId,
-        formTitle,
-        page: window.location.href,
-        booking,
-        bookingUrl: booking ? ROUTES.bookings : undefined,
-        name: get('name'),
-        firstName: get('firstName'),
-        lastName: get('lastName'),
-        email: get('email'),
-        organisation: get('organisation'),
-        role: get('role'),
-        answers,
-      }),
-      keepalive: true,
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) console.warn('Form request was not sent', res.status);
-    return res.ok;
-  } catch (err) {
-    console.warn('Form request was not sent', err);
-    return false;
-  }
+  const get = (name) => data.getAll(name).map(String).join(', ').trim();
+  return {
+    form: formId,
+    name: get('name'),
+    firstName: get('firstName'),
+    lastName: get('lastName'),
+    email: get('email'),
+    organisation: get('organisation'),
+    role: get('role'),
+    answers: fields.map((f) => ({ label: f.label, value: get(f.name) })).filter((a) => a.value),
+  };
 }
 
 /**
  * Figma "GS · Form · …" (18.03–18.07): an optional 22px title, a two-column field grid (`half`
  * fields pair up), chips (multi-select), textareas, a full-width blue submit and the privacy
  * note; State=Submitted shows a tick, the `thanks` line and "← Back to form".
- * Every form posts its answers to /api/form-request, which emails the requester and the team.
- * `booking` forms (demo requests) then send the visitor to Microsoft Bookings to pick a time, even
+ * Every form posts its answers to /api/form-request, which emails the visitor a copy and
+ * notifies the team. `booking` forms (demo requests) then send the visitor to Microsoft Bookings to pick a time, even
  * if the request failed, so a visitor is never stuck. Other forms show the confirmation, or an
  * error with the contact email if the request couldn't be sent.
  * fields: [{ name, label, type?: text|email|textarea|select|chips, placeholder, half?, optional?, options? }]
@@ -260,8 +238,7 @@ export default function LeadForm({
         if (!form.checkValidity()) return;
         setSending(true);
         setFailed(false);
-        const ok = await sendFormRequest(form, { fields, formId, formTitle: submit, booking });
-        if (ok) trackEvent('generate_lead', { form_name: formId });
+        const ok = await sendFormRequest(toRequest(form, fields, formId));
         if (booking) return window.location.assign(ROUTES.bookings);
         setSending(false);
         if (ok) setSent(true);

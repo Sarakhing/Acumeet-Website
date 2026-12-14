@@ -36,11 +36,11 @@ export default function CookieBanner() {
     >
       <div className="flex flex-col gap-2">
         <h2 id="cookie-title" className="text-heading-4 text-ink-900">
-          Cookies on Acumeet
+          We value your privacy
         </h2>
         <p className="text-body-sm text-ink-700">
-          We’d like to use Google Analytics cookies to see how visitors use our website and improve
-          it. They stay off unless you accept. Read our{' '}
+          We use cookies and similar technologies to operate our website, improve performance, and
+          understand how it is used. Read our{' '}
           <Link to={ROUTES.legal.cookies} className="text-brand-blue underline">
             Cookie policy
           </Link>

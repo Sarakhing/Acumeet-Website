@@ -1,7 +1,7 @@
 /** 19.02 · Master Terms and Conditions document (Figma 67:73741), verbatim. Format: see doc-privacy.js. */
 export default {
   title: 'Master Terms and Conditions',
-  meta: 'Effective date: [DD Month YYYY] | Last updated: [DD Month YYYY]',
+  meta: 'Effective date: 1 January 2026 | Last updated: 14 December 2026',
   body: `These Master Terms and Conditions (Terms) govern access to and use of the Acumeet website, applications, APIs, integrations and related services (Services) supplied by Acumeet AI Technologies Limited, a company incorporated in Nigeria, of 1 Bosun Adekoya Street, Oniru, Lekki Phase 1, Lagos State, Nigeria (Acumeet, we, us or our).
 
 ## 1.1 Acceptance and authority
@@ -78,8 +78,8 @@ The Agreement and any non-contractual obligations arising from it are governed b
 For global enterprise deals, counsel should consider whether international arbitration seated in Lagos, under the Arbitration and Mediation Act 2023, would be commercially preferable to court litigation. Do not insert an arbitration clause unless the parties agree the institution/rules, seat, language, number of arbitrators and interim-relief mechanics.
 
 ## 1.20 General
-The Agreement is the entire agreement on its subject matter and supersedes prior proposals. Amendments must be in writing and accepted by authorised representatives, except for policy updates permitted by these Terms. If a provision is invalid, the remaining provisions remain effective. A failure to enforce is not a waiver. The Customer may not assign the Agreement without Acumeet’s prior written consent, except to an affiliate or successor in a merger or sale of substantially all relevant assets, with notice and assumption of obligations. Acumeet may assign to an affiliate or successor. The parties are independent contractors. No third party has rights under the Agreement except an indemnified person expressly protected under the indemnity clause. Notices must be sent to the business/legal contacts stated in the Order Form, and notices to Acumeet to [legal notice email] and its registered office.
+The Agreement is the entire agreement on its subject matter and supersedes prior proposals. Amendments must be in writing and accepted by authorised representatives, except for policy updates permitted by these Terms. If a provision is invalid, the remaining provisions remain effective. A failure to enforce is not a waiver. The Customer may not assign the Agreement without Acumeet’s prior written consent, except to an affiliate or successor in a merger or sale of substantially all relevant assets, with notice and assumption of obligations. Acumeet may assign to an affiliate or successor. The parties are independent contractors. No third party has rights under the Agreement except an indemnified person expressly protected under the indemnity clause. Notices must be sent to the business/legal contacts stated in the Order Form, and notices to Acumeet to info@acumeet.ai and its registered office.
 
 ## 1.21 Contact
-Acumeet AI Technologies Limited, 1 Bosun Adekoya Street, Oniru, Lekki Phase 1, Lagos State, Nigeria. General contact: info@acumeet.ai. Legal notices: [insert monitored legal notice email].`,
+Acumeet AI Technologies Limited, 1 Bosun Adekoya Street, Oniru, Lekki Phase 1, Lagos State, Nigeria. General contact and legal notices: info@acumeet.ai.`,
 };

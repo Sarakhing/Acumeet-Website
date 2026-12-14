@@ -1,7 +1,7 @@
 /** 19.06 · Security Policy document (Figma 67:74439), verbatim. Format: see doc-privacy.js. */
 export default {
   title: 'Security Policy',
-  meta: 'Effective date: [DD Month YYYY] | Last reviewed: [DD Month YYYY]',
+  meta: 'Effective date: 1 January 2026 | Last updated: 14 December 2026',
   body: `Acumeet AI Technologies Limited maintains a security programme designed to protect the confidentiality, integrity and availability of the Acumeet Services and Customer Data. This policy summarises the programme at a high level and does not replace a signed security schedule, DPA or customer-specific commitment.
 
 ## 6.1 Governance and risk management
@@ -26,8 +26,8 @@ Data is retained according to product configuration, customer instructions, cont
 Acumeet is responsible for the security controls within its environment and contractual scope. Customers are responsible for secure endpoints, user credentials, administrator permissions, meeting participant notices, their integrations and third-party accounts, lawful instructions, and configuration choices under their control.
 
 ## 6.8 Vulnerability reporting
-Security researchers and customers should report suspected vulnerabilities to [security email]. Do not access, alter, download or disclose data without permission, and do not conduct destructive testing. Acumeet will review reports and respond according to severity and available information.
+Security researchers and customers should report suspected vulnerabilities to info@acumeet.ai. Do not access, alter, download or disclose data without permission, and do not conduct destructive testing. Acumeet will review reports and respond according to severity and available information.
 
 ## 6.9 Assurance reports
-Customers may request available security documentation through [security contact], subject to confidentiality and appropriate access controls. The prior SOC 2 report supplied for drafting was marked as a draft and contained placeholder date/signature fields. Acumeet must not state that it holds a final SOC 2 Type 1 report or publish a report until the final auditor-issued document and permitted distribution terms are confirmed.`,
+Customers may request available security documentation through info@acumeet.ai, subject to confidentiality and appropriate access controls. The prior SOC 2 report supplied for drafting was marked as a draft and contained placeholder date/signature fields. Acumeet must not state that it holds a final SOC 2 Type 1 report or publish a report until the final auditor-issued document and permitted distribution terms are confirmed.`,
 };

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import Container from '@/components/ui/Container';
 import DuoIcon from '@/modules/11-enterprise/components/DuoIcon';
 import { ROUTES } from '@/constants/routes';
+import { sendFormRequest, sendSupportRequest } from '@/services/forms';
 import { cn } from '@/utils/cn';
 import { DTitle } from './DSections';
 import { ArrowLink, CornerRings, DButton, Overline, Pill, tint } from './primitives';
@@ -92,12 +93,44 @@ const INPUT =
 /**
  * Figma "Company · Form · Contact" (49:177469): name, work email, organisation, topic chips,
  * message, "Contact Acumeet" and a privacy note; State=Submitted shows a tick, thanks and
- * "← Back to form". There is no backend yet: submitting validates and shows the confirmation.
+ * "← Back to form". "Support" raises a support ticket; every other topic goes to the team by email
+ * with a copy to the visitor.
  */
+async function sendContact(form, topic) {
+  const data = new FormData(form);
+  const get = (name) => String(data.get(name) ?? '').trim();
+  const contact = { name: get('name'), email: get('email') };
+  const message = get('message');
+  if (topic === 'Support') {
+    return sendSupportRequest({
+      ...contact,
+      form: 'company-contact',
+      company: get('organisation'),
+      subject: 'Support request from the contact page',
+      issueType: 'Other',
+      description: message,
+    });
+  }
+  return sendFormRequest({
+    ...contact,
+    form: 'contact',
+    organisation: get('organisation'),
+    answers: [
+      { label: 'Name', value: contact.name },
+      { label: 'Work email', value: contact.email },
+      { label: 'Organisation', value: get('organisation') },
+      { label: 'What are you exploring?', value: topic },
+      { label: 'Message', value: message },
+    ].filter((a) => a.value),
+  });
+}
+
 export function ContactForm() {
   const uid = useId();
   const [topic, setTopic] = useState(TOPICS[0]);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const f = (name) => `${uid}-${name}`;
   const card =
     'rounded-[24px] border border-[#e7e7ee] bg-surface-white p-6 shadow-[0_24px_60px_-30px_rgba(11,11,18,0.18)] sm:p-8';
@@ -129,9 +162,16 @@ export function ContactForm() {
   return (
     <form
       className={cn(card, 'flex flex-col gap-[18px]')}
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (e.currentTarget.checkValidity()) setSent(true);
+        const form = e.currentTarget;
+        if (!form.checkValidity()) return;
+        setSending(true);
+        setFailed(false);
+        const ok = await sendContact(form, topic);
+        setSending(false);
+        if (ok) setSent(true);
+        else setFailed(true);
       }}
     >
       <div className="grid gap-[18px] sm:grid-cols-2 sm:gap-3.5">
@@ -206,10 +246,20 @@ export function ContactForm() {
       </label>
       <button
         type="submit"
-        className="rounded-[12px] bg-brand-blue px-5 py-[15px] text-[15px] leading-5 font-medium text-white transition-colors hover:bg-[#0052db]"
+        disabled={sending}
+        className="rounded-[12px] bg-brand-blue px-5 py-[15px] text-[15px] leading-5 font-medium text-white transition-colors hover:bg-[#0052db] disabled:cursor-wait disabled:opacity-70"
       >
-        Contact Acumeet
+        {sending ? 'Sending…' : 'Contact Acumeet'}
       </button>
+      {failed && (
+        <p role="alert" className="-mt-1 text-[13px] leading-[1.5] text-[#c0262d]">
+          We couldn’t send your message. Please try again, or email us at{' '}
+          <a href="mailto:info@acumeet.ai" className="font-medium underline">
+            info@acumeet.ai
+          </a>
+          .
+        </p>
+      )}
       <p className="text-[12px] leading-[1.5] text-[#8b90a3]">
         We will use your details to respond to your request. See our{' '}
         <Link to={ROUTES.legal.privacy} className="underline hover:text-[#0b0b12]">

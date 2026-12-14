@@ -3,7 +3,7 @@
  * /api/support/*, and these handlers forward to the flows using URLs read from server-only env vars
  * (no VITE_ prefix, so Vite never bundles them):
  *
- *   SUPPORT_TICKET_URL  "Raise a ticket" flow (support forms)
+ *   SUPPORT_TICKET_URL  "Raise a ticket" flow (support forms, and "Support" on the contact form)
  *   TICKET_STATUS_URL   "Ticket status" flow (Check ticket status modal)
  *   FORM_REQUEST_URL    "Website form request" flow (every Get Started form: demos, PoC, contact
  *                       sales, contact enterprise): emails the requester and notifies the team
@@ -11,6 +11,8 @@
  * Handlers use only the web-standard Request/Response, so they run on Vercel functions (api/),
  * the Vite dev/preview server (vite.config.js), or any other host that speaks fetch.
  */
+
+import { FORMS, formEmails } from './formEmails.js';
 
 /** Largest request body accepted (Vercel caps function bodies at 4.5 MB). */
 export const MAX_BODY = 4.4 * 1024 * 1024;
@@ -107,26 +109,25 @@ export async function handleTicketStatus(request, env) {
 }
 
 /**
- * POST /api/form-request: a Get Started form was submitted (Book a demo, Enterprise demo, PoC,
- * Contact sales, Contact enterprise). Forwards every answer so the flow can email the requester
- * and the team. `booking` forms then send the visitor to Microsoft Bookings (`bookingUrl`) to pick
- * a time. `answers` is [{ label, value }] in form order.
+ * POST /api/form-request: a sales or contact form was submitted (see FORMS in formEmails.js).
+ * Forwards the answers plus two ready-to-send emails: `emails.requester` (a copy for the visitor)
+ * and `emails.team` (the notification). `answers` is [{ label, value }] in form order.
  */
 export async function handleFormRequest(request, env) {
   if (!env.FORM_REQUEST_URL) return json(500, { message: 'Forms are not configured' });
   const { body, error } = await readJson(request);
   if (error) return error;
 
+  const form = str(body.form, 60);
+  if (!Object.hasOwn(FORMS, form)) return json(400, { message: 'Unknown form' });
   const firstName = str(body.firstName, 100);
   const lastName = str(body.lastName, 100);
   const payload = {
     source: 'acumeet-website',
-    form: str(body.form, 60),
-    formTitle: str(body.formTitle, 120),
+    form,
+    formTitle: FORMS[form].title,
     page: str(body.page, 300),
     submittedAt: new Date().toISOString(),
-    booking: body.booking === true,
-    bookingUrl: body.booking === true ? str(body.bookingUrl, 500) : '',
     name: str(body.name, 200) || `${firstName} ${lastName}`.trim(),
     firstName,
     lastName,
@@ -141,7 +142,7 @@ export async function handleFormRequest(request, env) {
   if (!payload.name || !EMAIL.test(payload.email)) {
     return json(400, { message: 'Please fill in your name and work email' });
   }
-  return forward(env.FORM_REQUEST_URL, payload);
+  return forward(env.FORM_REQUEST_URL, { ...payload, emails: formEmails(payload) });
 }
 
 /** Path → handler, shared by the Vercel functions and the Vite middleware. */

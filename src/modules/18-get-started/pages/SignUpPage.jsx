@@ -1,10 +1,9 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router';
 import Logo from '@/components/ui/Logo';
 import { ROUTES } from '@/constants/routes';
 import { DarkGlows, GridLines, Pill } from '@/modules/17-company/components/primitives';
 import avatar from '@/assets/images/get-started/avatar-rachel-falade.png';
-import { INPUT } from '../components/LeadForm';
 
 function GoogleMark() {
   return (
@@ -46,19 +45,14 @@ const SSO =
 /**
  * Figma 18.02 · Sign Up (49:196074): a standalone split page without the site nav — the
  * account form (Google / Microsoft SSO, work email, legal note) on the left, a dark value
- * panel with a testimonial on the right (hidden below lg). Sign-in and SSO are not wired yet:
- * the SSO buttons and the email form only show a confirmation note.
+ * panel with a testimonial on the right (hidden below lg). Accounts live in the app, so every
+ * button opens the matching page there.
  */
 export default function SignUpPage() {
-  const id = useId();
-  const [note, setNote] = useState('');
   useEffect(() => {
     document.title = 'Sign up · Acumeet';
     window.scrollTo(0, 0);
   }, []);
-  const sso = (provider) => () =>
-    setNote(`${provider} sign-up is coming soon. Use your work email for now.`);
-
   return (
     <main className="grid min-h-screen bg-surface-white lg:grid-cols-[760fr_680fr]">
       <div className="flex flex-col px-5 pt-8 pb-10 sm:px-8 lg:px-20 lg:pt-10">
@@ -66,9 +60,9 @@ export default function SignUpPage() {
           <Logo />
           <p className="text-[14px] text-[#4f5566]">
             Already have an account?{' '}
-            <Link to={ROUTES.signIn} className="font-medium text-brand-blue hover:underline">
+            <a href={ROUTES.appGetStarted} className="font-medium text-brand-blue hover:underline">
               Sign in
-            </Link>
+            </a>
           </p>
         </div>
 
@@ -82,14 +76,14 @@ export default function SignUpPage() {
           </p>
 
           <div className="mt-8 flex flex-col gap-2.5">
-            <button type="button" className={SSO} onClick={sso('Google')}>
+            <a href={ROUTES.appSignUp} className={SSO}>
               <GoogleMark />
               Continue with Google
-            </button>
-            <button type="button" className={SSO} onClick={sso('Microsoft')}>
+            </a>
+            <a href={ROUTES.appSignUp} className={SSO}>
               <MicrosoftMark />
               Continue with Microsoft
-            </button>
+            </a>
           </div>
           <Link
             to={ROUTES.trustCenter}
@@ -104,46 +98,17 @@ export default function SignUpPage() {
             <span className="h-px flex-1 bg-[#e7e7ee]" />
           </div>
 
-          <form
-            className="flex flex-col gap-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (e.currentTarget.checkValidity())
-                setNote('Thanks. We will email you a link to finish creating your account.');
-            }}
+          <a
+            href={ROUTES.appLogin}
+            className="rounded-full bg-brand-blue px-5 py-[14px] text-center text-[15px] leading-5 font-medium text-white transition-colors hover:bg-[#0052db]"
           >
-            <label htmlFor={`${id}-email`} className="flex flex-col gap-2">
-              <span className="text-[13px] font-medium text-[#0b0b12]">Work email</span>
-              <input
-                id={`${id}-email`}
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="you@company.com"
-                className={INPUT}
-              />
-            </label>
-            <button
-              type="submit"
-              className="rounded-full bg-brand-blue px-5 py-[14px] text-[15px] leading-5 font-medium text-white transition-colors hover:bg-[#0052db]"
-            >
-              Create an account with email
-            </button>
-          </form>
-          {note && (
-            <p
-              role="status"
-              className="rounded-[12px] bg-[#eef4ff] px-4 py-3 text-[14px] text-[#0b0b12]"
-            >
-              {note}
-            </p>
-          )}
+            Continue with email
+          </a>
           <p className="text-center text-[14px] text-[#4f5566]">
             Already have an account?{' '}
-            <Link to={ROUTES.signIn} className="font-medium text-brand-blue hover:underline">
+            <a href={ROUTES.appGetStarted} className="font-medium text-brand-blue hover:underline">
               Sign in
-            </Link>
+            </a>
           </p>
           <p className="text-[12px] leading-[1.6] text-[#8b90a3]">
             By creating an account, you agree to the{' '}
