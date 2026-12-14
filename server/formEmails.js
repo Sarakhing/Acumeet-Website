@@ -4,8 +4,9 @@
  * send what it receives (one "Send an email" step each).
  */
 
-/** Where form notifications go. */
-export const TEAM_EMAIL = 'info@acumeet.ai';
+/** Where form notifications go: sales forms to sales, the general contact form to info. */
+const SALES_EMAIL = 'sales@acumeet.ai';
+const INFO_EMAIL = 'info@acumeet.ai';
 
 /** Microsoft Bookings page for demos. Keep in step with ROUTES.bookings in src/constants/routes.js. */
 const BOOKINGS_URL =
@@ -17,12 +18,16 @@ const BOOKINGS_URL =
  * whoever calls the endpoint beyond their own answers.
  */
 export const FORMS = {
-  'book-demo': { title: 'Demo request', bookingUrl: BOOKINGS_URL },
-  'enterprise-demo': { title: 'Enterprise demo request', bookingUrl: BOOKINGS_URL },
-  poc: { title: 'Proof of concept request' },
-  'contact-sales': { title: 'Sales enquiry' },
-  'contact-enterprise': { title: 'Enterprise enquiry' },
-  contact: { title: 'Website enquiry' },
+  'book-demo': { title: 'Demo request', team: SALES_EMAIL, bookingUrl: BOOKINGS_URL },
+  'enterprise-demo': {
+    title: 'Enterprise demo request',
+    team: SALES_EMAIL,
+    bookingUrl: BOOKINGS_URL,
+  },
+  poc: { title: 'Proof of concept request', team: SALES_EMAIL },
+  'contact-sales': { title: 'Sales enquiry', team: SALES_EMAIL },
+  'contact-enterprise': { title: 'Enterprise enquiry', team: SALES_EMAIL },
+  contact: { title: 'Website enquiry', team: INFO_EMAIL },
 };
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -42,21 +47,21 @@ const layout = (body) =>
 
 /** Returns { requester, team }, each { to, replyTo, subject, html }. */
 export function formEmails({ form, name, firstName, email, organisation, page, answers }) {
-  const { title, bookingUrl } = FORMS[form];
+  const { title, team, bookingUrl } = FORMS[form];
   const booking = bookingUrl
     ? `<p>If you haven’t picked a date and time yet, you can <a href="${bookingUrl}" style="color:#0060ff">choose one here</a>.</p>`
     : '';
   return {
     requester: {
       to: email,
-      replyTo: TEAM_EMAIL,
+      replyTo: team,
       subject: `We’ve received your ${title[0].toLowerCase()}${title.slice(1)}`,
       html: layout(
         `<p>Hi ${esc(firstName || name.split(' ')[0])},</p><p>Thanks for contacting Acumeet. We’ve received your details and our team will be in touch.</p>${booking}<p>Here’s a copy of what you sent us:</p>${answersTable(answers)}<p>Something to add or correct? Just reply to this email.</p><p>The Acumeet team</p>`,
       ),
     },
     team: {
-      to: TEAM_EMAIL,
+      to: team,
       replyTo: email,
       subject: oneLine(`${title}: ${name}${organisation ? `, ${organisation}` : ''}`),
       html: layout(

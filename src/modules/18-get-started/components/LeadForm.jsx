@@ -265,8 +265,8 @@ export default function LeadForm({
       {failed && (
         <p role="alert" className="-mt-1 text-[13px] leading-[1.5] text-[#c0262d]">
           We couldn’t send your {noun}. Please try again, or email us at{' '}
-          <a href="mailto:info@acumeet.ai" className="font-medium underline">
-            info@acumeet.ai
+          <a href="mailto:sales@acumeet.ai" className="font-medium underline">
+            sales@acumeet.ai
           </a>
           .
         </p>
