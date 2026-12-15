@@ -250,7 +250,8 @@ export const ROUTES = {
   bookDemo: '/get-started/book-a-demo',
   contactSales: '/get-started/contact-sales',
   // Web app entry points (external). Nav CTAs link straight to the app.
-  appLogin: 'https://app.acumeet.ai/signup-email',
+  appLogin: 'https://app.acumeet.ai/signin', // Login and every "Sign in" link
+  appSignUpEmail: 'https://app.acumeet.ai/signup-email',
   appGetStarted: 'https://app.acumeet.ai/',
   appSignUp: 'https://app.acumeet.ai/signup', // Google, Microsoft and Slack sign-up
   // Legal pages (Figma "19 · Legal").

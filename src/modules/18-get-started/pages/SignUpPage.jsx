@@ -61,7 +61,7 @@ export default function SignUpPage() {
           <Logo />
           <p className="text-[14px] text-[#4f5566]">
             Already have an account?{' '}
-            <a href={ROUTES.appGetStarted} className="font-medium text-brand-blue hover:underline">
+            <a href={ROUTES.appLogin} className="font-medium text-brand-blue hover:underline">
               Sign in
             </a>
           </p>
@@ -100,14 +100,14 @@ export default function SignUpPage() {
           </div>
 
           <a
-            href={ROUTES.appLogin}
+            href={ROUTES.appSignUpEmail}
             className="rounded-full bg-brand-blue px-5 py-[14px] text-center text-[15px] leading-5 font-medium text-white transition-colors hover:bg-[#0052db]"
           >
             Continue with email
           </a>
           <p className="text-center text-[14px] text-[#4f5566]">
             Already have an account?{' '}
-            <a href={ROUTES.appGetStarted} className="font-medium text-brand-blue hover:underline">
+            <a href={ROUTES.appLogin} className="font-medium text-brand-blue hover:underline">
               Sign in
             </a>
           </p>

@@ -5,9 +5,10 @@
  *
  *   SUPPORT_TICKET_URL  "Raise a ticket" flow (support forms, and "Support" on the contact form)
  *   TICKET_STATUS_URL   "Ticket status" flow (Check ticket status modal)
- *   FORM_BOOK_DEMO_URL, FORM_ENTERPRISE_DEMO_URL, FORM_POC_URL
+ *   FORM_BOOK_DEMO_URL, FORM_ENTERPRISE_DEMO_URL, FORM_POC_URL,
+ *   FORM_CONTACT_SALES_URL, FORM_CONTACT_ENTERPRISE_URL
  *                       one flow each for those forms: emails the requester and notifies the team
- *   FORM_REQUEST_URL    the same for every other form (contact sales, contact enterprise, contact)
+ *   FORM_REQUEST_URL    the same for every other form (the general contact form)
  *
  * Handlers use only the web-standard Request/Response, so they run on Vercel functions (api/),
  * the Vite dev/preview server (vite.config.js), or any other host that speaks fetch.
