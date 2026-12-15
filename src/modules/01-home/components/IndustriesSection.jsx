@@ -105,9 +105,9 @@ export default function IndustriesSection() {
             Meeting intelligence for industries where every decision matters
           </h2>
           <p className="max-w-[820px] text-[16px] leading-[1.5] text-[#4f5566] sm:text-[17px]">
-            Acumeet AI helps financial services, banking, insurance and regulated organisations turn critical
+            Acumeet AI helps investment banks, banks, insurers and regulated organisations turn critical
             meeting discussions into searchable records, clear decisions and assigned actions, with controls to
-            protect sensitive information
+            protect sensitive information.
           </p>
         </div>
 

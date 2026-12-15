@@ -6,23 +6,25 @@ import CapabilitiesSection from '../components/CapabilitiesSection';
 import SecuritySection from '../components/SecuritySection';
 import HowItWorksSection from '../components/HowItWorksSection';
 import IndustriesSection from '../components/IndustriesSection';
-import RiskAssessmentSection from '../components/RiskAssessmentSection';
+import MeetingCostSection from '../components/MeetingCostSection';
 import IntegrationsSection from '../components/IntegrationsSection';
 import PricingTeaser from '../components/PricingTeaser';
 import InPracticeSection from '../components/InPracticeSection';
 import ResourcesSection from '../components/ResourcesSection';
+import AssessmentPopup from '../components/AssessmentPopup';
 
 /** Figma "01 · Home — v2" (46:8421). Section order follows the Figma frame. */
 export default function HomePage() {
   return (
     <>
+      <AssessmentPopup />
       <HeroSection />
       <CustomerLogos />
       <CapabilitiesSection />
       <SecuritySection />
       <HowItWorksSection />
       <IndustriesSection />
-      <RiskAssessmentSection />
+      <MeetingCostSection />
       <IntegrationsSection />
       <PricingTeaser />
       <InPracticeSection />

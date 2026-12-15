@@ -6,7 +6,7 @@ import avatarFour from '@/assets/images/home/industries-avatar-4.jpg';
 
 /**
  * Content for Figma "Industries / Interactive" (46:10376) — one entry per
- * variant: Financial services (46:10377), Banking (46:10472),
+ * variant: Investment banking (was Financial services, 46:10377), Banking (46:10472),
  * Insurance (46:10567), Regulated enterprises (46:10662).
  */
 
@@ -21,25 +21,26 @@ const OWNERS = {
 
 export const INDUSTRIES = [
   {
-    id: 'financial-services',
-    label: 'Financial services',
+    id: 'investment-banking',
+    label: 'Investment banking',
     panelBg: 'bg-tint-magenta',
-    description: 'Capture investment discussions, approvals and risk reviews in a searchable meeting record.',
+    description:
+      'Keep a clear record of deal committee decisions, mandate approvals and conflicts checks, with client and deal details protected.',
     cta: 'Explore financial services',
-    to: `${ROUTES.industries}/financial-services`,
+    to: ROUTES.industry.financialServices,
     meeting: {
-      title: 'Investment committee',
+      title: 'Deal committee',
       meta: '18 Sep, 9 participants',
       rows: [
-        { decision: 'Approve Q4 fixed-income allocation', owner: OWNERS.blue, time: '00:12:40', status: 'approved' },
-        { decision: 'Review counterparty exposure', owner: OWNERS.magenta, time: '00:27:05', status: 'review' },
-        { decision: 'Update risk appetite statement', owner: OWNERS.green, time: '00:48:22', status: 'open' },
+        { decision: 'Sell-side mandate, Kestrel', owner: OWNERS.blue, time: '00:12:40', status: 'approved' },
+        { decision: 'Bond issue pricing range', owner: OWNERS.magenta, time: '00:27:05', status: 'review' },
+        { decision: 'Conflicts check, Harbour IPO', owner: OWNERS.green, time: '00:48:22', status: 'open' },
       ],
       record: {
         participants: '9',
         duration: '64 min',
-        redacted: '3',
-        note: 'Atlas: “Which allocations were approved this quarter?”',
+        redacted: '5',
+        note: 'Client names and deal terms masked in the record.',
       },
     },
   },
