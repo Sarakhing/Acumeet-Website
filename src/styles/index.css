@@ -287,3 +287,11 @@
 .wp-content > :first-child {
   margin-top: 1.5rem;
 }
+
+
+/* Home security section: the hairline that traces towards the next marker. */
+@keyframes dial-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
