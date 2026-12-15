@@ -5,6 +5,7 @@ import Footer from '@/components/navigation/Footer';
 import { useCanonical } from '@/hooks/usePageMeta';
 import ScrollReveal from '@/components/motion/ScrollReveal';
 import { TICKET_STATUS_HASH } from '@/modules/15-support/components/ticketStatus';
+import { trackCameFrom } from '@/components/navigation/cameFrom';
 
 const TicketStatusModal = lazy(() => import('@/modules/15-support/components/TicketStatusModal'));
 
@@ -54,6 +55,7 @@ function TicketStatusHost() {
 /** Shell for every page: fixed nav (with 68px spacer) + page + footer. */
 export default function SiteLayout() {
   useCanonical(useLocation().pathname);
+  useEffect(() => trackCameFrom(), []); // breadcrumbs show the page the visitor came from
   return (
     <>
       <ScrollToTop />

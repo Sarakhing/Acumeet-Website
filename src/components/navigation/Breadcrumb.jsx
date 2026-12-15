@@ -1,18 +1,38 @@
 import { Fragment } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { usePageTitle } from '@/hooks/usePageMeta';
+import { cameFrom, setPageLabel } from './cameFrom';
+
+/**
+ * Where the visitor came from replaces the page's middle steps, so the trail shows the path they
+ * took: Home / {page they left} / {this page}. Unchanged when they arrived from outside the site,
+ * or when the page they left is already in the trail (moving within a section).
+ */
+function visitedTrail(items, pathname) {
+  const from = cameFrom(pathname);
+  if (!from || from.path === pathname) return items;
+  const home = { label: 'Home', to: '/' };
+  const here = items.at(-1);
+  if (from.path === '/') return [home, here];
+  if (items.some((it) => it.to === from.path)) return items;
+  return [home, { label: from.label.replace(/ overview$/, ''), to: from.path }, here];
+}
 
 /**
  * Figma "Breadcrumb" (19:15126). items: [{ label, to? }] — last item is current page.
- * Also names the page in the browser tab and search results: "Identity - Integrations | Acumeet".
+ * Also names the page in the browser tab and search results: "Identity - Integrations | Acumeet"
+ * (always from the page's own trail, so search titles don't depend on how someone arrived).
  */
-export default function Breadcrumb({ items }) {
-  const [parent, current] = items.slice(-2);
+export default function Breadcrumb({ items: pageTrail }) {
+  const { pathname } = useLocation();
+  const [parent, current] = pageTrail.slice(-2);
+  setPageLabel(pathname, pageTrail.at(-1).label);
   usePageTitle(
-    items.length > 2
+    pageTrail.length > 2
       ? `${current.label} - ${parent.label.replace(/ overview$/, '')}`
-      : items.at(-1).label,
+      : pageTrail.at(-1).label,
   );
+  const items = visitedTrail(pageTrail, pathname);
   return (
     <nav aria-label="Breadcrumb" className="border-b border-border-muted bg-surface-white">
       <ol className="mx-auto flex w-full max-w-(--container-page) items-center gap-2.5 overflow-x-auto whitespace-nowrap px-(--gutter) py-3.5 text-[13px]">

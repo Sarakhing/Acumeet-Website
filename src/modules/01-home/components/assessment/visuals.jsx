@@ -5,11 +5,16 @@ import { LEVEL_TONES } from './content';
 
 /**
  * Animated sample visuals for the "Meeting cost and risk" section and the assessment pop-ups.
- * Each plays once when it scrolls into view (or straight away with `play`), and shows its final
- * state at once when the visitor prefers reduced motion.
+ * Each plays every time it scrolls into view and resets once it has left the screen (or plays
+ * straight away with `play`, in the pop-up), and shows its final state at once when the visitor
+ * prefers reduced motion.
  */
 
-/** True once the element has been on screen (or just after mounting when `force` is set). */
+/**
+ * True while the element is on screen: turns on once `threshold` of it is visible and off only
+ * when it has left entirely, so small scrolls at the edge don't restart it. With `force` it turns
+ * on just after mounting and stays on.
+ */
 export function useReveal(force = false, threshold = 0.4) {
   const ref = useRef(null);
   const reduced = usePrefersReducedMotion();
@@ -26,12 +31,10 @@ export function useReveal(force = false, threshold = 0.4) {
     }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
+        if (e.intersectionRatio >= threshold) setSeen(true);
+        else if (!e.isIntersecting) setSeen(false);
       },
-      { threshold },
+      { threshold: [0, threshold] },
     );
     io.observe(node);
     return () => io.disconnect();
@@ -41,12 +44,16 @@ export function useReveal(force = false, threshold = 0.4) {
 
 const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
 
-/** Counts from 0 to `value` once `on` turns true. */
+/** Counts from 0 to `value` each time `on` turns true, and back to 0 when it turns off. */
 function useCount(value, on, reduced, ms = 1400) {
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (!on || reduced) return undefined;
+    if (reduced) return undefined;
     let frame;
+    if (!on) {
+      frame = requestAnimationFrame(() => setN(0));
+      return () => cancelAnimationFrame(frame);
+    }
     const start = performance.now();
     const tick = (now) => {
       const t = Math.min(1, (now - start) / ms);
@@ -200,7 +207,7 @@ function colorAt(pct) {
 }
 
 /** Circular score out of 100; the arc fills and the number counts up. */
-export function ScoreGauge({ score, play, size = 132 }) {
+export function ScoreGauge({ score, play, size = 132, dark = false }) {
   const [ref, on, reduced] = useReveal(play, 0.6);
   const n = useCount(score, on, reduced);
   const maskId = `gauge-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -240,7 +247,7 @@ export function ScoreGauge({ score, play, size = 132 }) {
             />
           </mask>
         </defs>
-        <circle cx={c} cy={c} r={r} fill="none" stroke="#e5e5eb" strokeWidth={stroke} />
+        <circle cx={c} cy={c} r={r} fill="none" stroke={dark ? '#262633' : '#e5e5eb'} strokeWidth={stroke} />
         <g mask={`url(#${maskId})`} fill="none" strokeWidth={stroke}>
           {segments.map((s) => (
             <path key={s.d} d={s.d} stroke={s.color} />
@@ -248,10 +255,16 @@ export function ScoreGauge({ score, play, size = 132 }) {
         </g>
       </svg>
       <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[44px] leading-none font-medium tracking-[-1px] text-brand-magenta tabular-nums">
+        <span
+          className={cn(
+            'leading-none font-medium tracking-[-1px] tabular-nums',
+            dark ? 'text-white' : 'text-brand-magenta',
+          )}
+          style={{ fontSize: Math.round(size / 3) }}
+        >
           {Math.round(n)}
         </span>
-        <span className="mt-1 text-[12px] text-ink-400">of 100</span>
+        <span className={cn('mt-1 text-[12px]', dark ? 'text-ink-on-dark-muted' : 'text-ink-400')}>of 100</span>
       </div>
     </div>
   );
