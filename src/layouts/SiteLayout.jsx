@@ -4,6 +4,7 @@ import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/navigation/Footer';
 import { useCanonical } from '@/hooks/usePageMeta';
 import ScrollReveal from '@/components/motion/ScrollReveal';
+import WhatsAppChat from '@/components/feedback/WhatsAppChat';
 import { TICKET_STATUS_HASH } from '@/modules/15-support/components/ticketStatus';
 import { trackCameFrom } from '@/components/navigation/cameFrom';
 
@@ -67,6 +68,7 @@ export default function SiteLayout() {
       </main>
       <Footer />
       <TicketStatusHost />
+      <WhatsAppChat />
       <ScrollReveal />
     </>
   );

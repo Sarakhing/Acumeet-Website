@@ -5,6 +5,12 @@ export const NAV_SECONDARY = [
   { label: 'Pricing', to: ROUTES.pricing },
 ];
 
+/** WhatsApp chat: the footer phone number, digits only for wa.me. */
+export const WHATSAPP = {
+  number: '17163179506',
+  message: 'Hi Acumeet, I would like to learn more about Acumeet.',
+};
+
 /** Footer — Figma "Footer" (19:15204). */
 export const FOOTER_CONTACT = [
   { label: '+1 716 317 9506', href: 'tel:+17163179506' },
