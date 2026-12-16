@@ -50,7 +50,7 @@ export default {
 
   /** Split (735 tall in Figma: 3-line title). */
   challenge: challenge(
-    'The Challenge: Customer Context Is Often Spread Across Teams',
+    'Customer context is often spread across Teams',
     [
       'Account planning sessions, customer business reviews, strategy workshops, and internal account discussions can generate valuable insight. When the record of these conversations is fragmented across individual notes and communication channels, teams may struggle to maintain a shared understanding of customer goals, concerns, commitments, and opportunities.',
       'Customer priorities and expectations are documented differently by different stakeholders.',
@@ -66,7 +66,7 @@ export default {
   ),
 
   /** Tabs explorer + "Explorer · How Acumeet Helps" (48:311837) — 5 tabs. */
-  explorer: explorer('How Acumeet', 'Helps', [
+  explorer: explorer('How Acumeet', 'helps', [
     [
       'Capture customer discussions',
       'Keep meeting records that help authorised team members revisit customer goals, concerns, requirements, and strategic topics discussed.',
@@ -119,7 +119,7 @@ export default {
   ]),
 
   /** Benefits — six cards. */
-  workflows: workflows('Key Customer Strategy', 'Workflows', [
+  workflows: workflows('Key customer strategy', 'workflows', [
     [
       'Strategic account planning',
       'Capture discussions about customer objectives, priorities, stakeholders, potential opportunities, and agreed account-planning actions.',
@@ -184,7 +184,7 @@ export default {
   related: exploreUseCases(['sales', 'customerSuccess', 'operations', 'productTeams']),
 
   cta: ucCta(
-    'Give Every Customer Conversation a Clearer Next Step',
+    'Give every customer conversation a clearer next step',
     'Help your teams preserve customer context, align around priorities, and follow through on commitments. Explore how Acumeet can support your customer strategy and account planning meetings.',
   ),
 };

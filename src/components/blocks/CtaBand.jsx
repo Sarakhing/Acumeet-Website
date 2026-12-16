@@ -9,7 +9,7 @@ import { cn } from '@/utils/cn';
  * Pass lead={null} to drop the sub-line, secondary={null} for a single CTA.
  */
 export default function CtaBand({
-  title = 'Make Every Meeting Part of Your Enterprise Knowledge',
+  title = 'Make every meeting part of your enterprise knowledge',
   lead = 'Build a more consistent approach to documenting conversations, managing decisions, preserving knowledge, and governing meeting information across your organisation.',
   primary = { label: 'Talk to our team', to: ROUTES.contactSales },
   secondary = { label: 'Explore Acumeet', to: ROUTES.products },

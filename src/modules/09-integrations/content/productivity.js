@@ -17,7 +17,7 @@ export default {
   ...ringsHero({
     eyebrow: 'Integrations  ·  Productivity',
     title: 'Put meeting context closer to everyday work.',
-    lead: 'Meeting outcomes are most useful when teams can find and act on them in their normal working environment. Explore the productivity tools listed below and confirm the supported connection and sharing workflows for your organisation.',
+    lead: 'Meeting outcomes are most useful when teams can find and act on them in their normal working environment. Explore the productivity tools below and how meeting outcomes can be shared through them.',
     primary: CONTACT('Discuss your productivity requirements'),
     secondary: null,
     slides: [
@@ -64,7 +64,7 @@ export default {
       eyebrow: 'Microsoft 365 ecosystem',
       title: 'Bring meeting intelligence into your Microsoft 365 environment.',
       body: [
-        'Acumeet can be assessed alongside your Microsoft 365 environment to understand how meeting knowledge should fit into existing productivity and governance workflows. Confirm the specific Microsoft services and data flows supported for your deployment.',
+        'Acumeet can be assessed alongside your Microsoft 365 environment to understand how meeting knowledge should fit into existing productivity and governance workflows. Our team can take you through the Microsoft services and data flows for your deployment.',
         'Align the workflow with existing tools.',
         'Assess identity and administrative requirements.',
         'Define the intended content-sharing experience.',
@@ -76,7 +76,7 @@ export default {
       eyebrow: 'Team collaboration',
       title: 'Move meeting outcomes into the conversations where work happens.',
       body: [
-        'Use supported Slack workflows to help teams share meeting summaries, decisions, or action items with the people who need them. Confirm the available delivery method, channel permissions, and controls before enabling a workflow.',
+        'Use supported Slack workflows to help teams share meeting summaries, decisions, or action items with the people who need them. Choose the delivery method, channel permissions and controls before you turn a workflow on.',
         'Share relevant meeting context with teams.',
         'Make next steps visible after discussions.',
         'Keep access and channel permissions in view.',

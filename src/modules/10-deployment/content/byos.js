@@ -21,7 +21,7 @@ export default {
   ...ringsHero({
     eyebrow: 'BYOS deployment',
     title: TITLE,
-    lead: 'Bring Your Own Storage (BYOS) is intended for organisations that want to assess the use of their own storage environment for supported Acumeet data. Confirm supported providers, data flows, key handling, and responsibility boundaries before relying on BYOS in production.',
+    lead: 'Bring Your Own Storage (BYOS) lets organisations keep supported Acumeet data in a storage environment they own. Before go-live, we agree supported providers, data flows, key handling and who is responsible for what.',
     primary: CONTACT('Discuss BYOS requirements'),
     secondary: CONTACT('Review storage architecture'),
     slides: [
@@ -37,7 +37,7 @@ export default {
       [
         'Understand what is stored',
         'Understand what is stored and where',
-        'Map the data types involved, including meeting recordings or uploads, transcripts, summaries, and related artefacts. The exact data stored in customer-managed storage must be confirmed for the selected implementation.',
+        'Map the data types involved, including meeting recordings or uploads, transcripts, summaries, and related artefacts. We document exactly which data is stored in your storage for your implementation.',
         keys(['Configure', 'Configure']),
       ],
       [
@@ -67,7 +67,7 @@ export default {
           checks: [
             'Make storage ownership and responsibilities explicit.',
             'Assess data flows, access, secrets, and lifecycle requirements.',
-            'Confirm supported storage providers and production readiness with Acumeet.',
+            'Agree storage providers and go-live readiness with Acumeet.',
           ],
         },
         keySummary('Deployment Planning', [71, 66, 30], ['network', 'cutover']),
@@ -79,19 +79,19 @@ export default {
   faq: faq([
     [
       'Which storage providers are supported?',
-      'Confirm the current supported providers and configurations with Acumeet.',
+      'Supported providers depend on your deployment. Talk to our team for the current list.',
     ],
     [
       'Does BYOS mean all Acumeet data stays in our storage?',
-      'That should not be assumed. Confirm which data types are stored in customer-owned storage and identify any metadata or processing that remains elsewhere.',
+      'Not necessarily. Some metadata and processing can remain elsewhere. We document which data types sit in your storage and what stays outside it.',
     ],
     [
       'How are storage credentials protected?',
-      'The implementation should document the approved secret-management approach, access restrictions, rotation, and revocation. Confirm the current design with Acumeet Engineering.',
+      'Credentials are protected with restricted access, rotation and revocation. Our engineers take your security team through the design for your deployment.',
     ],
     [
       'Is BYOS available in production today?',
-      'Availability and scope must be confirmed with Acumeet.',
+      'BYOS is available on eligible plans. Talk to our team about scope for your organisation.',
     ],
   ]),
 

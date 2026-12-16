@@ -37,7 +37,7 @@ export default {
       [
         'Map the data lifecycle',
         'Map the data lifecycle',
-        'Identify where recordings, uploaded files, transcripts, summaries, metadata, logs, backups, and support data are stored or processed. The precise data map must be confirmed for the selected configuration.',
+        'Identify where recordings, uploaded files, transcripts, summaries, metadata, logs, backups, and support data are stored or processed. We provide the data map for your configuration.',
         retention(POLICY_ROWS, { status: 'Customer calls', width: 460 }),
       ],
       [
@@ -67,7 +67,7 @@ export default {
           checks: [
             'Identify the data types and locations that matter to your policy.',
             'Assess storage and processing separately.',
-            'Obtain written confirmation of applicable regions and exceptions.',
+            'Get regions and any exceptions confirmed in writing.',
           ],
         },
         summary(
@@ -86,15 +86,15 @@ export default {
   faq: faq([
     [
       'Where is Acumeet customer data stored?',
-      'The applicable location depends on the service configuration and must be confirmed by Acumeet. Contact the team with your required region and data categories.',
+      'It depends on your service configuration. Tell us your required region and data categories, and we will set out where your data is stored.',
     ],
     [
       'Does data residency also cover backups and logs?',
-      'These should be considered separately in the data map. Ask Acumeet to confirm the locations and handling of backups, logs, telemetry, and support data.',
+      'Backups, logs, telemetry and support data are covered separately in your data map, with their own locations and handling.',
     ],
     [
       'Can we require data to remain in a specific country or region?',
-      'Share the requirement during assessment. Acumeet must confirm whether it can be met and document any limitations or exceptions.',
+      'Share the requirement during assessment. We will tell you whether it can be met and document any limitations or exceptions.',
     ],
     [
       'Does customer-owned storage guarantee data residency?',

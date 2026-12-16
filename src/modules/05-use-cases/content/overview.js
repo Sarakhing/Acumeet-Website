@@ -72,7 +72,7 @@ export default {
   },
 
   /** Tabs explorer (48:308594) + "✓ Explorer · From Conversation to Action" (48:308740). */
-  explorer: explorer('From Conversation to', 'Action', [
+  explorer: explorer('From conversation to', 'action', [
     [
       'Capture the discussion',
       'Create a usable record of meeting conversations and the context shared.',
@@ -146,7 +146,7 @@ export default {
   /** Split (48:308661) — blue dot-grid panel. */
   security: {
     size: 'standard',
-    title: 'Designed for Business-Critical Conversations',
+    title: 'Designed for business-critical conversations',
     body: [
       "Many meetings involve confidential information, important decisions, or regulated business processes. Acumeet's enterprise positioning emphasises responsible access, governance, and secure handling of meeting information.",
     ],

@@ -128,14 +128,14 @@ export default {
       tone: 'white',
       title: 'Evaluate fit for your environment',
       paragraphs: [
-        'Requirements differ by sector and organisation. Review data handling, access controls, retention, residency, auditability and integration needs before deployment.',
+        'Requirements differ by sector and organisation. We review your data handling, access, retention, residency, audit and integration needs with you before deployment.',
       ],
     },
-    /** 07 · Workflows this page can speak to (48:294540). */
+    /** 07 · Workflows Acumeet supports (48:294540). */
     {
       type: 'editorial',
       tone: 'subtle',
-      title: 'Workflows this page can speak to',
+      title: 'Workflows Acumeet supports',
       paragraphs: [
         'Energy and utilities operational reviews',
         'Healthcare administration and service planning meetings',
@@ -179,5 +179,5 @@ export default {
   /** Explore more (48:294587) — overline hidden. */
   related: exploreIndustries(['overview', 'financialServices', 'banking', 'insurance']),
 
-  cta: industryCtaFull('Meeting Intelligence for Regulated and Accountability-Driven Organisations'),
+  cta: industryCtaFull('Meeting intelligence for regulated and accountability-driven organisations'),
 };

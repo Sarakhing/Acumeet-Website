@@ -124,5 +124,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Turn Customer Conversations Into Clear Next Steps'),
+  cta: industryCta('Turn customer conversations into clear next steps'),
 };

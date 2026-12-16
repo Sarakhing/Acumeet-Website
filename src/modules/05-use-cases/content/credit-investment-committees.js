@@ -37,7 +37,7 @@ export default {
 
   /** Split (48:306215). */
   challenge: challenge(
-    'The Challenge: Committee Decisions Need Context',
+    'Committee decisions need context',
     [
       'Committee meetings can involve detailed proposals, supporting analysis, competing viewpoints, and conditions that must be followed up. When the record is incomplete or fragmented, participants may find it difficult to revisit the reasoning behind a decision, confirm outstanding conditions, or identify who is responsible for the next step.',
       'Discussions may cover multiple proposals, applicants, transactions, or investment opportunities in one meeting.',
@@ -56,7 +56,7 @@ export default {
   ),
 
   /** Tabs explorer (48:306262) + "✓ Explorer · How Acumeet Helps" (48:309977). */
-  explorer: explorer('How Acumeet', 'Helps', [
+  explorer: explorer('How Acumeet', 'helps', [
     [
       'Capture the discussion',
       'Create a meeting record that helps authorised participants revisit the topics and context considered by the committee.',
@@ -96,7 +96,7 @@ export default {
   ]),
 
   /** Benefits (48:306266). */
-  workflows: workflows('Key', 'Workflows', [
+  workflows: workflows('Key', 'workflows', [
     [
       'Credit committee reviews',
       'Record key discussion points, questions raised, conditions noted, and follow-up information requested during a credit review.',
@@ -138,7 +138,7 @@ export default {
 
   /** Split (48:306311). */
   note: note(
-    'Support for Sensitive Financial Decisions',
+    'Support for sensitive financial decisions',
     'Credit and investment committee meetings may contain confidential financial, customer, transaction, or commercially sensitive information. Organisations should define appropriate participant consent, access, retention, and handling procedures. Acumeet supports meeting documentation and follow-through.',
     redaction(
       3,
@@ -178,7 +178,7 @@ export default {
   related: exploreUseCases(['audit', 'fraudAml', 'projectGovernance', 'customerStrategy']),
 
   cta: ucCta(
-    'Keep Committee Decisions Clear, Traceable, and Actionable',
+    'Keep committee decisions clear, traceable, and actionable',
     'Help your team preserve the context behind important financial discussions, document recorded outcomes, and maintain visibility into next steps. Explore how Acumeet can support credit and investment committee meetings.',
   ),
 };

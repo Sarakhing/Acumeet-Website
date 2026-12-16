@@ -60,7 +60,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Important Context Gets Lost',
+    'Important context gets lost',
     [
       'As organisations grow, useful knowledge can become fragmented across meeting notes, individual inboxes, chat threads, and the memories of people who were present. When a colleague changes roles, a project resumes, or a decision is revisited, teams may struggle to find the context behind earlier discussions.',
       'Decisions and the reasoning behind them are difficult to locate later.',
@@ -87,7 +87,7 @@ export default {
   ),
 
   /** Tabs explorer + "Explorer · How Acumeet Supports Enterprise Knowledge Management" (48:315389) — 5 tabs. */
-  explorer: explorer('How Acumeet Supports Enterprise', 'Knowledge Management', [
+  explorer: explorer('How Acumeet supports enterprise', 'knowledge management', [
     [
       'Capture knowledge at the point of discussion',
       'Create a record of meeting conversations so that key topics, explanations, and decisions can be revisited after the meeting.',
@@ -132,7 +132,7 @@ export default {
   ]),
 
   /** Benefits — six cards (976 tall: the title wraps). */
-  workflows: workflows('Enterprise Knowledge Management', 'Workflows', [
+  workflows: workflows('Enterprise knowledge management', 'workflows', [
     [
       'Project continuity and handovers',
       'Help teams revisit earlier project discussions, decisions, dependencies, and documented next steps when work moves between people or phases.',
@@ -156,9 +156,9 @@ export default {
     ],
   ]),
 
-  /** Split ("Why It Matters"). */
+  /** Split ("Why it matters"). */
   outcomes: outcomes(
-    'Why It Matters',
+    'Why it matters',
     [
       'Less time spent searching for old notes or reconstructing past discussions.',
       'Better continuity when people, responsibilities, and priorities change.',
@@ -204,7 +204,7 @@ export default {
   related: exploreUseCases(['overview', 'executiveBoardMeetings', 'riskCompliance', 'creditInvestmentCommittees']),
 
   cta: ucCta(
-    'Make Organisational Knowledge Easier to Find and Reuse',
+    'Make organisational knowledge easier to find and reuse',
     'Help your teams retain useful meeting context, revisit documented decisions, and carry knowledge forward as work evolves. See how Acumeet can support your enterprise knowledge management workflows.',
   ),
 };

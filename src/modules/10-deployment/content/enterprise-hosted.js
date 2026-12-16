@@ -60,7 +60,7 @@ export default {
       [
         'Define the operating model',
         'Define the operating model',
-        'Document who owns configuration, approvals, incident escalation, user support, change management, and ongoing reviews. Confirm the applicable service commitments before production rollout.',
+        'Document who owns configuration, approvals, incident escalation, user support, change management, and ongoing reviews. Agree the service commitments before production rollout.',
         tasks(
           5,
           [
@@ -90,11 +90,11 @@ export default {
   faq: faq([
     [
       'What is included in Enterprise Hosted?',
-      'The exact configuration and service scope depend on the agreed arrangement. Acumeet should confirm availability, support, responsibilities, and contractual terms.',
+      'The exact configuration and service scope depend on the agreed arrangement. We set out availability, support, responsibilities and contractual terms with you.',
     ],
     [
       'Can we use our identity provider?',
-      'Identity integrations should be assessed against your requirements. Confirm the supported providers and configuration options with Acumeet.',
+      'Identity integrations should be assessed against your requirements. Acumeet supports SSO through your identity provider, including Microsoft Entra ID. Our team can take you through configuration options.',
     ],
     [
       'Can the deployment be tailored to our policies?',

@@ -87,5 +87,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Bring Structure to Anti-Money Laundering Review Meetings'),
+  cta: industryCta('Bring structure to anti-money laundering review meetings'),
 };

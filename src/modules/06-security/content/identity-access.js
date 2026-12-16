@@ -84,7 +84,7 @@ export default {
       [
         'Enterprise authentication',
         'Enterprise authentication',
-        'Single sign-on and multi-factor authentication can help strengthen access when supported and configured. Confirm the available identity providers, authentication flows, enforcement options, and exceptions.',
+        'Single sign-on and multi-factor authentication can help strengthen access when supported and configured. We agree the identity providers, sign-in flows, enforcement options and any exceptions with your IT team.',
         audit([
           ['09:28', 'Changed role to Admin', 'Admin'],
           ['09:21', 'Downloaded recording', 'Fredelina Augustus'],
@@ -95,7 +95,7 @@ export default {
       [
         'Provisioning and lifecycle',
         'Provisioning and lifecycle',
-        'Automated provisioning can help keep user access aligned with workforce changes. Confirm whether SCIM is supported, which user and group operations are available, and how deprovisioning affects active sessions and data access.',
+        'Automated provisioning can help keep user access aligned with workforce changes. We set out which user and group operations are available and how deprovisioning affects active sessions and data access.',
         actions(3, [
           ['Confirm MFA enforcement for admins', 'Jun 7'],
           ['Share the penetration test summary', 'This week'],
@@ -105,7 +105,7 @@ export default {
       [
         'Conditional access',
         'Conditional access',
-        'Conditional access policies are typically enforced through an identity provider and depend on the chosen configuration. Confirm which policies can be applied to Acumeet and which controls are managed externally.',
+        'Conditional access policies are typically enforced through an identity provider and depend on the chosen configuration. We help you map which policies apply to Acumeet and which stay with your identity provider.',
         integrations(CONNECTED, 6),
       ],
       [
@@ -114,7 +114,7 @@ export default {
         {
           checks: [
             'Define roles and privileged access clearly.',
-            'Confirm supported identity providers and protocols.',
+            'Agree identity providers and protocols.',
             'Test onboarding, role changes, and offboarding before production rollout.',
           ],
         },
@@ -182,7 +182,7 @@ export default {
         eyebrow: 'SSO',
         title: 'Simplify sign-in through your',
         accent: 'identity provider.',
-        lead: 'Single sign-on (SSO) can let users authenticate through an organisation’s identity provider rather than managing a separate sign-in for each application. Confirm Acumeet’s supported SSO configuration and requirements.',
+        lead: 'Single sign-on (SSO) can let users authenticate through an organisation’s identity provider rather than managing a separate sign-in for each application. Acumeet supports SSO through your organisation’s identity provider, including Microsoft Entra ID.',
       },
       [
         [
@@ -195,7 +195,7 @@ export default {
         ],
         [
           'Key points',
-          'Confirm the supported protocol and identity providers. Document ownership of configuration and troubleshooting. Test sign-in and offboarding behaviour before launch.',
+          'Agree the protocol and identity provider. Document who owns configuration and troubleshooting. Test sign-in and offboarding before launch.',
         ],
       ],
     ),
@@ -206,11 +206,11 @@ export default {
         eyebrow: 'MFA',
         title: 'Add another layer to',
         accent: 'account authentication.',
-        lead: 'Multi-factor authentication (MFA) requires an additional verification factor beyond a password. Confirm how MFA is supported or enforced for Acumeet users and administrators, including any identity-provider dependencies.',
+        lead: 'Multi-factor authentication (MFA) requires an additional verification factor beyond a password. We walk you through how MFA is enforced for Acumeet users and administrators, including what is handled by your identity provider.',
       },
       [
         [
-          'Confirm where MFA is enforced',
+          'Decide where MFA is enforced',
           'MFA may be provided by Acumeet or enforced through a supported identity provider. Establish the actual enforcement point and which user populations are covered.',
           integrations(CONNECTED, 6),
         ],
@@ -249,7 +249,7 @@ export default {
         eyebrow: 'SCIM',
         title: 'Keep user access aligned with',
         accent: 'workforce changes.',
-        lead: 'System for Cross-domain Identity Management (SCIM) is a standard for automating identity provisioning. Confirm whether Acumeet supports SCIM and which user, group, and deprovisioning operations are available.',
+        lead: 'System for Cross-domain Identity Management (SCIM) is a standard for automating identity provisioning. Acumeet supports SCIM provisioning, so user, group and deprovisioning changes can flow from your identity system.',
       },
       [
         ['Automate where supported', 'Provisioning integration may reduce manual user administration.'],
@@ -274,12 +274,12 @@ export default {
         eyebrow: 'Microsoft Entra ID',
         title: 'Assess Acumeet with your Microsoft',
         accent: 'identity environment.',
-        lead: 'For organisations using Microsoft Entra ID, review how identity, sign-in, group or role assignment, and access policies can fit into an Acumeet deployment. Confirm the integration options currently supported.',
+        lead: 'For organisations using Microsoft Entra ID, review how identity, sign-in, group or role assignment, and access policies can fit into an Acumeet deployment. Our team can take you through the integration options for your plan.',
       },
       [
         [
-          'Confirm integration scope',
-          'Determine whether the intended use is SSO, user provisioning, group mapping, or policy enforcement. These are distinct capabilities and should be validated separately.',
+          'Define integration scope',
+          'Determine whether the intended use is SSO, user provisioning, group mapping, or policy enforcement. These are separate capabilities, so we plan and test each one.',
           integrations(CONNECTED, 6),
         ],
         [
@@ -289,7 +289,7 @@ export default {
         ],
         [
           'Validate access policies',
-          'If Conditional Access or MFA policies are part of the design, confirm the applicable licence, configuration, and supported sign-in flow with the identity administrator.',
+          'If Conditional Access or MFA policies are part of the design, check the licence, configuration and sign-in flow with your identity administrator.',
           audit(
             [
               ['10:04', 'Applied legal hold', 'Admin'],
@@ -325,8 +325,8 @@ export default {
           'Document the conditions your organisation needs to evaluate, such as user, group, device, location, or risk signals, where supported by your identity provider.',
         ],
         [
-          'Confirm the enforcement path',
-          'Establish whether Acumeet supports the identity-provider sign-in flow required for the intended policies.',
+          'Agree the enforcement path',
+          'Check that the identity-provider sign-in flow supports the policies you intend to apply.',
         ],
         [
           'Test policy outcomes',
@@ -334,7 +334,7 @@ export default {
         ],
         [
           'Key points',
-          'Keep policy enforcement claims specific to the identity provider. Test user and administrator scenarios. Document exceptions and troubleshooting ownership.',
+          'Enforce policies in your identity provider. Test user and administrator scenarios. Document exceptions and who owns troubleshooting.',
         ],
       ],
     ),
@@ -343,40 +343,40 @@ export default {
   faq: faq([
     [
       'Can Acumeet integrate with Microsoft Entra ID?',
-      'Microsoft Entra ID is included in the identity sitemap. Confirm the current supported integration, configuration, and licence or plan requirements with Acumeet.',
+      'Yes. Acumeet supports Entra ID single sign-on. Our team can take you through configuration and any plan requirements.',
     ],
     [
       'Can we enforce MFA and Conditional Access?',
-      'Confirm which controls are available natively and which depend on your identity provider and its policies.',
+      'MFA and Conditional Access are usually enforced through your identity provider. We show you which controls Acumeet applies and which come from your identity provider.',
     ],
-    ['Can we create custom roles?', 'Custom-role availability and permission granularity must be confirmed with Acumeet.'],
+    ['Can we create custom roles?', 'Acumeet uses role-based access. Talk to our team about custom roles and permission levels for your plan.'],
     [
       'How should administrator access be managed?',
       'Use least privilege, restrict privileged access, and review assignments regularly in line with your organisation’s policy.',
     ],
     [
       'Which SSO protocols are supported?',
-      'The supported protocol and configuration must be confirmed in Acumeet’s current documentation.',
+      'Talk to our team for the protocols and configuration supported for your identity provider.',
     ],
     [
       'Does SSO automatically provide MFA?',
       'Not by itself. MFA enforcement depends on the supported setup and identity-provider policies.',
     ],
-    ['Is MFA mandatory for all users?', 'The current enforcement options and coverage must be confirmed with Acumeet.'],
+    ['Is MFA mandatory for all users?', 'You can enforce MFA through your identity provider. Our team can take you through the enforcement options for your setup.'],
     [
       'Can our identity provider enforce MFA?',
       'This depends on the supported SSO configuration and the policies available in your identity provider.',
     ],
-    ['Does Acumeet support SCIM 2.0?', 'The supported SCIM version and operations must be confirmed with Acumeet.'],
-    ['Does deprovisioning delete user data?', 'Confirm access, ownership, retention, and deletion behaviour separately.'],
-    ['Does Entra ID integration include SCIM?', 'Not necessarily. Confirm SSO and provisioning support separately.'],
+    ['Does Acumeet support SCIM 2.0?', 'Acumeet supports SCIM provisioning. Our team can share the supported version and operations.'],
+    ['Does deprovisioning delete user data?', 'Removing access and deleting data are separate steps. We agree with you how ownership, retention and deletion work for people who leave.'],
+    ['Does Entra ID integration include SCIM?', 'Not necessarily. SSO and SCIM provisioning are set up separately.'],
     [
       'Can Conditional Access policies apply?',
-      'Confirm the supported sign-in integration and policy enforcement path with Acumeet and your identity administrator.',
+      'Yes, when users sign in through your identity provider. We agree the sign-in path with your identity administrator.',
     ],
     [
       'Does Acumeet itself make Conditional Access decisions?',
-      'Conditional Access is generally configured through the identity provider; confirm the supported Acumeet integration path.',
+      'No. Conditional Access is configured in your identity provider, and Acumeet follows the sign-in outcome.',
     ],
     [
       'Can we block access from unmanaged devices?',

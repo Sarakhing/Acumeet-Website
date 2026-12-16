@@ -12,7 +12,7 @@ export default {
     eyebrow: 'Integrations  ·  Identity',
     title: 'Make access fit your',
     accent: 'organisation.',
-    lead: 'Enterprise identity is central to secure adoption. Explore the identity options in the sitemap and work with Acumeet to confirm how authentication, directory services, and user lifecycle management can be supported in your environment.',
+    lead: 'Enterprise identity is central to secure adoption. Explore the identity options below, and work with Acumeet to set up authentication, directory services and user lifecycle management in your environment.',
     primary: CONTACT('Discuss your identity requirements'),
     window: access(
       [
@@ -77,7 +77,7 @@ export default {
       eyebrow: 'User provisioning',
       title: 'Make user lifecycle management easier to govern.',
       body: [
-        'SCIM can help automate user provisioning and deprovisioning between identity systems and applications when supported. Confirm Acumeet’s available SCIM endpoints, supported operations, and identity-provider compatibility.',
+        'SCIM automates user provisioning and deprovisioning between your identity system and Acumeet. Our team can take you through supported operations and identity-provider compatibility.',
         'Plan joiner and leaver workflows.',
         'Reduce manual user-administration steps where supported.',
         'Define provisioning and deprovisioning behaviour.',

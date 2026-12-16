@@ -156,7 +156,7 @@ export const emi = {
   },
 
   audiences: {
-    title: 'Who is Enterprise Meeting Intelligence for?',
+    title: 'Who is enterprise meeting intelligence for?',
     items: [
       {
         title: 'Executive leadership',
@@ -234,6 +234,6 @@ export const emi = {
     SOLUTIONS.understand,
   ],
 
-  /* CtaBand defaults are this page's Figma copy ("Make Every Meeting Part of Your Enterprise Knowledge"). */
+  /* CtaBand defaults are this page's Figma copy ("Make every meeting part of your enterprise knowledge"). */
   cta: {},
 };

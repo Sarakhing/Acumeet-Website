@@ -15,7 +15,7 @@ const PANELS = [
 const APPROACHES = [
   [
     'Cloud Hosted',
-    'Explore a hosted approach designed to help teams access Acumeet without managing the underlying application infrastructure themselves. Confirm the service configuration and availability with Acumeet.',
+    'Explore a hosted approach designed to help teams access Acumeet without managing the underlying application infrastructure themselves. Talk to our team about the configuration for your organisation.',
   ],
   [
     'Enterprise Hosted',
@@ -111,7 +111,7 @@ export default {
         },
         {
           label:
-            'Review the fit: work with Acumeet to confirm which deployment options are supported for your use case.',
+            'Review the fit: work with Acumeet to choose the deployment option for your use case.',
           ...stepPanel('amber'),
           visual: keySummary('Deployment Planning', [66, 76, 30], ['cutover', 'tenant'], 440),
         },
@@ -153,15 +153,15 @@ export default {
     ],
     [
       'Can Acumeet use our Azure environment?',
-      'Customer Azure Tenant is a deployment topic for technical assessment. Availability, scope, and responsibility boundaries must be confirmed with Acumeet.',
+      'It can be an option. A technical assessment shows whether a customer Azure tenant fits, what would be in scope and who is responsible for what.',
     ],
     [
       'Does Acumeet support customer-owned storage?',
-      'BYOS is part of the deployment discussion. Ask Acumeet to confirm supported providers, configuration requirements, and availability.',
+      'Yes, on eligible plans. Bring Your Own Storage is agreed during the deployment assessment, including supported providers and configuration.',
     ],
     [
-      'Can we confirm data residency before implementation?',
-      'Yes. Raise data location and processing requirements during the deployment assessment and obtain written confirmation of the applicable configuration.',
+      'Can we agree data residency before implementation?',
+      'Yes. Raise data location and processing requirements during the deployment assessment and we confirm the configuration in writing.',
     ],
   ]),
 

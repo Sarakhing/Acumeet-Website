@@ -246,11 +246,11 @@ export const financialServices = {
     })),
   },
 
-  /** Split (48:288034) — "Turn Conversations Into Follow-Through", visual left. */
+  /** Split (48:288034) — "Turn conversations into follow-through", visual left. */
   followThrough: {
     size: 'compact',
     reverse: true,
-    title: 'Turn Conversations Into Follow-Through',
+    title: 'Turn conversations into follow-through',
     body: [
       'Give your teams a clearer way to document discussions, retrieve institutional knowledge and follow up on decisions across financial services workflows.',
     ],
@@ -279,5 +279,5 @@ export const financialServices = {
   }),
 
   /** CTA band (48:288109). */
-  cta: industryCta('Turn Financial Meetings Into Actionable Intelligence'),
+  cta: industryCta('Turn financial meetings into actionable intelligence'),
 };

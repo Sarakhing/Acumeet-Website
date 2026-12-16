@@ -20,7 +20,7 @@ export default docsPage('api', {
     ],
     [
       'Check readiness before building',
-      'Before implementation, confirm API availability, versioning, environment access, authentication, rate limits, error responses, pagination, and support arrangements in the official documentation.',
+      'Before you build, review versioning, environment access, authentication, rate limits, error responses, pagination and support in the API documentation.',
     ],
   ],
   points: [
@@ -32,15 +32,15 @@ export default docsPage('api', {
   faq: [
     [
       'What can the Acumeet API do?',
-      'The supported capabilities are defined by the current API documentation. Confirm the specific resource or operation required for your use case.',
+      'The API documentation lists the resources and operations available, such as meetings, summaries and action items. Talk to our team if your use case needs something not listed.',
     ],
     [
       'How do I obtain access?',
-      'Contact Acumeet to confirm eligibility, onboarding steps, credentials, and any access requirements.',
+      'Contact Acumeet. We take you through eligibility, onboarding and credentials.',
     ],
     [
       'Are API limits documented?',
-      'Rate limits, quotas, payload limits, and pagination behaviour should be confirmed in the official documentation.',
+      'Yes. Rate limits, quotas, payload limits and pagination are covered in the API documentation.',
     ],
   ],
 });

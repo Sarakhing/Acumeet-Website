@@ -91,7 +91,7 @@ export default {
       size: 'compact',
       tone: 'dark',
       reverse: true,
-      title: 'Turn Meetings Into Follow-Through',
+      title: 'Turn meetings into follow-through',
       body: [
         'Record action items and responsibilities to support accountability after planning sessions, project reviews and operating meetings.',
       ],
@@ -127,11 +127,11 @@ export default {
         'Where supported integrations are available, connect meeting outputs to the tools teams already use.',
       ],
     },
-    /** 07 · Workflows this page can speak to (48:294373). */
+    /** 07 · Workflows Acumeet supports (48:294373). */
     {
       type: 'editorial',
       tone: 'subtle',
-      title: 'Workflows this page can speak to',
+      title: 'Workflows Acumeet supports',
       paragraphs: [
         'Executive and leadership meetings',
         'Cross-functional planning and operating reviews',
@@ -160,5 +160,5 @@ export default {
   /** Explore more (48:294421) — overline hidden. */
   related: exploreIndustries(['otherRegulated', 'overview', 'financialServices', 'banking']),
 
-  cta: industryCtaFull('Connect Enterprise Conversations to Decisions and Delivery'),
+  cta: industryCtaFull('Connect enterprise conversations to decisions and delivery'),
 };

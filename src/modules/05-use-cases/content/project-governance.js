@@ -38,7 +38,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Project Updates Can Become Fragmented',
+    'Project updates can become fragmented',
     [
       'Steering committees, delivery reviews, stand-ups, and stakeholder meetings often generate important decisions and follow-up work. When records are scattered across meeting notes, email threads, chat messages, and project tools, teams can lose the context behind a decision or struggle to confirm who owns the next step.',
       'Milestone updates and blockers are recorded inconsistently across workstreams.',
@@ -66,7 +66,7 @@ export default {
   ),
 
   /** Tabs explorer + "✓ Explorer · How Acumeet Helps" (48:311325) — 5 tabs. */
-  explorer: explorer('How Acumeet', 'Helps', [
+  explorer: explorer('How Acumeet', 'helps', [
     [
       'Capture project discussions',
       'Create meeting records that help teams revisit progress updates, stakeholder concerns, and the context behind decisions.',
@@ -114,7 +114,7 @@ export default {
   ]),
 
   /** Benefits — six cards. */
-  workflows: workflows('Key Project Governance', 'Workflows', [
+  workflows: workflows('Key project governance', 'workflows', [
     [
       'Project steering committee meetings',
       'Capture strategic decisions, escalations, key risks, and follow-up responsibilities from governance discussions.',
@@ -186,7 +186,7 @@ export default {
   related: exploreUseCases(['customerStrategy', 'sales', 'customerSuccess', 'operations']),
 
   cta: ucCta(
-    'Keep Every Project Conversation Connected to the Next Step',
+    'Keep every project conversation connected to the next step',
     'Give project teams a clearer record of decisions, blockers, responsibilities, and follow-up actions. Explore how Acumeet can support the way your organisation runs project meetings.',
   ),
 };

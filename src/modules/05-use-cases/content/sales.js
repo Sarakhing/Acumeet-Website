@@ -42,7 +42,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Important Sales Context Gets Lost Between Calls',
+    'Important sales context gets lost between calls',
     [
       'A sales opportunity may involve several conversations with different stakeholders. When requirements, objections, commitments, and next steps are scattered across individual notes and messages, it becomes harder for the team to maintain a consistent account view and follow up reliably.',
       'Discovery notes and customer requirements are recorded inconsistently.',
@@ -61,7 +61,7 @@ export default {
   ),
 
   /** Tabs explorer + "Explorer · How Acumeet Helps Sales Teams" (48:312475) — 5 tabs. */
-  explorer: explorer('How Acumeet Helps Sales', 'Teams', [
+  explorer: explorer('How Acumeet helps sales', 'teams', [
     [
       'Capture discovery and demo discussions',
       'Keep meeting records that help sales representatives revisit customer needs, use cases, questions, and concerns raised during conversations.',
@@ -109,7 +109,7 @@ export default {
   ]),
 
   /** Benefits — six cards. */
-  workflows: workflows('Key Sales', 'Workflows', [
+  workflows: workflows('Key sales', 'workflows', [
     [
       'Discovery calls',
       'Capture customer challenges, business priorities, requirements, questions, and the follow-up agreed with the prospect.',
@@ -124,7 +124,7 @@ export default {
     ],
     [
       'Proposal and negotiation discussions',
-      'Document topics discussed, open questions, commitments, and items requiring confirmation without implying that Acumeet negotiates or approves commercial terms.',
+      'Record topics discussed, open questions, commitments and items still to be confirmed, so negotiations stay with your team and nothing is lost.',
     ],
     [
       'Pipeline and forecast reviews',
@@ -177,7 +177,7 @@ export default {
   related: exploreUseCases(['customerSuccess', 'operations', 'productTeams', 'managementMeetings']),
 
   cta: ucCta(
-    'Make Every Sales Conversation Easier to Act On',
+    'Make every sales conversation easier to act on',
     'Give your sales team a clearer record of customer needs, key discussion points, and agreed next steps. Explore how Acumeet can support your sales meeting workflow.',
   ),
 };

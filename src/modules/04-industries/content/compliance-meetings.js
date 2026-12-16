@@ -102,7 +102,7 @@ export default {
 
   /** Split (48:289800) — audit log on a pink rings panel. */
   split: followSplit(
-    'Support Compliance Processes Without Overclaiming',
+    'Support compliance work with clear, reliable records',
     'Acumeet can help organise meeting information, but using the platform alone does not guarantee regulatory compliance or replace specialist compliance systems and professional judgement.',
     audit([
       ['11:10', 'Edited action item', 'George Nwokoro'],
@@ -117,5 +117,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Make Compliance Discussions Easier to Document and Follow Up'),
+  cta: industryCta('Make compliance discussions easier to document and follow up'),
 };

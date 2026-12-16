@@ -253,8 +253,8 @@ export function QuickstartPanel({ width = 480 }) {
         <div className="flex flex-col gap-2">
           <p className="text-[14px] font-medium text-ink-900">Start with the quickstart</p>
           <p className="text-[11.5px] leading-[1.5] text-ink-600">
-            A concise quickstart should show prerequisites, how to request access, how to configure
-            credentials safely, and a minimal verified example.
+            Prerequisites, how to request access, how to store credentials safely, and a short
+            working example.
           </p>
           <div className="rounded-[8px] bg-[#13131c] p-3">
             <Code

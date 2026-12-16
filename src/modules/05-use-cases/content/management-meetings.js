@@ -37,7 +37,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Decisions Need to Travel Beyond the Meeting',
+    'Decisions need to travel beyond the meeting',
     [
       'Executive reviews, departmental meetings, planning sessions, and cross-functional discussions can produce important decisions and commitments. When meeting outcomes are not captured consistently, teams may interpret priorities differently, repeat earlier conversations, or lose track of who is responsible for follow-up.',
       'Strategic priorities and management decisions are recorded across multiple notes and channels.',
@@ -56,7 +56,7 @@ export default {
   ),
 
   /** Tabs explorer + "Explorer · How Acumeet Helps Management Teams" (48:314852) — 5 tabs. */
-  explorer: explorer('How Acumeet Helps Management', 'Teams', [
+  explorer: explorer('How Acumeet helps management', 'teams', [
     [
       'Capture management discussions',
       'Maintain meeting records that help authorised participants revisit strategic topics, operational updates, questions, and decisions discussed.',
@@ -110,7 +110,7 @@ export default {
   ]),
 
   /** Benefits — six cards. */
-  workflows: workflows('Key Management Meeting', 'Workflows', [
+  workflows: workflows('Key management meeting', 'workflows', [
     [
       'Executive leadership reviews',
       'Capture strategic discussions, key concerns, decisions documented, and follow-up responsibilities.',
@@ -167,7 +167,7 @@ export default {
     ],
     [
       'Can teams use Acumeet for confidential management meetings?',
-      "Suitability depends on the organisation's security, access, consent, storage, retention, and deletion requirements.",
+      "Yes. Role-based access, consent controls, retention settings and deletion help keep confidential meetings limited to the right people. We review your requirements with you before rollout.",
     ],
     [
       'Does Acumeet automatically approve budgets or assign company strategy?',
@@ -183,7 +183,7 @@ export default {
   related: exploreUseCases(['overview', 'executiveBoardMeetings', 'riskCompliance', 'creditInvestmentCommittees']),
 
   cta: ucCta(
-    'Make Every Management Meeting Count Beyond the Room',
+    'Make every management meeting count beyond the room',
     'Help your leadership and management teams preserve decision context, clarify responsibilities, and keep agreed actions visible. Explore how Acumeet can support your management meeting workflows.',
   ),
 };

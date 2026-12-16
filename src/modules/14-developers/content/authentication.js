@@ -3,15 +3,15 @@ import { HeadersPanel } from '../components/panels';
 import { CONTACT, docsPage } from './developers';
 
 const CHECKS = [
-  'Use only documented authentication flows.',
+  'Use the documented authentication flows.',
   'Never embed server credentials in browser or mobile client code.',
-  'Confirm scopes, token lifetimes, rotation, and revocation behaviour.',
+  'Check scopes, token lifetimes, rotation and revocation.',
 ];
 
 /** 14.04 · Authentication (Figma 49:156820). */
 export default docsPage('authentication', {
   eyebrow: 'Secure API access',
-  lead: 'Authentication establishes which application or user is making a request; authorisation determines what that identity is allowed to access. Follow Acumeet’s approved authentication instructions and confirm the supported method before integrating.',
+  lead: 'Authentication establishes which application or user is making a request; authorisation determines what that identity is allowed to access. Follow Acumeet’s authentication instructions before you integrate.',
   primary: CONTACT('Review authentication requirements'),
   secondary: CONTACT('Request API access'),
   panel: h(HeadersPanel, {
@@ -21,11 +21,11 @@ export default docsPage('authentication', {
   sections: [
     [
       'Use the supported authentication method',
-      'The exact method—such as API keys, OAuth 2.0, or another mechanism—must be stated in Acumeet’s current documentation. Do not assume a method is supported until confirmed.',
+      'Acumeet’s API documentation sets out the supported method, such as API keys, and how to use it.',
     ],
     [
       'Protect credentials',
-      'Keep secrets out of source code, public repositories, client-side bundles, logs, screenshots, and ordinary messages. Use an approved secrets manager, restrict access, and rotate or revoke credentials when required.',
+      'Keep secrets out of source code, public repositories, client-side bundles, logs, screenshots, and ordinary messages. Use a secrets manager, restrict access, and rotate or revoke credentials when required.',
     ],
     [
       'Apply least privilege',
@@ -41,7 +41,7 @@ export default docsPage('authentication', {
   faq: [
     [
       'Does Acumeet support OAuth 2.0?',
-      'Confirm the supported authentication method and flow in the current Acumeet documentation.',
+      'The API documentation lists the supported authentication methods and flows. Talk to our team if you need OAuth 2.0.',
     ],
     [
       'Can I put an API key in frontend code?',
@@ -49,7 +49,7 @@ export default docsPage('authentication', {
     ],
     [
       'How do I rotate or revoke credentials?',
-      'Use the documented process for the supported credential type. If the process is not documented, request guidance from Acumeet before production use.',
+      'Follow the documented process for your credential type, or contact our team for help before going to production.',
     ],
   ],
 });

@@ -94,16 +94,16 @@ export default {
     {
       type: 'editorial',
       tone: 'subtle',
-      title: 'Support Cross-Departmental Coordination',
+      title: 'Support cross-departmental coordination',
       paragraphs: [
         'Make it easier for teams to understand what was discussed, what was agreed and which actions need attention after a meeting.',
       ],
     },
-    /** 06 · Workflows this page can speak to (48:294063). */
+    /** 06 · Workflows Acumeet supports (48:294063). */
     {
       type: 'editorial',
       tone: 'white',
-      title: 'Workflows this page can speak to',
+      title: 'Workflows Acumeet supports',
       paragraphs: [
         'Programme and project steering meetings',
         'Policy development and review discussions',
@@ -126,5 +126,5 @@ export default {
   /** Explore more (48:294079). */
   related: exploreIndustries(['enterprise', 'otherRegulated', 'overview', 'financialServices'], { eyebrow: 'Keep exploring' }),
 
-  cta: industryCtaFull('Make Public Sector Meetings Easier to Document and Follow Through'),
+  cta: industryCtaFull('Make public sector meetings easier to document and follow through'),
 };

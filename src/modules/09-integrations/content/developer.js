@@ -19,7 +19,7 @@ export default {
     eyebrow: 'Integrations  ·  Developer integrations',
     title: 'Build around your systems',
     accent: 'and workflows.',
-    lead: 'For teams with specific technical requirements, developer integration paths can help define how Acumeet exchanges data and triggers downstream workflows. Confirm the current API surface, event support, authentication, rate limits, and documentation access with the Acumeet team.',
+    lead: 'For teams with specific technical requirements, developer integration paths can help define how Acumeet exchanges data and triggers downstream workflows. The Acumeet team can take you through the API, events, authentication, rate limits and documentation access.',
     primary: CONTACT('Discuss your developer integrations requirements'),
     window: integrations(CRM_CONNECTED, 6, { width: 500 }),
     overlay: actions(4, po(['May 12', 'Next week', 'May 22']), { width: 360, shadow: 'float' }),
@@ -44,7 +44,7 @@ export default {
       eyebrow: 'Event-driven workflows',
       title: 'Let supported events trigger downstream processes.',
       body: [
-        'Webhooks can notify an external system when defined events occur. Confirm which Acumeet events are available, how webhook delivery is authenticated, and how retries, signatures, and failure handling work.',
+        'Webhooks can notify an external system when defined events occur. The webhook documentation covers available events, how delivery is authenticated, and how retries, signatures and failure handling work.',
         'Identify the events your workflow needs.',
         'Plan secure endpoint verification.',
         'Define retry and failure-handling expectations.',

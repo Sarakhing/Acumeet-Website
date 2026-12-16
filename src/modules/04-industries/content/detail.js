@@ -52,7 +52,7 @@ export const NOTE_CTAS = [
 ];
 
 /**
- * Follow-through split ("Make Follow-Through Easier", 704 tall): pink rings panel
+ * Follow-through split ("Make follow-through easier", 704 tall): pink rings panel
  * on the left with an action-items card, title + body, Book a Demo + "Contact our team →".
  */
 export const followSplit = (title, body, content) => ({
@@ -65,7 +65,7 @@ export const followSplit = (title, body, content) => ({
   visual: { tint: 'pink', pattern: { type: 'rings', size: 'panel' }, content },
 });
 
-/** Subtle waveform statement (Credit Committees "A Documentation Aid…", 537 tall): Book a Demo + "Contact our team →". */
+/** Subtle waveform statement (Credit Committees "Your committee makes the decision…", 537 tall): Book a Demo + "Contact our team →". */
 export const disclaimer = (title, accent, body) => ({
   tone: 'subtle',
   pattern: 'waveform',

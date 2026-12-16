@@ -5,7 +5,7 @@ import { CONTACT, docsPage } from './developers';
 /** 14.05 · REST APIs (Figma 49:155704). */
 export default docsPage('restApis', {
   eyebrow: 'REST API integration',
-  lead: 'REST APIs provide a familiar pattern for applications to exchange data over HTTP. Use Acumeet’s official endpoint documentation to confirm available resources, methods, schemas, permissions, and expected responses.',
+  lead: 'REST APIs provide a familiar pattern for applications to exchange data over HTTP. Acumeet’s endpoint documentation sets out resources, methods, schemas, permissions and expected responses.',
   primary: CONTACT('Explore REST API documentation'),
   secondary: CONTACT('Discuss an integration'),
   panel: h(CodePanel, {
@@ -16,7 +16,7 @@ export default docsPage('restApis', {
   sections: [
     [
       'Use documented resources and methods',
-      'Each supported endpoint should specify its HTTP method and path, purpose, required permissions, inputs, output schema, and expected status codes. Build only against documented operations.',
+      'Each endpoint is documented with its HTTP method and path, purpose, required permissions, inputs, output schema and expected status codes. Build against documented operations only.',
     ],
     [
       'Handle responses safely',
@@ -24,7 +24,7 @@ export default docsPage('restApis', {
     ],
     [
       'Design for reliability',
-      'Where relevant, account for pagination, timeouts, duplicate requests, idempotency, and API version changes. The exact behaviour must be verified from the current API reference.',
+      'Where relevant, account for pagination, timeouts, duplicate requests, idempotency, and API version changes. The API reference describes the exact behaviour.',
     ],
   ],
   points: [
@@ -36,11 +36,11 @@ export default docsPage('restApis', {
   faq: [
     [
       'What endpoints are available?',
-      'Consult the current Acumeet API Reference for the supported endpoint list.',
+      'The API reference lists every available endpoint.',
     ],
     [
       'Does the API support pagination?',
-      'Check the endpoint documentation. Pagination behaviour may differ by resource and must not be assumed.',
+      'Yes, for list endpoints. Pagination can differ by resource, so check each endpoint’s documentation.',
     ],
     [
       'Can I retry failed requests?',

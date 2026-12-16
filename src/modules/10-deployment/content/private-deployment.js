@@ -33,7 +33,7 @@ export default {
     /** Chapters + "Chapters · Clarify what “private” needs to mean" (48:353701). */
     chapters([
       [
-        'Clarify what “private” needs',
+        'Define what “private” means',
         'Clarify what “private” needs to mean',
         'Private deployment can refer to different architectural arrangements. Define whether your requirement concerns network isolation, dedicated resources, tenant separation, restricted access, customer-controlled infrastructure, or another specific control.',
         keys(['Connected', 'Connected'], { width: 460 }),
@@ -45,8 +45,8 @@ export default {
         access(members, { width: 380 }),
       ],
       [
-        'Confirm feasibility before making',
-        'Confirm feasibility before making commitments',
+        'Agree feasibility before commitments',
+        'Agree feasibility before commitments are made',
         'Private deployment may affect implementation effort, integrations, maintenance, support, cost, and upgrade paths. The proposed architecture and commercial scope should be assessed and documented before approval.',
         tasks(
           3,
@@ -65,7 +65,7 @@ export default {
           checks: [
             'Translate policy requirements into explicit technical criteria.',
             'Review dependencies and operational responsibilities—not just hosting location.',
-            'Confirm feasibility, scope, and commercial implications before commitment.',
+            'Agree feasibility, scope and commercial terms before you commit.',
           ],
         },
         keySummary('Cutover Readiness Review', [76, 71, 55], ['tenant', 'network']),
@@ -81,11 +81,11 @@ export default {
     ],
     [
       'Can we operate every component ourselves?',
-      'That depends on the arrangement and supported architecture. Confirm which components are customer-managed versus Acumeet-managed.',
+      'That depends on the arrangement and supported architecture. We set out which components you manage and which Acumeet manages.',
     ],
     [
       'Is private deployment available to all customers?',
-      'Availability, eligibility, scope, and cost must be confirmed with Acumeet.',
+      'Private deployment depends on your requirements and plan. Talk to our team about eligibility, scope and cost.',
     ],
   ]),
 

@@ -17,21 +17,21 @@ export default docsPage('apiReference', {
   sections: [
     [
       'Endpoint-level detail',
-      'Each endpoint entry should identify method, path, purpose, required permissions, parameters, request body, response structure, and representative status codes.',
+      'Each endpoint lists its method, path, purpose, required permissions, parameters, request body, response structure and typical status codes.',
     ],
     [
       'Schemas and examples',
-      'Provide consistent definitions for fields, data types, required and optional values, timestamps, identifiers, and nested objects. Examples must be synthetic or appropriately sanitised.',
+      'Fields, data types, required and optional values, timestamps, identifiers and nested objects are defined consistently. All examples use sample data.',
     ],
     [
       'Versioning and deprecation',
-      'Explain how API versions are identified, how changes are communicated, and how long deprecated operations remain supported, according to the approved policy.',
+      'See how API versions are identified, how changes are announced and how long deprecated operations remain supported.',
     ],
   ],
   points: [
-    'Keep the reference generated from or checked against the implementation where possible.',
-    'Document permissions and errors for every operation.',
-    'Show version and deprecation information clearly.',
+    'Checked against the live API.',
+    'Permissions and errors for every operation.',
+    'Clear version and deprecation information.',
   ],
   related: ['apiDocumentation', 'restApis', 'authentication'],
   faq: [
@@ -41,7 +41,7 @@ export default docsPage('apiReference', {
     ],
     [
       'How often is the reference updated?',
-      'The publication process should keep the reference aligned with supported releases. Confirm the current update and versioning policy with Engineering.',
+      'The reference is updated with each supported release. Talk to our team about the versioning policy.',
     ],
     [
       'Can I rely on undocumented fields?',

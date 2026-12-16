@@ -18,7 +18,7 @@ export default {
   ...ringsHero({
     eyebrow: 'Integrations  ·  Security',
     title: 'Connect security controls to your operating model.',
-    lead: 'Security integration should fit the controls and monitoring practices your organisation already uses. Explore the key-management and security-monitoring topics below, then confirm the supported configuration with Acumeet.',
+    lead: 'Security integration should fit the controls and monitoring practices your organisation already uses. Explore the key-management and security-monitoring topics below, then work with Acumeet on the configuration that suits you.',
     primary: CONTACT('Discuss your security requirements'),
     secondary: null,
     slides: [

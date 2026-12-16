@@ -21,7 +21,7 @@ export default {
   ...ringsHero({
     eyebrow: 'High availability',
     title: TITLE,
-    lead: 'Availability planning should connect business needs with the actual architecture, dependencies, monitoring, and operational response. Acumeet can review your requirements and confirm the service commitments that apply to the proposed deployment.',
+    lead: 'Availability planning should connect business needs with the actual architecture, dependencies, monitoring, and operational response. Acumeet reviews your requirements and sets out the service commitments for your deployment.',
     primary: CONTACT('Discuss availability requirements'),
     secondary: CONTACT('Review service commitments'),
     slides: [
@@ -56,7 +56,7 @@ export default {
         ]),
       ],
       [
-        'Review dependencies and failure',
+        'Review dependencies and failure modes',
         'Review dependencies and failure modes',
         'Assess application components, storage, identity, AI services, meeting platforms, network dependencies, and other relevant services. Clarify which failures Acumeet can mitigate and which depend on third-party providers or customer infrastructure.',
         keys(['Configure', 'Configure']),
@@ -64,7 +64,7 @@ export default {
       [
         'Agree measurable commitments',
         'Agree measurable commitments',
-        'Any uptime target, service-level agreement, maintenance window, redundancy design, or failover behaviour must be supported by the actual service design and contract.',
+        'Uptime targets, service levels, maintenance windows, redundancy and failover are set out in your contract and backed by the service design.',
         analytics('This quarter', [81, 29, 50], { width: 350 }),
       ],
       [
@@ -74,7 +74,7 @@ export default {
           checks: [
             'Translate business impact into availability requirements.',
             'Assess third-party and customer-managed dependencies.',
-            'Confirm service levels and recovery behaviour in writing.',
+            'Agree service levels and recovery behaviour in writing.',
           ],
         },
         keySummary('Deployment Planning', [42, 70, 22], ['cutover', 'tenant']),
@@ -94,7 +94,7 @@ export default {
     ],
     [
       'How are service issues communicated?',
-      'Confirm the support and incident-communication process that applies to your service arrangement.',
+      'We agree a support and incident-communication process with you as part of your service agreement.',
     ],
   ]),
 

@@ -41,7 +41,7 @@ export default {
       [
         'Understand backups and restoration',
         'Understand backups and restoration',
-        'Confirm what is backed up, how often, where backups are held, how access is protected, how long they are retained, and how restoration is tested. Clarify customer responsibilities for any customer-owned storage or infrastructure.',
+        'Know what is backed up, how often, where backups are held, how access is protected, how long they are kept and how restoration is tested. Agree responsibilities for any storage or infrastructure you own.',
         keys(['Configure', 'Configure']),
       ],
       [
@@ -77,19 +77,19 @@ export default {
   faq: faq([
     [
       'What are Acumeet’s RTO and RPO?',
-      'The applicable values must be confirmed by Acumeet for the relevant deployment and contract.',
+      'RTO and RPO depend on your deployment and are set out in your contract.',
     ],
     [
       'Are backups included?',
-      'Backup coverage, location, retention, and responsibility depend on the applicable service configuration. Request confirmation for your environment.',
+      'Backup coverage, location, retention, and responsibility depend on the applicable service configuration. We document them for your environment.',
     ],
     [
       'Are disaster recovery tests performed?',
-      'Ask Acumeet to confirm the current testing approach and which evidence can be shared.',
+      'Talk to our team about how recovery is tested and which evidence we can share.',
     ],
     [
       'Does BYOS change disaster recovery responsibilities?',
-      'It can affect responsibility boundaries. Confirm who owns backup, recovery, and availability for each customer-managed component.',
+      'It can affect responsibility boundaries. We agree who owns backup, recovery and availability for each component you manage.',
     ],
   ]),
 

@@ -23,7 +23,7 @@ export default {
     eyebrow: 'Integrations  ·  Storage',
     title: 'Choose a storage approach that fits',
     accent: 'your requirements.',
-    lead: 'Storage requirements differ across organisations. Explore the storage options listed here and work with Acumeet to confirm data paths, access controls, encryption, retention, and deployment-specific responsibilities.',
+    lead: 'Storage requirements differ across organisations. Explore the storage options listed here and work with Acumeet to agree data paths, access controls, encryption, retention and responsibilities for your deployment.',
     primary: CONTACT('Discuss your storage requirements'),
   },
 
@@ -32,7 +32,7 @@ export default {
       eyebrow: 'Object storage',
       title: 'Assess Azure Blob Storage for meeting-content storage workflows.',
       body: [
-        'For environments using Azure Blob Storage, review the supported storage architecture and how meeting content may be stored, accessed, and governed. Confirm the exact configuration and account requirements for your Acumeet deployment.',
+        'For environments using Azure Blob Storage, review the supported storage architecture and how meeting content may be stored, accessed, and governed. Our team sets out the configuration and account requirements for your deployment.',
         'Evaluate storage location and access boundaries.',
         'Clarify data retention and deletion behaviour.',
         'Review operational and security responsibilities.',
@@ -44,7 +44,7 @@ export default {
       eyebrow: 'Bring your own storage',
       title: 'Keep storage decisions aligned with your organisation’s requirements.',
       body: [
-        'Bring Your Own Storage (BYOS) is an approach in which an organisation uses its own storage environment for supported data. Confirm Acumeet’s available BYOS workflow, supported providers, key handling, and operational boundaries with the team.',
+        'Bring Your Own Storage (BYOS) is an approach in which an organisation uses its own storage environment for supported data. BYOS is available on eligible plans, and our team agrees providers, key handling and responsibilities with you.',
         'Review control over storage location and access.',
         'Clarify ownership of credentials and configuration.',
         'Define responsibilities for retention, deletion, and recovery.',

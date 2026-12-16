@@ -201,7 +201,7 @@ export const govern = {
     },
     {
       q: 'Can Acumeet support compliance reporting?',
-      a: 'Available reporting depends on the governance information and controls supported by the platform. Organisations should assess these capabilities against their specific reporting requirements.',
+      a: 'Reporting draws on Acumeet’s audit logs and governance controls. Share your reporting requirements and we will show you how they can be met.',
     },
   ],
 

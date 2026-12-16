@@ -47,19 +47,19 @@ export default {
       [
         'Start with the architecture',
         'Start with the architecture and ownership',
-        'Clarify which Acumeet components, if any, would run in or connect to the customer’s Azure tenant. Confirm subscription ownership, resource ownership, networking, monitoring, and who is responsible for day-to-day operations.',
+        'Clarify which Acumeet components, if any, would run in or connect to the customer’s Azure tenant. Agree subscription and resource ownership, networking, monitoring, and who runs day-to-day operations.',
         keys(['Manage', 'Connected'], { width: 460 }),
       ],
       [
         'Review identity and permissions',
         'Review identity and permissions',
-        'Define how service identities, administrative access, least-privilege permissions, secrets, and auditability will be managed. Security and engineering teams should review the proposed permissions before any deployment.',
+        'Define how service identities, administrative access, least-privilege permissions, secrets, and auditability will be managed. Your security and engineering teams review the proposed permissions before anything is deployed.',
         access(members, { width: 380 }),
       ],
       [
-        'Confirm cost and support',
-        'Confirm cost and support responsibilities',
-        'Establish who pays for Azure resources, who monitors usage and service health, who applies changes, and how incidents are escalated. These responsibilities must be agreed before implementation.',
+        'Agree cost and support',
+        'Agree cost and support responsibilities',
+        'Establish who pays for Azure resources, who monitors usage and service health, who applies changes, and how incidents are escalated. We agree these responsibilities with you before implementation.',
         tasks(
           5,
           [
@@ -89,7 +89,7 @@ export default {
   faq: faq([
     [
       'Does Acumeet currently deploy directly into every customer’s Azure tenant?',
-      'Ask Acumeet to confirm whether this option is supported for your use case and which components are in scope.',
+      'Not for every customer. Talk to our team about whether this option fits your use case and which components would be in scope.',
     ],
     [
       'Who owns the Azure resources and costs?',
@@ -97,7 +97,7 @@ export default {
     ],
     [
       'What Azure permissions are required?',
-      'Permissions depend on the proposed architecture. Engineering and Security should document the minimum required access before configuration.',
+      'It depends on the architecture. We document the minimum access required before configuration, for your security team to review.',
     ],
   ]),
 

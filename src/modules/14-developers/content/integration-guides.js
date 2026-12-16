@@ -5,7 +5,7 @@ import { CONTACT, docsPage } from './developers';
 /** 14.07 · Integration Guides (Figma 49:157258). */
 export default docsPage('integrationGuides', {
   eyebrow: 'Step-by-step guides',
-  lead: 'Use task-focused guides to move from a defined business workflow to a tested integration. Each guide should list prerequisites, permissions, verified steps, sample requests, expected results, and troubleshooting advice.',
+  lead: 'Use task-focused guides to move from a defined business workflow to a tested integration. Each guide lists prerequisites, permissions, tested steps, sample requests, expected results and troubleshooting advice.',
   primary: CONTACT('Browse integration guides'),
   secondary: CONTACT('Suggest a guide'),
   panel: h(StepsPanel, {
@@ -20,27 +20,27 @@ export default docsPage('integrationGuides', {
   sections: [
     [
       'Guides organised by outcome',
-      'Organise guides around what developers are trying to achieve, such as connecting a supported system, retrieving supported meeting outputs, responding to events, or sending approved information to another workflow.',
+      'Guides are organised around what you want to achieve, such as connecting a supported system, retrieving meeting outputs, responding to events or sending information to another workflow.',
     ],
     [
       'Clear prerequisites and tested steps',
-      'Each guide should specify required access, configuration, scopes, dependencies, environment setup, and the expected result at every important step.',
+      'Each guide sets out the access, configuration, scopes, dependencies and environment setup you need, and the expected result at each key step.',
     ],
     [
       'Troubleshoot common issues',
-      'Include common authentication and permission failures, validation errors, rate-limit responses, configuration mistakes, and a clear path to support.',
+      'Get help with authentication and permission failures, validation errors, rate limits, configuration mistakes, and a clear path to support.',
     ],
   ],
   points: [
-    'Use one guide per practical task.',
-    'Test code samples against the current API before publishing.',
-    'Keep examples secure, minimal, and easy to adapt.',
+    'One guide per practical task.',
+    'Code samples tested against the current API.',
+    'Examples that are secure, minimal and easy to adapt.',
   ],
   related: ['apiDocumentation', 'restApis', 'webhooks', 'sdks'],
   faq: [
     [
       'Which integrations are covered?',
-      'Publish only guides for integrations and API workflows that Acumeet currently supports.',
+      'Guides cover the integrations and API workflows Acumeet currently supports.',
     ],
     [
       'Can I request a new guide?',
@@ -48,7 +48,7 @@ export default docsPage('integrationGuides', {
     ],
     [
       'Are code examples production-ready?',
-      'Examples should state whether they are illustrative or production-ready and should be tested and reviewed before publication.',
+      'Each example says whether it is illustrative or production-ready. Review and test any code before using it in production.',
     ],
   ],
 });

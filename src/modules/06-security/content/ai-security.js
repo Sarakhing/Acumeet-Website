@@ -57,12 +57,12 @@ export default {
       {
         titleSize: 44,
         title: 'Govern how AI handles meeting content',
-        lead: 'What to define about processing before storage and AI governance, and what to confirm with Acumeet.',
+        lead: 'How Acumeet handles meeting content before it is stored, and how you stay in control of AI outputs.',
       },
       [
         [
           'Processing before storage',
-          'If processing occurs before storage, define exactly which data is processed, what is stored afterward, and what temporary copies or downstream dependencies exist. Confirm the implemented sequence with Engineering.',
+          'When content is processed before storage, you should know which data is processed, what is stored afterwards, and whether any temporary copies or downstream services are involved. We walk your team through the sequence for your deployment.',
           contract(5, '91%'),
         ],
         [
@@ -92,7 +92,7 @@ export default {
       [
         [
           'Define the redaction scope',
-          'Confirm which data types and sensitive-information categories are supported, including any language, format, or context limitations.',
+          'Understand which data types and sensitive-information categories are covered, including any language, format or context limits.',
         ],
         [
           'Understand when redaction happens',
@@ -130,7 +130,7 @@ export default {
         ],
         [
           'Review responsibilities',
-          'Confirm which safeguards are provided by Acumeet, which depend on customer configuration, and which remain organisational responsibilities.',
+          'Be clear on which safeguards Acumeet provides, which depend on your configuration, and which stay with your organisation.',
           actions(
             5,
             [
@@ -158,7 +158,7 @@ export default {
         eyebrow: 'Pre-storage processing',
         title: 'Understand what happens before information',
         accent: 'is stored.',
-        lead: 'Where a workflow processes meeting content before storage, the sequence matters. Confirm which inputs are processed, which outputs are retained, whether temporary copies exist, and which downstream services are involved.',
+        lead: 'Where a workflow processes meeting content before storage, the sequence matters. We set out which inputs are processed, which outputs are kept, whether temporary copies exist, and which downstream services are involved.',
       },
       [
         [
@@ -167,13 +167,13 @@ export default {
         ],
         [
           'Identify transient and retained data',
-          'Distinguish temporary processing from persistent storage. Confirm caches, queues, logs, error traces, backups, and any other copies that may be created.',
+          'Distinguish temporary processing from persistent storage. Account for caches, queues, logs, error traces, backups and any other copies.',
         ],
         [
-          'Describe only verified behaviour',
-          'Use an approved data-flow diagram and feature specification to explain the implemented sequence.',
+          'Work from a documented data flow',
+          'We provide a data-flow diagram for your deployment so your team can see each step in the sequence.',
         ],
-        ['Key points', 'Use an approved data-flow diagram. Identify temporary copies and logging paths.'],
+        ['Key points', 'Work from a documented data flow. Identify temporary copies and logging paths.'],
       ],
     ),
 
@@ -248,36 +248,36 @@ export default {
   faq: faq([
     [
       'Does AI redaction remove every sensitive detail?',
-      'No redaction system should be represented as perfect without evidence. Explain the supported detection scope, limitations, and any required human review.',
+      'No redaction system is perfect. AI Redaction flags sensitive details for review, and we recommend a person checks redactions where the stakes are high.',
     ],
     [
       'Can AI outputs be relied on without review?',
       'AI-generated outputs may be incomplete or inaccurate. Review important decisions, actions, and regulated content according to organisational policy.',
     ],
-    ['What can AI Redaction identify?', 'The supported categories and content types must be confirmed against the current feature specification.'],
+    ['What can AI Redaction identify?', 'Talk to our team for the current list of supported categories and content types.'],
     [
       'Can redaction miss sensitive information?',
       'AI-based detection can have limitations. Organisations should test relevant scenarios and apply appropriate review controls.',
     ],
-    ['Does Acumeet automatically detect all sensitive data?', 'Confirm the supported detection scope and limitations.'],
+    ['Does Acumeet automatically detect all sensitive data?', 'No. Detection covers supported categories and has limits, so review sensitive content where it matters.'],
     [
       'Can we control which users access sensitive meetings?',
-      'Review the available permissions and access controls with Acumeet and validate the configuration for your use case.',
+      'Yes. Role-based access lets you restrict who can see sensitive meetings. We help you set it up for your use case.',
     ],
     [
       'Does pre-storage processing mean raw data is never stored?',
-      'Not necessarily. The exact sequence and all temporary or persistent copies must be confirmed with Acumeet.',
+      'Not necessarily. We document the sequence for your deployment, including any temporary or stored copies.',
     ],
-    ['Does every meeting workflow use this sequence?', 'Confirm which workflows, data types, and deployment configurations are covered.'],
+    ['Does every meeting workflow use this sequence?', 'Not always. Coverage depends on the workflow, data type and deployment, which we set out for you.'],
     [
       'Are AI-generated summaries always accurate?',
       'No. AI outputs can omit context or contain errors. Important information should be reviewed by an accountable person.',
     ],
     [
       'Does AI Governance mean Acumeet is certified to an AI standard?',
-      'No certification should be implied unless separately verified and approved.',
+      'No. AI governance describes the controls Acumeet provides, not a certification. Current certifications are listed in the Trust Center.',
     ],
-    ['Can customers define their own AI policies?', 'The available configuration and governance controls must be confirmed with Acumeet.'],
+    ['Can customers define their own AI policies?', 'You set the policies. Acumeet provides access controls, review steps and audit logs to support them. Talk to our team about the controls on your plan.'],
   ]),
 
   related: exploreSecurity(['overview', 'zeroTrust', 'identityAccess', 'dataSecurity']),

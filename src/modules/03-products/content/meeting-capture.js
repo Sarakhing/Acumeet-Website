@@ -259,7 +259,7 @@ export const meetingCapture = {
 
   /** CTA band 46:38618. */
   cta: {
-    title: 'Bring Your Meetings into Acumeet.',
+    title: 'Bring your meetings into Acumeet.',
     lead: 'Capture or import supported meeting content and make it available for the next steps in your meeting intelligence workflow.',
     primary: { label: 'Book a demo', to: ROUTES.bookDemo },
     secondary: { label: 'Explore Acumeet', to: ROUTES.products },

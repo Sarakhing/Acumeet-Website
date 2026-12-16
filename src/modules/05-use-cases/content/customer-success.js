@@ -42,7 +42,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Customer Follow-Through Takes Coordination',
+    'Customer follow-through takes coordination',
     [
       'Onboarding sessions, service reviews, escalation calls, and account check-ins often create commitments across customer success, support, product, and delivery teams. When notes and follow-ups are fragmented, teams can lose track of what was promised, what remains open, and what matters most to the customer.',
       'Customer goals, concerns, and expectations may be recorded in different formats.',
@@ -61,7 +61,7 @@ export default {
   ),
 
   /** Tabs explorer + "Explorer · How Acumeet Helps Customer Success Teams" (48:313118) — 5 tabs. */
-  explorer: explorer('How Acumeet Helps Customer', 'Success Teams', [
+  explorer: explorer('How Acumeet helps customer', 'success teams', [
     [
       'Capture customer conversations',
       'Maintain meeting records that help authorised team members revisit goals, questions, feedback, and issues raised by customers.',
@@ -109,7 +109,7 @@ export default {
   ]),
 
   /** Benefits — six cards. */
-  workflows: workflows('Key Customer Success', 'Workflows', [
+  workflows: workflows('Key customer success', 'workflows', [
     [
       'Customer onboarding',
       'Document goals, implementation discussions, questions, dependencies, and next steps agreed during onboarding meetings.',
@@ -180,7 +180,7 @@ export default {
   related: exploreUseCases(['overview', 'executiveBoardMeetings', 'riskCompliance', 'creditInvestmentCommittees']),
 
   cta: ucCta(
-    'Build Stronger Follow-Through into Every Customer Conversation',
+    'Build stronger follow-through into every customer conversation',
     'Help your team preserve customer context, coordinate commitments, and keep next steps visible. Explore how Acumeet can support your customer success meeting workflows.',
   ),
 };

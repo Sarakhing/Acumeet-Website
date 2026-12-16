@@ -124,15 +124,15 @@ export const protect = {
   faq: [
     {
       q: 'What is secure AI meeting software?',
-      a: 'Secure AI meeting software helps organisations capture and process meeting information while considering data protection, access permissions and the handling of sensitive content.',
+      a: 'Secure AI meeting software captures and processes meeting information with data protection, access permissions and careful handling of sensitive content built in.',
     },
     {
       q: 'How does Acumeet help protect sensitive meeting data?',
-      a: "Acumeet's relevant capabilities include AI redaction and enterprise data-control options. The exact protection available depends on the features deployed and the organisation's configuration.",
+      a: "Acumeet protects sensitive meeting data with AI Redaction, role-based access and enterprise data controls such as customer-managed storage and keys on eligible plans. Protection depends on the features you deploy and how they are configured.",
     },
     {
       q: 'Does Acumeet guarantee regulatory compliance?',
-      a: "No software platform should be presented as guaranteeing compliance on its own. Compliance depends on the platform's actual controls, how it is configured and how the organisation uses it within its policies and applicable legal requirements.",
+      a: "No. No software can guarantee compliance on its own. Acumeet provides controls that support your compliance work, and the result depends on how they are configured and used within your policies and legal requirements.",
     },
     {
       q: "How can enterprises learn more about Acumeet's security controls?",

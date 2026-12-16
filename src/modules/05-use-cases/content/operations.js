@@ -30,7 +30,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Operational Decisions Need Consistent Follow-Up',
+    'Operational decisions need consistent follow-up',
     [
       'Daily operations reviews, service meetings, incident discussions, and process improvement sessions generate decisions that teams must carry into their work. When records are fragmented or responsibilities are unclear, issues can be revisited repeatedly and important next steps may be delayed.',
       'Operational updates and blockers are captured inconsistently across teams.',
@@ -49,7 +49,7 @@ export default {
   ),
 
   /** Tabs explorer + "Explorer · How Acumeet Helps Operations Teams" (48:313659) — 5 tabs. */
-  explorer: explorer('How Acumeet Helps Operations', 'Teams', [
+  explorer: explorer('How Acumeet helps operations', 'teams', [
     [
       'Capture operational discussions',
       'Keep meeting records that help teams revisit service updates, process issues, blockers, and decisions.',
@@ -97,7 +97,7 @@ export default {
   ]),
 
   /** Benefits — six cards. */
-  workflows: workflows('Key Operations', 'Workflows', [
+  workflows: workflows('Key operations', 'workflows', [
     [
       'Daily operations reviews',
       'Summarise status updates, priorities, blockers, and actions that teams agree to address during the day.',
@@ -164,7 +164,7 @@ export default {
   related: exploreUseCases(['overview', 'executiveBoardMeetings', 'riskCompliance', 'creditInvestmentCommittees']),
 
   cta: ucCta(
-    'Make Operational Meetings Easier to Act On',
+    'Make operational meetings easier to act on',
     'Help teams keep decisions, responsibilities, and next steps visible after every operational review. Explore how Acumeet can support your operations meeting workflows.',
   ),
 };

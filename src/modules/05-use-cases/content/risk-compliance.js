@@ -37,7 +37,7 @@ export default {
 
   /** Split (48:305884). */
   challenge: challenge(
-    'The Challenge: Decisions and Follow-Ups Must Stay Visible',
+    'Decisions and follow-ups must stay visible',
     [
       'Risk reviews, compliance meetings, control assessments, and issue-escalation discussions can involve many stakeholders and complex follow-up work. When records are spread across notes, email threads, and individual files, it can become harder to track what was discussed, who owns an action, and what still requires review.',
       'Risk discussions and agreed responses may be documented inconsistently.',
@@ -56,7 +56,7 @@ export default {
   ),
 
   /** Tabs explorer (48:305931) + "✓ Explorer · How Acumeet Helps" (48:309567). */
-  explorer: explorer('How Acumeet', 'Helps', [
+  explorer: explorer('How Acumeet', 'helps', [
     [
       'Capture key discussions',
       'Maintain meeting records that help authorised participants revisit topics, context, and issues raised.',
@@ -99,7 +99,7 @@ export default {
   ]),
 
   /** Benefits (48:305935). */
-  workflows: workflows('Key', 'Workflows', [
+  workflows: workflows('Key', 'workflows', [
     ['Risk review meetings', 'Capture discussions about identified risks, proposed responses, owners, and follow-up items.'],
     [
       'Compliance programme reviews',
@@ -133,7 +133,7 @@ export default {
 
   /** Split (48:305986). */
   note: note(
-    'Support for Sensitive Workflows',
+    'Support for sensitive workflows',
     'Risk and compliance meetings may contain confidential, commercially sensitive, or regulated information. Organisations should apply appropriate consent practices, access restrictions, retention rules, and internal policies when using any meeting intelligence system.',
     redaction(
       6,
@@ -158,7 +158,7 @@ export default {
     ['Can teams track remediation discussions?', 'Acumeet can help document actions and responsibilities discussed in meetings.'],
     [
       'Is Acumeet suitable for sensitive meetings?',
-      "Suitability depends on your organisation's requirements and the product's verified security, access, consent, and retention capabilities. Review these requirements before use.",
+      "Acumeet is built for sensitive meetings, with security, access, consent and retention controls. We review your requirements with you before rollout.",
     ],
     [
       'How can we evaluate Acumeet for our team?',
@@ -170,7 +170,7 @@ export default {
   related: exploreUseCases(['creditInvestmentCommittees', 'audit', 'fraudAml', 'projectGovernance']),
 
   cta: ucCta(
-    'Make Risk Discussions Easier to Follow Through',
+    'Make risk discussions easier to follow through',
     'Help your team preserve the context of important discussions, make responsibilities visible, and maintain continuity from one review to the next. Explore how Acumeet can support your risk and compliance meeting workflows.',
   ),
 };

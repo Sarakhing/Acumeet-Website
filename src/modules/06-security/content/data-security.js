@@ -49,7 +49,7 @@ export default {
       [
         'Customer-managed keys and storage',
         'Customer-managed keys and storage',
-        'BYOK and BYOS can involve additional customer responsibilities and architecture requirements. Confirm supported providers, key or credential handling, supported data types, and current product availability.',
+        'BYOK and BYOS can involve additional customer responsibilities and architecture requirements. We agree supported providers, key and credential handling, and data types with your team before anything is switched on.',
         actions(3, [
           ['Rotate the storage access keys', 'Today'],
           ['Review privileged role assignments', 'Jun 12'],
@@ -59,7 +59,7 @@ export default {
       [
         'Data location and lifecycle',
         'Data location and lifecycle',
-        'Data residency should be assessed alongside processing, backups, logs, and retention—not only the primary storage location. Confirm the documented data flows and applicable contractual commitments.',
+        'Data residency should be assessed alongside processing, backups, logs, and retention—not only the primary storage location. We document the data flows for your configuration and reflect them in your contract.',
         retention(
           [
             ['Recordings', '90 days'],
@@ -77,7 +77,7 @@ export default {
           checks: [
             'Ask for the current data-flow and encryption documentation.',
             'Clarify customer and Acumeet responsibilities for keys and storage.',
-            'Confirm data location, retention, and deletion behaviour by data type.',
+            'Agree data location, retention and deletion for each type of data.',
           ],
         },
         summary('Access Review Meeting', [46, 71, 45], [
@@ -93,7 +93,7 @@ export default {
         eyebrow: 'Encryption at rest',
         title: 'Protect stored data with verified',
         accent: 'encryption controls.',
-        lead: 'Encryption at rest helps protect stored information if the underlying storage media or files are accessed outside their intended boundary. Review which Acumeet data stores are encrypted, the applicable mechanisms, and how keys are managed.',
+        lead: 'Encryption at rest helps protect stored information if the underlying storage media or files are accessed outside their intended boundary. We document which Acumeet data stores are encrypted, the mechanisms used and how keys are managed.',
       },
       [
         [
@@ -103,7 +103,7 @@ export default {
         ],
         [
           'Understand key management',
-          'Confirm who manages encryption keys, how keys are protected and rotated, and what responsibilities sit with Acumeet versus the customer.',
+          'We set out who manages encryption keys, how keys are protected and rotated, and which responsibilities sit with Acumeet and which with your team.',
           keys(['Configure', 'Configure']),
         ],
         [
@@ -136,7 +136,7 @@ export default {
         eyebrow: 'Encryption in transit',
         title: 'Protect information as it moves',
         accent: 'between systems.',
-        lead: 'Encryption in transit helps protect information exchanged between users, Acumeet components, and supported integrations. Confirm the protocols, endpoints, and data flows covered by the current implementation.',
+        lead: 'Encryption in transit helps protect information exchanged between users, Acumeet components, and supported integrations. We can share the protocols, endpoints and data flows covered for your deployment.',
       },
       [
         [
@@ -145,7 +145,7 @@ export default {
         ],
         [
           'Verify protocol and certificate handling',
-          'Confirm the approved transport protocols, minimum versions, certificate validation, and configuration for each relevant path.',
+          'Review the transport protocols, minimum versions, certificate validation and configuration for each connection path.',
         ],
         [
           'Review external dependencies',
@@ -161,7 +161,7 @@ export default {
         eyebrow: 'BYOK',
         title: 'Assess customer-managed key requirements for',
         accent: 'your environment.',
-        lead: 'Bring Your Own Key (BYOK) is relevant to organisations that need greater involvement in encryption-key management. Confirm which key providers and workflows Acumeet supports, how keys are protected and used, and what happens when a key is rotated, revoked, or unavailable.',
+        lead: 'Bring Your Own Key (BYOK) is relevant to organisations that need greater involvement in encryption-key management. We walk your team through supported key providers, how keys are protected and used, and what happens when a key is rotated, revoked or unavailable.',
       },
       [
         [
@@ -176,7 +176,7 @@ export default {
         ],
         [
           'Plan failure and lifecycle behaviour',
-          'Confirm the effect of key rotation, revocation, permissions changes, or key-service outages on reading, writing, processing, and recovering data.',
+          'Understand how key rotation, revocation, permission changes or key-service outages affect reading, writing, processing and recovering data.',
           audit(
             [
               ['08:54', 'Downloaded recording', 'Fredelina Augustus'],
@@ -189,7 +189,7 @@ export default {
         ],
         [
           'Key points',
-          'Confirm supported key providers and product availability. Document key custody, access, rotation, and revocation. Test failure scenarios before production use.',
+          'Agree key providers and availability. Document key custody, access, rotation and revocation. Test failure scenarios before go-live.',
           summary('Architecture Review', [52, 65, 27], [
             'Security confirmed MFA is enforced for administrators.',
             'The access review found three stale accounts.',
@@ -204,22 +204,22 @@ export default {
         eyebrow: 'BYOS',
         title: 'Evaluate customer-owned storage for',
         accent: 'meeting data.',
-        lead: 'Bring Your Own Storage (BYOS) is intended for organisations that want to assess the use of their own storage environment for supported Acumeet data. Confirm supported providers, data flows, credentials, and operational responsibilities.',
+        lead: 'Bring Your Own Storage (BYOS) is intended for organisations that want to assess the use of their own storage environment for supported Acumeet data. We agree supported providers, data flows, credentials and operational responsibilities with you.',
       },
       [
         [
-          'Confirm data coverage',
+          'Define data coverage',
           'Identify which files or meeting artefacts are stored in customer-owned storage and which metadata, processing outputs, logs, or backups may remain elsewhere.',
         ],
         [
           'Secure the connection',
-          'Confirm the approved access method, least-privilege permissions, credential or secret handling, and revocation process.',
+          'Agree the access method, least-privilege permissions, credential handling and revocation process.',
         ],
         [
           'Define operational ownership',
           'Document responsibility for storage availability, backup, retention, deletion, monitoring, and incident response.',
         ],
-        ['Key points', 'Confirm provider support and credential protection. Document lifecycle and recovery responsibilities.'],
+        ['Key points', 'Agree provider support and credential protection. Document lifecycle and recovery responsibilities.'],
       ],
     ),
 
@@ -243,7 +243,7 @@ export default {
           keys(['Configure', 'Configure']),
         ],
         [
-          'Obtain documented confirmation',
+          'Get it in writing',
           'Record approved locations, exceptions, retention behaviour, and applicable contractual commitments.',
           actions(
             5,
@@ -257,7 +257,7 @@ export default {
         ],
         [
           'Key points',
-          'Confirm locations by data category and service. Include backups, logs, and processing dependencies. Document exceptions and contractual commitments.',
+          'Map locations by data category and service, including backups, logs and processing. Document exceptions and contractual commitments.',
           summary('Incident Response Sync', [57, 70, 52], [
             'Storage keys will be rotated this week.',
             'Security confirmed MFA is enforced for administrators.',
@@ -268,31 +268,31 @@ export default {
   ],
 
   faq: faq([
-    ['Is all Acumeet data encrypted?', 'Ask Acumeet for the current encryption scope and exceptions.'],
+    ['Is all Acumeet data encrypted?', 'Acumeet encrypts data in transit and at rest. We can share the current encryption scope, including any exceptions, as part of your security review.'],
     [
       'Does BYOK mean Acumeet never handles keys?',
-      'That depends on the implementation. Confirm key custody, key use, secret storage, and responsibilities with Acumeet.',
+      'Not always. It depends on how BYOK is set up for you. We document key custody, key use, secret storage and responsibilities before go-live.',
     ],
     [
       'Does BYOS keep all data in our storage?',
-      'Not necessarily. Confirm the data types and supporting metadata, logs, processing, and backup locations for the selected configuration.',
+      'Not necessarily. Some metadata, logs, processing and backups can sit elsewhere. We document exactly what is stored where for your configuration.',
     ],
-    ['Are backups encrypted?', 'Confirm backup coverage and encryption controls separately.'],
+    ['Are backups encrypted?', 'Backup coverage and encryption are covered in your security review, separately from primary storage.'],
     [
       'Are all third-party connections covered?',
-      'Review each data path and dependency; do not assume every integration has identical controls.',
+      'Controls can differ by integration, so we review each data path and dependency with you.',
     ],
-    ['Which key providers are supported?', 'Confirm the current supported providers and deployment configurations with Acumeet.'],
+    ['Which key providers are supported?', 'Supported key providers depend on your deployment. Talk to our team for the current list.'],
     [
       'What happens if a key is revoked?',
-      'The behaviour depends on the design and must be documented before BYOK is used in production.',
+      'It depends on the design. We document and test revocation behaviour with you before BYOK goes into production.',
     ],
-    ['Which storage providers are supported?', 'Confirm the current supported providers and configurations with Acumeet.'],
+    ['Which storage providers are supported?', 'Supported storage providers depend on your deployment. Talk to our team for the current list.'],
     [
       'Does BYOS change backup responsibility?',
-      'It may. Confirm backup, recovery, and availability responsibilities for each storage component.',
+      'It can. We agree backup, recovery and availability responsibilities for each storage component.',
     ],
-    ['Where is Acumeet data hosted?', 'The applicable locations must be confirmed for the chosen configuration by Acumeet.'],
+    ['Where is Acumeet data hosted?', 'Hosting locations depend on your chosen deployment. We set them out in writing during onboarding.'],
   ]),
 
   /** Explore more — three cards in Figma. */

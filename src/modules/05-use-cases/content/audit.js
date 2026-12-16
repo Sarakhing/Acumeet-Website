@@ -38,7 +38,7 @@ export default {
 
   /** Split (48:305360). */
   challenge: challenge(
-    'The Challenge: Audit Follow-Through Depends on Clear Records',
+    'Audit follow-through depends on clear records',
     [
       'Audit planning, status reviews, walkthroughs, and remediation meetings can generate detailed discussions and many follow-up tasks. When meeting notes are fragmented or actions are not clearly recorded, teams may spend additional time confirming what was discussed, who is responsible, and which items need to be revisited.',
       'Findings and recommendations may be captured inconsistently across meeting records.',
@@ -57,7 +57,7 @@ export default {
   ),
 
   /** Tabs explorer + "✓ Explorer · How Acumeet Helps" (48:310377). */
-  explorer: explorer('How Acumeet', 'Helps', [
+  explorer: explorer('How Acumeet', 'helps', [
     [
       'Capture audit discussions',
       'Create a meeting record that helps authorised participants revisit the topics, questions, and context discussed.',
@@ -100,7 +100,7 @@ export default {
   ]),
 
   /** Benefits. */
-  workflows: workflows('Key', 'Workflows', [
+  workflows: workflows('Key', 'workflows', [
     [
       'Audit planning meetings',
       'Document the scope and priorities discussed, responsibilities assigned, and items requiring further preparation.',
@@ -134,7 +134,7 @@ export default {
 
   /** Split. */
   note: note(
-    'Support for Audit Governance',
+    'Support for audit governance',
     'Audit records may contain confidential business information, sensitive findings, or regulated data. Organisations should apply their own requirements for access, retention, review, evidence handling, and approval of formal audit records. Acumeet can support meeting documentation and follow-through.',
     redaction(
       6,
@@ -171,7 +171,7 @@ export default {
   related: exploreUseCases(['fraudAml', 'projectGovernance', 'customerStrategy', 'sales']),
 
   cta: ucCta(
-    'Keep Audit Actions Visible from Discussion to Follow-Up',
+    'Keep audit actions visible from discussion to follow-up',
     'Give your team a clearer record of audit discussions, agreed next steps, and follow-up responsibilities. Explore how Acumeet can support your audit meeting workflow.',
   ),
 };

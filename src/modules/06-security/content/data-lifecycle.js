@@ -102,7 +102,7 @@ export default {
       [
         'Policy ownership',
         'Policy ownership',
-        'Assign responsibility for defining, approving, applying, and reviewing lifecycle policies. Confirm which policies are configurable and which are fixed by the service or contract.',
+        'Assign responsibility for defining, approving, applying, and reviewing lifecycle policies. We show you which policies you can configure and which are set by the service or your contract.',
         actions(4, [
           ['Share the penetration test summary', 'Today'],
           ['Revoke access for leavers from last month', 'Jun 12'],
@@ -116,7 +116,7 @@ export default {
           checks: [
             'Define policies by data type, not just by account.',
             'Account for derived data, logs, backups, and connected systems.',
-            'Confirm deletion timing and exceptions in writing.',
+            'Agree deletion timing and exceptions in writing.',
           ],
         },
         summary('Incident Response Sync', [41, 66, 20], [
@@ -132,7 +132,7 @@ export default {
         eyebrow: 'Retention',
         title: 'Keep information for a defined and',
         accent: 'defensible period.',
-        lead: 'Retention policies should reflect business needs, legal obligations, and data minimisation. Confirm which retention controls Acumeet supports and how they apply to recordings, transcripts, summaries, metadata, logs, and backups.',
+        lead: 'Retention policies should reflect business needs, legal obligations, and data minimisation. Acumeet lets administrators set retention periods, and we document how they apply to recordings, transcripts, summaries, metadata, logs and backups.',
       },
       [
         [
@@ -142,7 +142,7 @@ export default {
         ],
         [
           'Clarify policy enforcement',
-          'Confirm whether retention is configurable by administrators, applied automatically, or governed by contractual/service defaults.',
+          'Decide which retention rules administrators set, which apply automatically and which follow contract or service defaults.',
           access(
             [
               ['Faith Oluwale', 'Admin'],
@@ -168,7 +168,7 @@ export default {
         ],
         [
           'Key points',
-          'Document data category, retention period, and policy owner. Confirm actual settings and enforcement behaviour. Review exceptions and downstream copies.',
+          'Document data category, retention period, and policy owner. Check the live settings and how they are enforced. Review exceptions and downstream copies.',
           summary('Incident Response Sync', [48, 64, 24], [
             'Storage keys will be rotated this week.',
             'Security confirmed MFA is enforced for administrators.',
@@ -183,12 +183,12 @@ export default {
         eyebrow: 'Archiving',
         title: 'Preserve information that must remain available',
         accent: 'for reference.',
-        lead: 'Archiving can help organisations retain selected information for longer-term reference while separating it from everyday workflows. Confirm whether Acumeet supports archiving and how archived information is stored, accessed, and governed.',
+        lead: 'Archiving can help organisations retain selected information for longer-term reference while separating it from everyday workflows. Acumeet’s meeting archive keeps selected records available, with clear rules for how they are stored, accessed and governed.',
       },
       [
         [
           'Define what can be archived',
-          'Confirm which data types are eligible, who can initiate archiving, and whether archiving is automatic or administrator-controlled.',
+          'Decide which data types can be archived, who can archive them, and whether archiving is automatic or run by administrators.',
         ],
         [
           'Understand access and retrieval',
@@ -200,7 +200,7 @@ export default {
         ],
         [
           'Key points',
-          'Confirm archiving is a supported product capability. Clarify access, retrieval, retention, and deletion behaviour.',
+          'Agree access, retrieval, retention and deletion rules for archived records.',
         ],
       ],
     ),
@@ -211,7 +211,7 @@ export default {
         eyebrow: 'Secure deletion',
         title: 'Remove data through a defined and',
         accent: 'verifiable process.',
-        lead: 'Secure deletion should account for the original data and relevant copies, derived artefacts, metadata, and downstream systems. Confirm Acumeet’s deletion workflow, timing, verification, and any limitations before making specific guarantees.',
+        lead: 'Secure deletion should account for the original data and relevant copies, derived artefacts, metadata, and downstream systems. We document the deletion workflow, timing, verification and any limitations for your deployment.',
       },
       [
         [
@@ -234,7 +234,7 @@ export default {
         ],
         [
           'Document timing and exceptions',
-          'Confirm when deletion is completed, what happens to backups, how legal holds or technical constraints apply, and what confirmation can be provided.',
+          'Know when deletion completes, what happens to backups, how legal holds apply, and what confirmation you receive.',
           audit(
             [
               ['10:09', 'Applied legal hold', 'Admin'],
@@ -247,7 +247,7 @@ export default {
         ],
         [
           'Key points',
-          'Define deletion scope and exceptions clearly. Confirm key-destruction behaviour separately if relevant.',
+          'Define deletion scope and exceptions clearly. If you use customer-managed keys, agree key-destruction behaviour too.',
           summary('Access Review Meeting', [53, 69, 49], [
             'The access review found three stale accounts.',
             'Storage keys will be rotated this week.',
@@ -286,34 +286,34 @@ export default {
   ],
 
   faq: faq([
-    ['Can we configure retention periods?', 'The available retention settings and scope must be confirmed with Acumeet.'],
+    ['Can we configure retention periods?', 'Yes. Acumeet offers 30, 90 and 180-day retention, or a custom period, for applicable storage configurations.'],
     [
       'Does deleting a meeting delete every copy immediately?',
-      'Confirm deletion behaviour, propagation, and exceptions for the relevant data types.',
+      'Not always. Copies in backups and connected systems can follow their own schedules. We document how deletion propagates and any exceptions.',
     ],
     [
       'Does archiving equal deletion?',
       'No. Archiving generally preserves information for later access; deletion is a separate lifecycle action.',
     ],
-    ['Can administrators set custom retention periods?', 'The supported configuration options must be confirmed with Acumeet.'],
+    ['Can administrators set custom retention periods?', 'Yes. Alongside the 30, 90 and 180-day options, a custom period is available for applicable storage configurations.'],
     [
       'Are logs and backups covered by the same retention policy?',
-      'Not necessarily. Confirm retention separately for each relevant data category.',
+      'Not necessarily. Logs and backups can have their own retention, which we set out for each data category.',
     ],
-    ['Does Acumeet currently support archiving?', 'Confirm current availability and scope with Acumeet.'],
+    ['Does Acumeet currently support archiving?', 'Yes. Acumeet includes a meeting archive. Talk to our team about scope for your plan.'],
     [
       'Is archived data automatically deleted later?',
-      'Only if the configured policy and supported behaviour establish that outcome; confirm it with Acumeet.',
+      'Only if your retention policy says so. Archived records follow the policy you configure.',
     ],
     [
       'Is deletion immediate?',
-      'Timing varies by data type and system. Acumeet should confirm the applicable process and any backup or legal-hold exceptions.',
+      'Timing varies by data type and system. We set out the process, including any backup or legal-hold exceptions.',
     ],
-    ['Does deleting a meeting remove derived summaries too?', 'Confirm the deletion scope for each related artefact and downstream copy.'],
-    ['Can we obtain deletion confirmation?', 'Available confirmation or audit evidence must be confirmed with Acumeet.'],
+    ['Does deleting a meeting remove derived summaries too?', 'We document the deletion scope for each related artefact, such as summaries and transcripts, and any downstream copies.'],
+    ['Can we obtain deletion confirmation?', 'Talk to our team about the deletion confirmation and audit evidence available for your plan.'],
     [
       'Can Acumeet enforce our internal data lifecycle policy?',
-      'The enforceable controls and configuration options must be mapped and confirmed with Acumeet.',
+      'We map your policy to Acumeet’s retention, archive and deletion controls, and show where manual steps are still needed.',
     ],
     [
       'Who is responsible for lifecycle policy compliance?',

@@ -102,8 +102,8 @@ export default {
 
   /** Statement (48:289548). */
   statement: disclaimer(
-    'A Documentation Aid, Not a Credit',
-    'Decision Engine',
+    'Your committee makes the decision.',
+    'Acumeet keeps the record.',
     'Acumeet supports meeting documentation and knowledge retrieval. Credit analysis, risk evaluation and lending approvals remain with authorised personnel and approved systems.',
   ),
 
@@ -112,5 +112,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Create Clearer Records of Credit Committee Decisions'),
+  cta: industryCta('Create clearer records of credit committee decisions'),
 };

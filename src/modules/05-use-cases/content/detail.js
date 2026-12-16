@@ -56,7 +56,7 @@ export const workflows = (title, accent, cards) => ({
   }),
 });
 
-/** "The Challenge: …" split — pink rings panel on the left, intro paragraph + three plain lines. */
+/** "…" split — pink rings panel on the left, intro paragraph + three plain lines. */
 export const challenge = (title, paragraphs, content) => ({
   size: 'standard',
   reverse: true,
@@ -73,7 +73,7 @@ export const outcomes = (title, lines, content) => ({
   visual: { tint: 'blue', pattern: { type: 'dots', size: 'explorer' }, content },
 });
 
-/** Closing note split ("Support for Sensitive Workflows", 05.01–05.05) — lilac hairlines panel on the left. */
+/** Closing note split ("Support for sensitive workflows", 05.01–05.05) — lilac hairlines panel on the left. */
 export const note = (title, body, content) => ({
   size: 'standard',
   reverse: true,

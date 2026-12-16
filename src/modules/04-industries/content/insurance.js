@@ -109,7 +109,7 @@ export default {
   /** 06 · Use Appropriate Information Safeguards (48:289362). */
   note: {
     title: 'Use appropriate information safeguards',
-    body: 'Insurance meetings may involve confidential customer or claim information. Follow internal policies and validate Acumeet’s available access, retention and data-handling controls before processing sensitive information.',
+    body: 'Insurance meetings may involve confidential customer or claim information. Acumeet’s access, retention and data-handling controls help you treat it in line with your internal policies.',
     ctas: NOTE_CTAS,
   },
 
@@ -118,5 +118,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Make Insurance Meetings More Structured and Actionable'),
+  cta: industryCta('Make insurance meetings more structured and actionable'),
 };

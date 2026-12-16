@@ -60,7 +60,7 @@ export default {
       [
         'Understand the service boundary',
         'Understand the service boundary',
-        'Before onboarding, confirm which components Acumeet operates, what your administrators manage, how data is handled, and which service and support commitments apply to your agreement.',
+        'Before onboarding, we set out which components Acumeet operates, what your administrators manage, how data is handled, and the service and support commitments in your agreement.',
         keys(['Configure', 'Configure']),
       ],
       [
@@ -70,7 +70,7 @@ export default {
           checks: [
             'Reduce the need for your team to manage the application infrastructure directly.',
             'Plan access, integrations, and governance as part of rollout.',
-            'Confirm the service boundary and contractual commitments before launch.',
+            'Agree the service boundary and contractual commitments before launch.',
           ],
         },
         keySummary('Architecture Review', [62, 75, 57], ['network', 'cutover']),
@@ -82,11 +82,11 @@ export default {
   faq: faq([
     [
       'What does Cloud Hosted mean?',
-      'It refers to an Acumeet-hosted service approach. The exact architecture, hosting location, and service commitments should be confirmed with Acumeet.',
+      'It refers to an Acumeet-hosted service approach. We set out the architecture, hosting location and service commitments for your agreement.',
     ],
     [
       'Do we need to manage Azure infrastructure?',
-      'That depends on the selected service configuration. Acumeet should confirm which infrastructure responsibilities sit with the service provider and which remain with the customer.',
+      'That depends on the selected service configuration. Acumeet manages the application infrastructure, and we set out any responsibilities that stay with your team.',
     ],
     [
       'Can cloud-hosted Acumeet meet our policies?',

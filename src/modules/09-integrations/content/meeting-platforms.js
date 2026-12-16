@@ -51,7 +51,7 @@ export default {
       eyebrow: 'Microsoft Teams meeting workflows',
       title: 'Carry the outcomes of Teams conversations beyond the call.',
       body: [
-        'Explore how a supported Teams workflow can help teams organise meeting summaries, decisions, and next steps in Acumeet. Confirm tenant permissions, meeting types, and supported connection methods with the Acumeet team.',
+        'Explore how a supported Teams workflow can help teams organise meeting summaries, decisions, and next steps in Acumeet. The Acumeet team helps you set up tenant permissions, meeting types and the connection method.',
         'Keep key meeting outcomes easier to find.',
         'Help teams maintain context after a discussion.',
         'Review setup and permission requirements before rollout.',
@@ -66,7 +66,7 @@ export default {
         'Connect supported Zoom meeting workflows with Acumeet to help organise the knowledge and actions that come out of a conversation. Available behaviour may depend on account configuration, meeting setup, and permissions.',
         'Make meeting outcomes easier to revisit.',
         'Help teams identify decisions and next steps.',
-        'Confirm supported meeting scenarios before deployment.',
+        'Agree the meeting scenarios to cover before deployment.',
       ],
       cta: CONTACT('Ask about Zoom'),
       visual: capture(
@@ -83,7 +83,7 @@ export default {
       eyebrow: 'Google Meet meeting workflows',
       title: 'Keep the value of a Google Meet conversation after the call.',
       body: [
-        'Explore how Google Meet workflows could feed the meeting knowledge your team needs to retrieve, review, and act on. The exact connection method and supported meeting scenarios should be confirmed with Acumeet.',
+        'Explore how Google Meet workflows could feed the meeting knowledge your team needs to retrieve, review, and act on. Our team can take you through the connection method and the meeting scenarios covered.',
         'Reduce reliance on scattered notes.',
         'Make decisions and actions easier to review.',
         'Plan access and permission requirements up front.',

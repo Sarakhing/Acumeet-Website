@@ -33,7 +33,7 @@ export default {
   ...ringsHero({
     eyebrow: 'Integrations  ·  Project management',
     title: 'Turn meeting decisions into delivery.',
-    lead: 'Meeting decisions are more valuable when they lead to owned, trackable work. Explore the project-management tools below and confirm the supported method for transferring action items or meeting context into your team’s delivery workflow.',
+    lead: 'Meeting decisions are more valuable when they lead to owned, trackable work. Explore the project-management tools below to move action items and meeting context into your team’s delivery workflow.',
     primary: CONTACT('Discuss your project management requirements'),
     secondary: null,
     slides: [
@@ -70,7 +70,7 @@ export default {
       eyebrow: 'Issue and project tracking',
       title: 'Carry meeting actions into Jira workflows.',
       body: [
-        'Explore supported ways to map meeting decisions and action items to Jira issues or project workflows. Confirm whether the connection creates issues, links existing records, or shares information through another supported method.',
+        'Explore supported ways to map meeting decisions and action items to Jira issues or project workflows. Our team can show you whether the connection creates issues, links existing records or shares information another way.',
         'Make next steps easier to track.',
         'Clarify ownership and follow-up.',
         'Align the workflow with your team’s Jira conventions.',
@@ -86,7 +86,7 @@ export default {
       eyebrow: 'Work management',
       title: 'Help meeting actions move into Asana.',
       body: [
-        'Assess how meeting action items and decisions could fit into supported Asana tasks and project workflows. Confirm the available actions, field mapping, and permission model for your environment.',
+        'Assess how meeting action items and decisions could fit into supported Asana tasks and project workflows. We agree the actions, field mapping and permissions for your environment with you.',
         'Connect discussion outcomes to task follow-up.',
         'Make responsibilities clearer.',
         'Keep task creation aligned with team processes.',
@@ -109,7 +109,7 @@ export default {
         'Explore whether meeting outcomes can be mapped into your Monday.com boards and work items through a supported integration route. The workflow should be designed around the fields, ownership rules, and permissions your teams use.',
         'Support visibility of agreed next steps.',
         'Map information to existing boards and columns.',
-        'Confirm workflow fit before rollout.',
+        'Check workflow fit before rollout.',
       ],
       cta: CONTACT('Ask about Monday.com'),
       visual: list(3, [
@@ -122,7 +122,7 @@ export default {
       eyebrow: 'Boards and cards',
       title: 'Turn agreed actions into Trello cards where supported.',
       body: [
-        'Explore a workflow for connecting meeting action items with Trello boards and cards. Confirm whether the supported approach can create or update cards, assign owners, or simply share meeting context.',
+        'Explore a workflow for connecting meeting action items with Trello boards and cards. Our team can show you whether it creates or updates cards, assigns owners or shares meeting context.',
         'Make action items visible in team boards.',
         'Keep follow-up tied to agreed decisions.',
         'Set expectations for integration capabilities.',

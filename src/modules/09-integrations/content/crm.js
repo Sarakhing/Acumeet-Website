@@ -21,7 +21,7 @@ export default {
     eyebrow: 'Integrations  ·  CRM',
     title: 'Connect meeting outcomes with',
     accent: 'customer context.',
-    lead: 'Customer conversations create valuable context for sales, account management, and customer success. Explore the CRM options below and confirm how supported workflows can help teams associate meeting outcomes with customer records and follow-up activities.',
+    lead: 'Customer conversations create valuable context for sales, account management, and customer success. Explore the CRM options below to link meeting outcomes with customer records and follow-up activities.',
     primary: CONTACT('Discuss your CRM requirements'),
     height: 907,
     copyHeight: 366,
@@ -50,7 +50,7 @@ export default {
       eyebrow: 'Customer relationship management',
       title: 'Keep customer conversations connected to account workflows.',
       body: [
-        'Explore a supported Salesforce workflow for bringing relevant meeting outcomes into customer and account processes. Confirm which objects, fields, permissions, and actions are supported before committing to a specific workflow.',
+        'Explore a supported Salesforce workflow for bringing relevant meeting outcomes into customer and account processes. Our team takes you through the objects, fields, permissions and actions involved before you choose a workflow.',
         'Help teams retain context around customer conversations.',
         'Clarify follow-up ownership and record placement.',
         'Review permissions and data-mapping needs.',

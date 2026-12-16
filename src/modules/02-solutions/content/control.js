@@ -58,7 +58,7 @@ export const control = {
       {
         icon: databaseGreen24,
         tone: 'green',
-        body: 'Your organisation should assess the full data flow—including processing, metadata, temporary files, and backups—when determining whether a storage arrangement meets its residency obligations.',
+        body: 'Residency depends on the full data flow, including processing, metadata, temporary files and backups, not just where files are stored. We map it with you.',
       },
     ],
   },

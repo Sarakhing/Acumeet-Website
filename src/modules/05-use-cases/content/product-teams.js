@@ -53,7 +53,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Product Context Is Spread Across Conversations',
+    'Product context is spread across conversations',
     [
       'Product decisions often depend on input from customers, design, engineering, sales, support, and leadership. When the reasoning behind a feature request, prioritisation choice, or scope decision is difficult to find later, teams may repeat discussions or lose sight of the context behind their plans.',
       'Customer feedback and discovery insights are scattered across interviews and internal discussions.',
@@ -69,7 +69,7 @@ export default {
   ),
 
   /** Tabs explorer + "Explorer · How Acumeet Helps Product Teams" (48:314321) — 5 tabs. */
-  explorer: explorer('How Acumeet Helps Product', 'Teams', [
+  explorer: explorer('How Acumeet helps product', 'teams', [
     [
       'Capture discovery and research discussions',
       'Keep meeting records that help teams revisit customer needs, pain points, questions, and feedback raised during research and discovery.',
@@ -122,7 +122,7 @@ export default {
   ]),
 
   /** Benefits — six cards. */
-  workflows: workflows('Key Product Team', 'Workflows', [
+  workflows: workflows('Key product team', 'workflows', [
     [
       'Product discovery',
       'Capture discussions about customer problems, use cases, assumptions, and questions requiring further validation.',
@@ -190,7 +190,7 @@ export default {
   related: exploreUseCases(['overview', 'executiveBoardMeetings', 'riskCompliance', 'creditInvestmentCommittees']),
 
   cta: ucCta(
-    'Keep Product Decisions Connected to Their Context',
+    'Keep product decisions connected to their context',
     'Help your team preserve discovery insights, document decisions, and make follow-up responsibilities easier to find. Explore how Acumeet can support your product meeting workflows.',
   ),
 };

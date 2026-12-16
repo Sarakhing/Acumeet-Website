@@ -158,11 +158,11 @@ export default {
     ],
     [
       'Does Acumeet use customer-controlled keys or storage?',
-      'BYOK and BYOS are included in the security sitemap. Confirm current availability, supported configurations, and technical scope with Acumeet before relying on either capability.',
+      'BYOK and BYOS are available on eligible plans. Our team can take you through supported configurations and technical scope.',
     ],
     [
       'How is meeting data retained and deleted?',
-      'Retention and deletion behaviour should be confirmed for the relevant data types, configuration, and contractual terms. The Data Lifecycle pages explain the questions to review.',
+      'Retention and deletion depend on the data type, your configuration and your contract. The data lifecycle pages explain how each works.',
     ],
   ]),
 

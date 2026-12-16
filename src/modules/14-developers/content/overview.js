@@ -31,7 +31,7 @@ export default {
       type: 'hero',
       title: 'Build workflows around',
       accent: 'meeting intelligence',
-      lead: 'Explore how your applications and internal workflows may connect with Acumeet. Use the developer resources to understand available API capabilities, authentication requirements, event-driven integrations, and implementation guidance. Confirm current access and supported functionality with the Acumeet team.',
+      lead: 'Connect your applications and internal workflows with Acumeet. Use the developer resources to understand API capabilities, authentication, event-driven integrations and implementation guidance.',
       primary: EXPLORE_API,
       secondary: CONTACT_DEV,
     },
@@ -67,7 +67,7 @@ export default {
             checks: [
               'Use only documented authentication flows.',
               'Never embed server credentials in browser or mobile client code.',
-              'Confirm scopes, token lifetimes, rotation, and revocation behaviour.',
+              'Check scopes, token lifetimes, rotation and revocation.',
             ],
           }),
         },
@@ -101,7 +101,7 @@ export default {
       title: 'Developer journey',
       steps: [
         'Define the use case and the Acumeet data or actions your workflow needs.',
-        'Confirm API access, supported endpoints, authentication method, and permissions.',
+        'Get API access and review endpoints, authentication and permissions.',
         'Build and test against the approved documentation and test environment, where available.',
         'Validate error handling, access controls, data minimisation, and operational monitoring.',
         'Deploy according to Acumeet’s access terms and your organisation’s governance requirements.',
@@ -190,19 +190,19 @@ export default {
   faq: faq([
     [
       'Is the Acumeet API available to every customer?',
-      'API availability, eligibility, access tiers, and any commercial requirements must be confirmed with Acumeet.',
+      'API access depends on your plan. Talk to our team about eligibility and access tiers.',
     ],
     [
       'Can I build a custom integration?',
-      'A custom integration may be possible where the required capability is supported. Confirm the available endpoints, permissions, and technical constraints before development.',
+      'Yes, where the API supports the capability you need. Review endpoints, permissions and limits before you start, and talk to our team if anything is missing.',
     ],
     [
       'Where do I find endpoints and request examples?',
-      'Use the approved API Documentation and API Reference.',
+      'In the API documentation and API reference.',
     ],
     [
       'Does Acumeet provide SDKs?',
-      'SDK availability and supported languages must be confirmed in the current developer resources.',
+      'Talk to our team for the current list of SDKs and supported languages.',
     ],
   ]),
 

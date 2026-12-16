@@ -60,7 +60,7 @@ export default {
 
   /** Split. */
   challenge: challenge(
-    'The Challenge: Sensitive Cases Require Clear Coordination',
+    'Sensitive cases require clear coordination',
     [
       'Case reviews, investigation updates, escalation meetings, and AML-related discussions can involve confidential information and time-sensitive follow-up. When notes are scattered across documents, email, or personal records, it can be harder to preserve context, clarify responsibilities, and prepare for the next review.',
       'Investigation updates and decisions may be recorded inconsistently across meetings.',
@@ -71,7 +71,7 @@ export default {
   ),
 
   /** Tabs explorer + "✓ Explorer · How Acumeet Helps" (48:310918). */
-  explorer: explorer('How Acumeet', 'Helps', [
+  explorer: explorer('How Acumeet', 'helps', [
     [
       'Capture meeting context',
       'Maintain meeting records that help authorised participants revisit topics, updates, and issues discussed.',
@@ -114,7 +114,7 @@ export default {
   ]),
 
   /** Benefits. */
-  workflows: workflows('Key', 'Workflows', [
+  workflows: workflows('Key', 'workflows', [
     [
       'Fraud case review meetings',
       'Record investigation updates, questions raised, decisions documented, and follow-up tasks assigned to relevant team members.',
@@ -156,8 +156,8 @@ export default {
 
   /** Split. */
   note: note(
-    'Privacy, Confidentiality, and Responsible Use',
-    "Fraud and AML discussions may contain highly sensitive personal, financial, investigative, or legally restricted information. Before using Acumeet for these meetings, organisations should assess whether the product's verified security, access, consent, storage, retention, and deletion capabilities meet their requirements. Apply internal case-handling procedures and limit access to authorised participants.",
+    'Privacy, confidentiality, and responsible use',
+    "Fraud and AML discussions may contain highly sensitive personal, financial, investigative, or legally restricted information. Acumeet's security, access, consent, storage, retention and deletion controls help you handle them carefully, and we review your requirements with you before rollout. Apply internal case-handling procedures and limit access to authorised participants.",
     cardRedaction(7, '97%'),
   ),
 
@@ -177,7 +177,7 @@ export default {
   related: exploreUseCases(['projectGovernance', 'customerStrategy', 'sales', 'customerSuccess']),
 
   cta: ucCta(
-    'Bring Greater Clarity to Sensitive Case Discussions',
+    'Bring greater clarity to sensitive case discussions',
     "Help authorised teams preserve meeting context, document responsibilities, and keep follow-up actions visible. Talk to Acumeet about your organisation's meeting documentation needs and requirements for sensitive workflows.",
   ),
 };

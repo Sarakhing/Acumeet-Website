@@ -26,7 +26,7 @@ export default function EmiPage() {
       <PillarTabs id="pillars" items={c.pillars} />
       <FlowSteps {...c.approach} />
       <AudienceGrid {...c.audiences} />
-      <Faq title="Frequently Asked Questions" items={c.faq} defaultOpen="all" />
+      <Faq title="Frequently asked questions" items={c.faq} defaultOpen="all" />
       <RelatedRow cards={c.related} titleTo={ROUTES.solutions.overview} />
       <CtaBand {...c.cta} />
     </>

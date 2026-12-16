@@ -89,7 +89,7 @@ export default {
   faq: faq([
     [
       'Does Zero Trust mean no one can access data without approval?',
-      'Zero Trust is a security approach based on explicit verification and controlled access. The exact authentication, authorisation, and monitoring controls must be confirmed for the Acumeet environment.',
+      'Zero Trust is a security approach based on explicit verification and controlled access. Acumeet applies it through identity-based sign-in, role-based access and audit logging, and we can take your team through the controls in detail.',
     ],
     ['Is Zero Trust a certification?', 'No. It is an architectural approach.'],
     [

@@ -102,12 +102,12 @@ export default {
   /** 06 · Responsible Information Handling (48:288199). */
   note: {
     title: 'Responsible information handling',
-    body: 'Financial discussions can include sensitive information. Apply Acumeet’s available security and access controls in line with your institution’s policies, and confirm configuration and data-handling requirements before use.',
+    body: 'Financial discussions can include sensitive information. Acumeet’s security and access controls can be configured to match your institution’s policies, and we agree data-handling requirements with you before rollout.',
     ctas: NOTE_CTAS,
   },
 
   /** Explore more (48:288208) — overline hidden. */
   related: exploreIndustries(['insurance', 'executiveMeetings', 'creditCommittees', 'riskCommittees']),
 
-  cta: industryCta('Bring Clarity to Banking Conversations and Decisions'),
+  cta: industryCta('Bring clarity to banking conversations and decisions'),
 };

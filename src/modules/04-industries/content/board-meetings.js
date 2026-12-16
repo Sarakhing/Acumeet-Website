@@ -119,5 +119,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Preserve Board Decisions and Support Follow-Through'),
+  cta: industryCta('Preserve board decisions and support follow-through'),
 };

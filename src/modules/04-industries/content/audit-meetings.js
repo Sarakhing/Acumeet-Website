@@ -114,7 +114,7 @@ export default {
 
   /** Split (48:292261) — knowledge search on a pink rings panel. */
   split: followSplit(
-    'Complement Audit Management Processes',
+    'Complement audit management processes',
     'Acumeet supports meeting documentation. It does not replace audit workpaper systems, evidence-management processes or formal audit judgement.',
     search(
       'access review finding evidence',
@@ -132,5 +132,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Turn Audit Discussions Into Trackable Follow-Up'),
+  cta: industryCta('Turn audit discussions into trackable follow-up'),
 };

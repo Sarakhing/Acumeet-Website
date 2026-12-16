@@ -53,7 +53,7 @@ export default {
 
   /** Split (48:305619). */
   challenge: challenge(
-    'The Challenge: Important Decisions Need a Reliable Record',
+    'Important decisions need a reliable record',
     [
       'Executive and board meetings often cover multiple strategic priorities, sensitive issues, and cross-functional commitments. When notes are incomplete or follow-ups live in separate places, teams may struggle to confirm what was agreed, who owns the next step, or which issues need to return to the agenda.',
       'Important discussion points can be difficult to retrieve after the meeting.',
@@ -71,7 +71,7 @@ export default {
   ),
 
   /** Tabs explorer (48:305660) + "✓ Explorer · How Acumeet Helps" (48:309157). */
-  explorer: explorer('How Acumeet', 'Helps', [
+  explorer: explorer('How Acumeet', 'helps', [
     [
       'Capture meeting discussions',
       'Create a meeting record that helps participants revisit the discussion and its context.',
@@ -114,7 +114,7 @@ export default {
   ]),
 
   /** Benefits (48:305664). */
-  workflows: workflows('Key', 'Workflows', [
+  workflows: workflows('Key', 'workflows', [
     [
       'Before the next leadership meeting',
       'Review relevant notes and previous action items to understand outstanding commitments and continuing topics.',
@@ -148,7 +148,7 @@ export default {
 
   /** Split (48:305715). */
   note: note(
-    'Designed for Leadership Workflows',
+    'Designed for leadership workflows',
     'Acumeet can support executive leadership teams, board and committee coordinators, executive assistants, strategy teams, and functional leaders who need reliable meeting documentation and follow-through. Teams should apply their own rules for confidentiality, participant access, retention, and approval of official records.',
     atlas({
       scope: 'Board meetings',
@@ -186,7 +186,7 @@ export default {
     ],
     [
       'How should sensitive leadership discussions be handled?',
-      'Use appropriate access controls, meeting consent practices, retention rules, and internal policies. Confirm the specific Acumeet security and administration capabilities relevant to your requirements before deployment.',
+      'Use appropriate access controls, meeting consent practices, retention rules, and internal policies. Our team can take you through the security and administration controls that fit your requirements.',
     ],
     [
       'Can we see how Acumeet fits our leadership meetings?',
@@ -198,7 +198,7 @@ export default {
   related: exploreUseCases(['riskCompliance', 'creditInvestmentCommittees', 'audit', 'fraudAml']),
 
   cta: ucCta(
-    'Give Every Leadership Decision a Clear Next Step',
+    'Give every leadership decision a clear next step',
     'Help your organisation capture important discussions, preserve decision context, and follow through on commitments. Explore how Acumeet can support your executive and board meeting workflows.',
   ),
 };

@@ -266,7 +266,7 @@ export const secure = {
     },
     {
       q: 'Can Acumeet integrate with our SIEM?',
-      a: 'SIEM integration depends on the supported event sources, connectors, and integration capabilities available. Enterprise teams should confirm compatibility with their existing security platform.',
+      a: 'It depends on your security platform and the event sources you need. Talk to our team about compatibility with your SIEM.',
     },
   ],
 

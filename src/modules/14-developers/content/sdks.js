@@ -5,7 +5,7 @@ import { CONTACT, docsPage } from './developers';
 /** 14.08 · SDKs (Figma 49:157482). */
 export default docsPage('sdks', {
   eyebrow: 'Software development kits',
-  lead: 'SDKs can make integration easier by packaging common API interactions for a particular language or platform. Check Acumeet’s current developer resources to confirm whether official SDKs are available, which versions they support, and how they are maintained.',
+  lead: 'SDKs can make integration easier by packaging common API interactions for a particular language or platform. Ask our team which official SDKs are available, which versions they support and how they are maintained.',
   primary: CONTACT('View available SDKs'),
   secondary: CONTACT('Request SDK information'),
   panel: h(ChecklistPanel, {
@@ -33,23 +33,23 @@ export default docsPage('sdks', {
     ],
   ],
   points: [
-    'Do not imply official SDK support for unverified languages.',
-    'Link to the canonical repository or package source once approved.',
-    'State compatibility, installation steps, and maintenance status.',
+    'Use only SDKs that Acumeet publishes or endorses.',
+    'Install from the official repository or package source.',
+    'Check compatibility, installation steps and maintenance status.',
   ],
   related: ['apiDocumentation', 'apiReference'],
   faq: [
     [
       'Which languages are supported?',
-      'Confirm the current official SDK list with Acumeet. Do not infer language support from community packages.',
+      'Talk to our team for the current list of official SDKs. A community package does not mean a language is officially supported.',
     ],
     [
       'Are community SDKs official?',
-      'Only label an SDK official when Acumeet has explicitly approved or maintains it.',
+      'No. An SDK is official only when Acumeet maintains or has approved it.',
     ],
     [
       'How do I report an SDK issue?',
-      'Provide the approved repository issue tracker or support contact for the relevant SDK.',
+      'Contact our support team with the SDK name, version and a description of the issue.',
     ],
   ],
 });

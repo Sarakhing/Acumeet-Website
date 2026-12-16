@@ -99,7 +99,7 @@ export default {
 
   /** Split (48:289399). */
   split: followSplit(
-    'Make Follow-Through Easier',
+    'Make follow-through easier',
     'Use structured meeting outputs alongside your existing task and collaboration workflows to help teams keep initiatives moving.',
     actions(
       5,
@@ -117,5 +117,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Turn Executive Discussions Into Clear Priorities and Action'),
+  cta: industryCta('Turn executive discussions into clear priorities and action'),
 };

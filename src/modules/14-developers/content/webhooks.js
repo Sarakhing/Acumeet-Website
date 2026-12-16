@@ -5,14 +5,14 @@ import { CONTACT, docsPage } from './developers';
 /** 14.06 · Webhooks (Figma 49:157036). */
 export default docsPage('webhooks', {
   eyebrow: 'Event-driven integrations',
-  lead: 'Where supported, webhooks can notify your application when defined events occur, helping you trigger downstream workflows. Confirm available event types, delivery behaviour, and security requirements in Acumeet’s current webhook documentation.',
+  lead: 'Webhooks notify your application when defined events occur, so you can trigger downstream workflows. The webhook documentation covers event types, delivery and security.',
   primary: CONTACT('Explore webhook support'),
   secondary: CONTACT('Discuss event-driven workflows'),
   panel: h(EventPanel),
   sections: [
     [
       'Choose the events your workflow needs',
-      'Start by identifying the event that should trigger your process and the minimum information required to respond. Confirm that the event is supported and understand its payload.',
+      'Start by identifying the event that should trigger your process and the minimum information required to respond. Check the event is available and review its payload.',
     ],
     [
       'Verify incoming notifications',
@@ -20,7 +20,7 @@ export default docsPage('webhooks', {
     ],
     [
       'Handle delivery and retries',
-      'Design handlers to be resilient to duplicate, delayed, or out-of-order notifications unless the documented contract guarantees otherwise. Confirm timeout, retry, ordering, and replay behaviour.',
+      'Design handlers to be resilient to duplicate, delayed, or out-of-order notifications unless the documented contract guarantees otherwise. Check timeout, retry, ordering and replay behaviour in the documentation.',
     ],
     [
       'Monitor and recover',
@@ -30,25 +30,25 @@ export default docsPage('webhooks', {
   points: [
     'Verify event types and payload schemas before development.',
     'Design for duplicate delivery unless documented otherwise.',
-    'Confirm retries, ordering, signature verification, and replay support.',
+    'Check retries, ordering, signature verification and replay support.',
   ],
   related: ['apiDocumentation', 'authentication', 'integrationGuides'],
   faq: [
     [
       'Which webhook events are available?',
-      'Use the current Acumeet webhook documentation to confirm supported events and payloads.',
+      'The webhook documentation lists the available events and their payloads.',
     ],
     [
       'Are webhook requests signed?',
-      'The signature or verification mechanism must be confirmed in the official documentation.',
+      'The webhook documentation explains how to verify that requests come from Acumeet.',
     ],
     [
       'Are events guaranteed to arrive in order?',
-      'Do not assume ordering or exactly-once delivery. Confirm the documented delivery guarantees and design defensively.',
+      'Not necessarily. Build your handler to cope with duplicate or out-of-order events, and check the delivery guarantees in the documentation.',
     ],
     [
       'Can failed events be replayed?',
-      'Replay or redelivery functionality must be confirmed with Acumeet.',
+      'Talk to our team about redelivery options for failed events.',
     ],
   ],
 });

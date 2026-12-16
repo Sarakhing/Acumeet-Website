@@ -117,11 +117,11 @@ export default {
         'Make meeting-derived context easier to retrieve when teams revisit a project, vendor discussion, operational issue or previously agreed decision.',
       ],
     },
-    /** 06 · Workflows this page can speak to (48:293861). */
+    /** 06 · Workflows Acumeet supports (48:293861). */
     {
       type: 'editorial',
       tone: 'white',
-      title: 'Workflows this page can speak to',
+      title: 'Workflows Acumeet supports',
       paragraphs: [
         'Network and infrastructure project meetings',
         'Service performance and operational reviews',
@@ -136,7 +136,7 @@ export default {
       tone: 'subtle',
       title: 'Security and responsible use',
       paragraphs: [
-        'Telecommunications discussions may include commercially sensitive or operationally important information. Confirm access controls, retention, redaction and data-handling requirements before processing sensitive material.',
+        'Telecommunications discussions may include commercially sensitive or operationally important information. Acumeet’s access controls, retention settings and AI Redaction help you handle that material in line with your policies.',
       ],
     },
   ],
@@ -145,5 +145,5 @@ export default {
   related: exploreIndustries(['publicSector', 'enterprise', 'otherRegulated', 'overview'], { eyebrow: 'Keep exploring' }),
 
   /** CTA band (48:293887) — with sub-line and two buttons (563 tall). */
-  cta: industryCtaFull('Turn Telecommunications Meetings Into Coordinated Action'),
+  cta: industryCtaFull('Turn telecommunications meetings into coordinated action'),
 };

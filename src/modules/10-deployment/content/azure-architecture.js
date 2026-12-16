@@ -93,11 +93,11 @@ export default {
     ],
     [
       'Does every deployment use the same architecture?',
-      'Not necessarily. Architecture can differ by service configuration and approved deployment arrangement. Confirm the design that applies to your environment.',
+      'Not necessarily. Architecture can differ by service configuration and approved deployment arrangement. We share the design that applies to your environment.',
     ],
     [
       'Which Azure services does Acumeet use?',
-      'The current service inventory should be confirmed with Acumeet for your deployment.',
+      'It depends on your deployment. We can share the service inventory as part of your architecture review.',
     ],
   ]),
 

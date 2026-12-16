@@ -126,5 +126,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Keep Risk Discussions, Decisions and Actions Connected'),
+  cta: industryCta('Keep risk discussions, decisions and actions connected'),
 };

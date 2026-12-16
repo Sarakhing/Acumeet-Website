@@ -21,7 +21,7 @@ export default {
     eyebrow: 'Audit & monitoring',
     title: 'Make relevant activity easier to review',
     accent: 'and investigate.',
-    lead: 'Audit and monitoring capabilities can help teams understand activity, identify operational or security concerns, and support investigation. Confirm which events are recorded, how long they are retained, and which monitoring or SIEM integrations are supported.',
+    lead: 'Audit and monitoring capabilities can help teams understand activity, identify operational or security concerns, and support investigation. We document which events are recorded, how long they are kept, and how they reach your monitoring tools.',
     ...HERO_ACTIONS,
     height: 910,
     copyHeight: 368,
@@ -71,7 +71,7 @@ export default {
       [
         [
           'Auditability',
-          'Identify the user, administrative, access, configuration, and data-related events recorded by Acumeet. Confirm event detail, timestamps, actor attribution, retention, export, and access controls.',
+          'Identify the user, administrative, access, configuration, and data-related events recorded by Acumeet. Review event detail, timestamps, who performed each action, retention, export and access controls.',
           audit(
             [
               ['08:56', 'Applied legal hold', 'Admin'],
@@ -89,7 +89,7 @@ export default {
         ],
         [
           'SIEM integration',
-          'Where supported, SIEM integration can help route selected security events into an organisation’s monitoring workflows. Confirm the supported integration method, event schema, delivery behaviour, and scope.',
+          'Where supported, SIEM integration can help route selected security events into an organisation’s monitoring workflows. We agree the integration method, event format, delivery and scope with your security team.',
           integrations(CONNECTED, 6),
         ],
         [
@@ -120,13 +120,13 @@ export default {
         ],
         [
           'Verify integrity protections',
-          'Confirm whether logs are append-only, cryptographically protected, stored under restricted permissions, or protected by another mechanism.',
+          'Understand how logs are protected, for example append-only storage, cryptographic protection or restricted permissions.',
         ],
         [
           'Control access and retention',
           'Define who can view, export, administer, and retain logs, and how log access itself is audited.',
         ],
-        ['Key points', 'Explain the integrity mechanism accurately. Confirm retention, export, and access restrictions.'],
+        ['Key points', 'Know how log integrity is protected. Agree retention, export and access restrictions.'],
       ],
     ),
 
@@ -136,17 +136,17 @@ export default {
         eyebrow: 'SIEM',
         title: 'Bring supported Acumeet events into your',
         accent: 'security workflow.',
-        lead: 'A SIEM integration can help security teams centralise and correlate selected events from supported systems. Confirm how Acumeet can provide events, which data is included, and how delivery and access are secured.',
+        lead: 'A SIEM integration can help security teams centralise and correlate selected events from supported systems. We set out how Acumeet provides events, which data is included, and how delivery and access are secured.',
       },
       [
         [
-          'Confirm supported integration paths',
+          'Choose the integration path',
           'Determine whether events are available through a native connector, API, export, webhook, or another supported mechanism.',
           integrations(CONNECTED, 6),
         ],
         [
           'Define event scope and format',
-          'Confirm event types, schema, timestamps, identifiers, filtering, delivery frequency, and any data minimisation requirements.',
+          'Agree event types, format, timestamps, identifiers, filtering, delivery frequency and any data-minimisation needs.',
           audit(
             [
               ['11:38', 'Downloaded recording', 'Fredelina Augustus'],
@@ -189,7 +189,7 @@ export default {
         eyebrow: 'Security monitoring',
         title: 'Understand how security-relevant activity',
         accent: 'is observed.',
-        lead: 'Security monitoring helps teams review relevant events and conditions for potential issues. Confirm which components and activities are monitored, what signals are collected, and how findings are triaged.',
+        lead: 'Security monitoring helps teams review relevant events and conditions for potential issues. We can share which components and activities are monitored, what signals are collected and how findings are triaged.',
       },
       [
         [
@@ -202,7 +202,7 @@ export default {
         ],
         [
           'Clarify response ownership',
-          'Confirm who investigates alerts, what escalation process applies, and which response commitments are part of the service arrangement.',
+          'Agree who investigates alerts, how escalation works and which response commitments are in your service agreement.',
         ],
         ['Key points', 'Describe scope and limits clearly. Explain escalation and responsibility boundaries.'],
       ],
@@ -214,7 +214,7 @@ export default {
         eyebrow: 'Alerting',
         title: 'Route important signals to the people',
         accent: 'who can act.',
-        lead: 'Alerts are useful when they are tied to defined conditions, assigned to an owner, and connected to a response process. Confirm which alerts Acumeet supports and how administrators configure recipients and thresholds.',
+        lead: 'Alerts are useful when they are tied to defined conditions, assigned to an owner, and connected to a response process. We help administrators set up alerts, recipients and thresholds.',
       },
       [
         [
@@ -224,7 +224,7 @@ export default {
         ],
         [
           'Set recipients and escalation',
-          'Confirm who can configure alerts, where notifications are delivered, and how missed or unacknowledged alerts are escalated.',
+          'Decide who can configure alerts, where notifications go and how unacknowledged alerts are escalated.',
           actions(
             4,
             [
@@ -262,25 +262,25 @@ export default {
   ],
 
   faq: faq([
-    ['Are audit logs immutable?', 'Immutability is a specific technical property.'],
-    ['Can Acumeet send logs to our SIEM?', 'SIEM integration and supported event types must be confirmed with Acumeet.'],
+    ['Are audit logs immutable?', 'Talk to our team about how audit logs are protected from alteration and who can access them.'],
+    ['Can Acumeet send logs to our SIEM?', 'Talk to our team about SIEM integration and the event types available for your plan.'],
     [
       'Does monitoring guarantee detection of every threat?',
-      'No monitoring system can guarantee detection of every threat. Describe the verified scope and response process.',
+      'No monitoring system can detect every threat. We share the monitoring scope and our response process.',
     ],
     [
       'What makes an audit log immutable?',
-      'The term should be used only when supported by a verified design that prevents or detects unauthorised alteration within the stated scope.',
+      'A log is immutable when its design prevents, or reliably detects, unauthorised changes. We can explain how this applies to Acumeet audit logs.',
     ],
-    ['Can customers export audit logs?', 'Export capability, format, and permissions must be confirmed with Acumeet.'],
-    ['Which SIEM platforms are supported?', 'Confirm currently supported platforms and integration methods with Acumeet.'],
+    ['Can customers export audit logs?', 'Talk to our team about export options, formats and permissions for audit logs on your plan.'],
+    ['Which SIEM platforms are supported?', 'Talk to our team for the current list of supported platforms and integration methods.'],
     [
       'Are all audit events sent to the SIEM?',
-      'Event coverage depends on the supported integration and configuration. Confirm the event catalogue.',
+      'Not always. Coverage depends on the integration and configuration. We can share the event catalogue.',
     ],
     ['Does monitoring mean incidents are prevented?', 'Monitoring can support detection and response but does not eliminate all risk.'],
-    ['Which alert channels are supported?', 'Supported channels and configuration options must be confirmed with Acumeet.'],
-    ['Can alerts be sent to a SIEM or ticketing system?', 'Confirm supported integrations, event formats, and delivery behaviour.'],
+    ['Which alert channels are supported?', 'Talk to our team about alert channels and configuration options.'],
+    ['Can alerts be sent to a SIEM or ticketing system?', 'Talk to our team about the integrations, event formats and delivery options available.'],
   ]),
 
   related: exploreSecurity(['overview', 'zeroTrust', 'identityAccess', 'dataSecurity']),

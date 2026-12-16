@@ -355,7 +355,7 @@ export const connect = {
     },
     {
       q: 'Can our developers build custom integrations?',
-      a: 'Custom integrations may be possible through supported APIs and webhooks. Available capabilities, access permissions, and technical requirements should be confirmed with our team.',
+      a: 'Yes, through Acumeet’s APIs and webhooks. Our team can take you through capabilities, access and technical requirements.',
     },
     {
       q: 'Can Acumeet send meeting data to analytics platforms?',

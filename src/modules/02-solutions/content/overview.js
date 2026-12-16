@@ -503,37 +503,37 @@ export const overview = {
     items: [
       {
         title: 'Financial services',
-        body: 'Turn Financial Meetings Into Actionable Intelligence',
+        body: 'Turn financial meetings into actionable intelligence',
         slug: 'financial-services',
       },
       {
         title: 'Banking',
-        body: 'Bring Clarity to Banking Conversations and Decisions',
+        body: 'Bring clarity to banking conversations and decisions',
         slug: 'financial-services/banking',
       },
       {
         title: 'Insurance',
-        body: 'Make Insurance Meetings More Structured and Actionable',
+        body: 'Make insurance meetings more structured and actionable',
         slug: 'financial-services/insurance',
       },
       {
         title: 'Telecommunications',
-        body: 'Turn Telecommunications Meetings Into Coordinated Action',
+        body: 'Turn telecommunications meetings into coordinated action',
         slug: 'telecommunications',
       },
       {
         title: 'Public sector',
-        body: 'Make Public Sector Meetings Easier to Document and Follow Through',
+        body: 'Make public sector meetings easier to document and follow through',
         slug: 'public-sector',
       },
       {
         title: 'Enterprise',
-        body: 'Connect Enterprise Conversations to Decisions and Delivery',
+        body: 'Connect enterprise conversations to decisions and delivery',
         slug: 'enterprise',
       },
       {
         title: 'Other regulated industries',
-        body: 'Meeting Intelligence for Regulated and Accountability-Driven Organisations',
+        body: 'Meeting intelligence for regulated and accountability-driven organisations',
         slug: 'other-regulated-industries',
       },
     ].map(({ slug, ...item }) => ({ ...item, to: `${ROUTES.industries}/${slug}` })),

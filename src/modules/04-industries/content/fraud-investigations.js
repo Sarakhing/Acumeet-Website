@@ -75,7 +75,7 @@ export default {
   /** 06 · Handle Sensitive Information Carefully (48:289938). */
   note: {
     title: 'Handle sensitive information carefully',
-    body: 'Investigation records may be highly confidential. Confirm access controls, retention, redaction and data-handling arrangements before using Acumeet for sensitive case information.',
+    body: 'Investigation records may be highly confidential. Acumeet’s access controls, retention settings and AI Redaction help keep sensitive case information limited to the people who need it.',
     ctas: NOTE_CTAS,
   },
 
@@ -84,5 +84,5 @@ export default {
     eyebrow: 'Keep exploring',
   }),
 
-  cta: industryCta('Organise Investigation Discussions and Follow-Up Actions'),
+  cta: industryCta('Organise investigation discussions and follow-up actions'),
 };
