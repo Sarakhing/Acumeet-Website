@@ -120,7 +120,11 @@ export default function SignUpPage() {
             <Link to={ROUTES.legal.privacy} className="hover:text-[#0b0b12] hover:underline">
               Privacy Policy
             </Link>{' '}
-            and Data Processing Agreement.
+            and{' '}
+            <Link to={ROUTES.legal.dpa} className="hover:text-[#0b0b12] hover:underline">
+              Data Processing Agreement
+            </Link>
+            .
           </p>
         </div>
 
