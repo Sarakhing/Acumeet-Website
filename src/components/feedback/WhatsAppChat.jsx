@@ -13,7 +13,7 @@ function WhatsAppMark({ className }) {
 
 /**
  * Floating "Chat on WhatsApp" link, bottom-right on every site page (the cookie banner sits
- * bottom-left). Opens WhatsApp with a short prefilled message to the footer number.
+ * bottom-left). Opens WhatsApp with a short prefilled message to WHATSAPP.number.
  * Phones show the round icon only; from sm up the pill carries a label.
  */
 export default function WhatsAppChat() {

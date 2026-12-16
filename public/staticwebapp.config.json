@@ -6,27 +6,12 @@
       "statusCode": 301
     },
     {
-      "route": "/terms-and-conditions/",
-      "redirect": "/legal/terms",
-      "statusCode": 301
-    },
-    {
       "route": "/privacy-policy",
       "redirect": "/legal/privacy-policy",
       "statusCode": 301
     },
     {
-      "route": "/privacy-policy/",
-      "redirect": "/legal/privacy-policy",
-      "statusCode": 301
-    },
-    {
       "route": "/cookie-policy",
-      "redirect": "/legal/cookie-policy",
-      "statusCode": 301
-    },
-    {
-      "route": "/cookie-policy/",
       "redirect": "/legal/cookie-policy",
       "statusCode": 301
     }

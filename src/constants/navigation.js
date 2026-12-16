@@ -5,9 +5,9 @@ export const NAV_SECONDARY = [
   { label: 'Pricing', to: ROUTES.pricing },
 ];
 
-/** WhatsApp chat: the footer phone number, digits only for wa.me. */
+/** WhatsApp chat: Nigerian line 0912 859 9316, in international digits for wa.me. */
 export const WHATSAPP = {
-  number: '17163179506',
+  number: '2349128599316',
   message: 'Hi Acumeet, I would like to learn more about Acumeet.',
 };
 
