@@ -10,7 +10,7 @@ const slug = (s) =>
 
 /**
  * Parses the compact document format into blocks:
- * "## " heading (starts a section) · "- " bullet · "! title :: body" callout ·
+ * "## " heading (starts a section) · "### " subheading · "- " bullet · "! title :: body" callout ·
  * "| a | b" table row (the first row of a run is the header) · "|| key | value" key/value row ·
  * anything else = paragraph. Text before the first heading is the introduction.
  */
@@ -23,6 +23,8 @@ export function parse(body) {
     const last = blocks.at(-1);
     if (line.startsWith('## ')) {
       sections.push({ title: line.slice(3), id: slug(line.slice(3)), blocks: [] });
+    } else if (line.startsWith('### ')) {
+      blocks.push({ type: 'h', text: line.slice(4) });
     } else if (line.startsWith('- ')) {
       if (last?.type === 'list') last.items.push(line.slice(2));
       else blocks.push({ type: 'list', items: [line.slice(2)] });
@@ -46,8 +48,38 @@ export function parse(body) {
 
 const P = 'text-[15.5px] leading-[1.65] text-[#3a3f4c] lg:text-[16px]';
 
+/** Renders web addresses (https://…) in a line of text as links. */
+function Linked({ text }) {
+  return text.split(/(https:\/\/\S+[^\s.,;)])/).map((part, i) =>
+    i % 2 ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-words text-[#c2185b] underline underline-offset-2"
+      >
+        {part.replace(/^https:\/\//, '')}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Block({ b }) {
-  if (b.type === 'p') return <p className={P}>{b.text}</p>;
+  if (b.type === 'p')
+    return (
+      <p className={P}>
+        <Linked text={b.text} />
+      </p>
+    );
+  if (b.type === 'h')
+    return (
+      <h4 className="pt-2 text-[17px] leading-[1.4] font-medium text-[#0b0b12] lg:text-[18px]">
+        {b.text}
+      </h4>
+    );
   if (b.type === 'list')
     return (
       <ul className="flex flex-col gap-2.5">
